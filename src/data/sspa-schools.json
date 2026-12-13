@@ -1,8 +1,8 @@
 {
   "sourceName": "香港教育局《中學學位分配辦法學校網資料》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/hk-edb-sspa-sspa-schservingnet",
-  "lastSyncedAt": "2026-12-12T07:30:00+08:00",
-  "isSampleData": true,
+  "lastSyncedAt": "2026-12-13T09:11:00.893Z",
+  "isSampleData": false,
   "nets": {
     "HK1": "中西區",
     "HK2": "灣仔區",
@@ -24,33 +24,4078 @@
     "NT9": "離島區"
   },
   "schools": [
-    { "code": "1101", "name": "英皇書院", "homeNet": "HK1", "district": "中西區", "servingNets": ["HK1", "HK2", "HK4"] },
-    { "code": "1102", "name": "聖士提反女子中學", "homeNet": "HK1", "district": "中西區", "servingNets": ["HK1", "HK2"] },
-    { "code": "1201", "name": "皇仁書院", "homeNet": "HK2", "district": "灣仔區", "servingNets": ["HK2", "HK1", "HK3"] },
-    { "code": "1202", "name": "香港華仁書院", "homeNet": "HK2", "district": "灣仔區", "servingNets": ["HK2", "HK1", "HK3"] },
-    { "code": "1301", "name": "庇理羅士女子中學", "homeNet": "HK3", "district": "香港東區", "servingNets": ["HK3", "HK2"] },
-    { "code": "1302", "name": "張祝珊英文中學", "homeNet": "HK3", "district": "香港東區", "servingNets": ["HK3", "HK2"] },
-    { "code": "2101", "name": "九龍華仁書院", "homeNet": "KL1", "district": "油尖旺區", "servingNets": ["KL1", "KL3"] },
-    { "code": "2102", "name": "真光女書院", "homeNet": "KL1", "district": "油尖旺區", "servingNets": ["KL1", "KL2"] },
-    { "code": "2201", "name": "寶血會上智英文書院", "homeNet": "KL2", "district": "深水埗區", "servingNets": ["KL2", "KL1"] },
-    { "code": "2301", "name": "喇沙書院", "homeNet": "KL3", "district": "九龍城區", "servingNets": ["KL3", "KL4", "KL5"] },
-    { "code": "2302", "name": "瑪利諾修院學校（中學部）", "homeNet": "KL3", "district": "九龍城區", "servingNets": ["KL3", "KL1"] },
-    { "code": "2303", "name": "華英中學", "homeNet": "KL3", "district": "九龍城區", "servingNets": ["KL3", "KL1", "KL5"] },
-    { "code": "2304", "name": "旅港開平商會中學", "homeNet": "KL3", "district": "九龍城區", "servingNets": ["KL3", "KL4"] },
-    { "code": "2401", "name": "保良局第一張永慶中學", "homeNet": "KL4", "district": "黃大仙區", "servingNets": ["KL4", "KL3", "KL5"] },
-    { "code": "2501", "name": "聖言中學", "homeNet": "KL5", "district": "觀塘區", "servingNets": ["KL5", "KL4", "NT8"] },
-    { "code": "2502", "name": "藍田聖保祿中學", "homeNet": "KL5", "district": "觀塘區", "servingNets": ["KL5", "NT8"] },
-    { "code": "3101", "name": "聖公會林護紀念中學", "homeNet": "NT1", "district": "葵青區", "servingNets": ["NT1", "NT2"] },
-    { "code": "3201", "name": "荃灣官立中學", "homeNet": "NT2", "district": "荃灣區", "servingNets": ["NT2", "NT1"] },
-    { "code": "3301", "name": "順德聯誼總會梁銶琚中學", "homeNet": "NT3", "district": "屯門區", "servingNets": ["NT3"] },
-    { "code": "3401", "name": "新界鄉議局元朗區中學", "homeNet": "NT4", "district": "元朗區", "servingNets": ["NT4"] },
-    { "code": "3501", "name": "香港道教聯合會鄧顯紀念中學", "homeNet": "NT5", "district": "北區", "servingNets": ["NT5", "NT6"] },
-    { "code": "3601", "name": "迦密柏雨中學", "homeNet": "NT6", "district": "大埔區", "servingNets": ["NT6", "NT5"] },
-    { "code": "3701", "name": "聖公會曾肇添中學", "homeNet": "NT7", "district": "沙田區", "servingNets": ["NT7", "NT6"] },
-    { "code": "3702", "name": "浸信會呂明才中學", "homeNet": "NT7", "district": "沙田區", "servingNets": ["NT7"] },
-    { "code": "3703", "name": "沙田崇真中學", "homeNet": "NT7", "district": "沙田區", "servingNets": ["NT7", "NT6"] },
-    { "code": "3704", "name": "沙田官立中學", "homeNet": "NT7", "district": "沙田區", "servingNets": ["NT7"] },
-    { "code": "3801", "name": "迦密主恩中學", "homeNet": "NT8", "district": "西貢區", "servingNets": ["NT8", "KL5"] },
-    { "code": "3901", "name": "長洲官立中學", "homeNet": "NT9", "district": "離島區", "servingNets": ["NT9"] }
+    {
+      "code": "",
+      "name": "英皇書院",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "樂善堂梁銶琚書院",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "高主教書院",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖嘉勒女書院",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖若瑟書院",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖類斯中學",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖士提反堂中學",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖士提反女子中學",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "英華女學校",
+      "homeNet": "HK1",
+      "district": "中西區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教黃鳳翎中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "北角協同中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "KL5",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港鄧鏡波書院",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK2",
+        "HK3",
+        "HK4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "何東中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "瑪利曼中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "皇仁書院",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會鄧肇堅中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嘉諾撒聖方濟各書院",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖保祿中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "鄧肇堅維多利亞官立中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港真光中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院李潤田紀念中學",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港華仁書院",
+      "homeNet": "HK2",
+      "district": "灣仔區",
+      "servingNets": [
+        "HK2",
+        "HK3",
+        "HK4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "庇理羅士女子中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "KL1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嘉諾撒書院",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會桂華山中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "KL1",
+        "KL2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "張祝珊英文中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "張振興伉儷書院",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "金文泰中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華傳道會劉永生中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "文理書院（香港）",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "炮台山循道衛理中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT8",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "福建中學（小西灣）",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "顯理中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK2",
+        "HK3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "漢華中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港中國婦女會中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "伊斯蘭脫維善紀念中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT1",
+        "NT2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "蘇浙公學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT1",
+        "NT5",
+        "NT8",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嶺南衡怡紀念中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嶺南中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "衞理中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "港島民生書院",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "寶血女子中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "培僑中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "慈幼英文學校",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK2",
+        "HK3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "筲箕灣官立中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK2",
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會李福慶中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK2",
+        "HK3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖貞德中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖馬可中學",
+      "homeNet": "HK3",
+      "district": "香港東區",
+      "servingNets": [
+        "HK3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港仔浸信會呂明才書院",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港仔工業學校",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "KL1",
+        "KL2",
+        "KL5",
+        "NT2",
+        "NT4",
+        "NT5",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "明愛莊月明中學",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "KL2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港航海學校",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT1",
+        "NT2",
+        "NT6",
+        "NT7",
+        "NT8",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港真光書院",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嘉諾撒培德書院",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "培英中學",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嘉諾撒聖心書院",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新會商會陳白沙紀念中學",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會呂明才中學",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖伯多祿中學",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "余振強紀念第二中學",
+      "homeNet": "HK4",
+      "district": "香港南區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK4",
+        "KL2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會銘基書院",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "基督教香港信義會信義中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "港九潮州公會中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "九龍三育中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "麗澤中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "世界龍岡學校劉皇發中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "循道中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教新民書院",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "伊利沙伯中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "官立嘉道理爵士中學（西九龍）",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT1",
+        "NT2",
+        "NT3",
+        "NT4",
+        "NT5",
+        "NT6",
+        "NT7",
+        "NT8",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會諸聖中學",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖芳濟書院",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嘉諾撒聖瑪利書院",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "真光女書院",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "華仁書院（九龍）",
+      "homeNet": "KL1",
+      "district": "油尖旺區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教大雄中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會銘賢書院",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "長沙灣天主教英文中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中聖書院",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "廠商會中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "路德會協同中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港四邑商工總會黃棣珊紀念中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "寶血會上智英文書院",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "九龍工業學校",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "瑪利諾神父教會學校",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教南華中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "NT1"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖母玫瑰書院",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局唐乃勤初中書院",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "NT1",
+        "NT2",
+        "NT7",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會聖馬利亞堂莫慶堯中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "德貞女子中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "德雅中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院張明添中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "滙基書院",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "惠僑英文中學",
+      "homeNet": "KL2",
+      "district": "深水埗區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "NT1"
+      ]
+    },
+    {
+      "code": "",
+      "name": "何明華會督銀禧中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "迦密中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會基道中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "陳瑞祺（喇沙）書院",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "文理書院（九龍）",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "旅港開平商會中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嘉諾撒聖家書院",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "何文田官立中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT2",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "賽馬會官立中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "九龍塘學校（中學部）",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL2",
+        "KL3",
+        "KL4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "九龍真光中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3",
+        "KL4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "喇沙書院",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "瑪利諾修院學校（中學部）",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3",
+        "KL4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "民生書院",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新亞中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "獻主會聖母院書院",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "五旬節中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港培道中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港培正中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "禮賢會彭學高紀念中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL2",
+        "KL3",
+        "KL4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "創知中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT1",
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會聖匠中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會聖三一堂中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會蔡功譜中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "德蘭中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "順德聯誼總會胡兆熾中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "鄧鏡波學校",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "基督教女青年會丘佐榮中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院黃笏南中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL1",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "華英中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL3",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "余振強紀念中學",
+      "homeNet": "KL3",
+      "district": "九龍城區",
+      "servingNets": [
+        "KL2",
+        "KL3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教孔仙洲紀念中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會協和書院",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會基協中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL2",
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會扶輪中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教志蓮中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT5",
+        "NT6",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "彩虹邨天主教英文中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "可立中學（嗇色園主辦）",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "潔心林炳炎中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "李求恩紀念中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "樂善堂王仲銘中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "樂善堂余近卿中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教伍華中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖母書院",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "五旬節聖潔會永光書院",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局何蔭棠中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局第一張永慶中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "救世軍卜維廉中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會聖本德中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖文德書院",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港神託會培敦中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "德愛中學",
+      "homeNet": "KL4",
+      "district": "黃大仙區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教何南金中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "HK3",
+        "KL1",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會基智中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會蒙民偉書院",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "五邑司徒浩中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL3",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港聖公會何明華會督中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港布廠商會朱石麟中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL1",
+        "KL3",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "高雷中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "觀塘官立中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL4",
+        "KL5",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "觀塘功樂官立中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "觀塘瑪利諾書院",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "梁式芝書院",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "瑪利諾中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL4",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "基督教聖約教會堅樂中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "慕光英文書院",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT7",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "寧波公學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "寧波第二中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL3",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新生命教育協會呂郭碧鳳中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教普照中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "順利天主教中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖言中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會基孝中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會梁季彜中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖安當女書院",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖傑靈女子中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖若瑟英文中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL3",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "藍田聖保祿中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港道教聯合會青松中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL3",
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁濟醫院羅陳楚思中學",
+      "homeNet": "KL5",
+      "district": "觀塘區",
+      "servingNets": [
+        "KL5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教善德英文中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "NT1",
+        "NT2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教葉紀南紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "明愛聖若瑟中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "迦密愛禮信中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會全完中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會燕京書院",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華傳道會安柱中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "NT1"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華傳道會李賢堯紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "棉紡會中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教母佑會蕭明中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港四邑商工總會陳南昌紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港道教聯合會圓玄學院第一中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "裘錦秋中學（葵涌）",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "葵涌蘇浙公學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "葵涌循道中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "荔景天主教中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嶺南鍾榮光博士紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "獅子會蔣翠琼中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "樂善堂顧超文中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "NT1"
+      ]
+    },
+    {
+      "code": "",
+      "name": "樂善堂梁植偉紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局羅傑承（一九八三）中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保祿六世書院",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "皇仁舊生會中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教慈幼會伍少梅中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT2",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "石籬天主教中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "NT1",
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會林護紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1"
+      ]
+    },
+    {
+      "code": "",
+      "name": "順德聯誼總會李兆基中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "李惠利中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院陳兆民中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院伍若瑜夫人紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院吳祥川紀念中學",
+      "homeNet": "NT1",
+      "district": "葵青區",
+      "servingNets": [
+        "KL2",
+        "NT1",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "博愛醫院歷屆總理聯誼會梁省德中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "可風中學（嗇色園主辦）",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT1",
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "廖寶珊紀念書院",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "路德會呂明才中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局李城璧中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局姚連生中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "寶安商會王少清中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會李炳中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT1",
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "荃灣聖芳濟中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "紡織學會美國商會胡漢輝中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "荃灣官立中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "KL2",
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "荃灣公立何傳耀紀念中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁濟醫院林百欣中學",
+      "homeNet": "NT2",
+      "district": "荃灣區",
+      "servingNets": [
+        "NT2"
+      ]
+    },
+    {
+      "code": "",
+      "name": "浸信會永隆中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教沈香林紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "明愛屯門馬登基金中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "迦密唐賓南紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會何福堂書院",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會譚李麗芬紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "青松侯寶垣中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "宣道中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港九龍塘基督教中華宣道會陳瑞芝紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "廠商會蔡章閣中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "鐘聲慈善社胡陳金枝中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香海正覺蓮社佛教梁植偉中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嗇色園主辦可藝中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "裘錦秋中學﹝屯門﹞",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "路德會呂祥光中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "妙法寺劉金龍中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新生命教育協會平安福音中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "加拿大神召會嘉智中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局百周年李兆忠紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局董玉娣中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新會商會中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "深培中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會聖西門呂明才中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "馬錦明慈善基金馬可賓紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "南屯門官立中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "順德聯誼總會梁銶琚中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "順德聯誼總會譚伯羽中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "崇真書院",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "屯門天主教中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "屯門官立中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院鄺錫坤伉儷中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT1",
+        "NT2",
+        "NT3",
+        "NT4"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院辛亥年總理中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院邱子田紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁濟醫院第二中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁愛堂田家炳中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁愛堂陳黃淑芳紀念中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3"
+      ]
+    },
+    {
+      "code": "",
+      "name": "恩平工商會李琳明中學",
+      "homeNet": "NT3",
+      "district": "屯門區",
+      "servingNets": [
+        "NT3",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "伯特利中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教茂峰法師紀念中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "明愛元朗陳震夏中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會方潤華中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會基朗中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會基元中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "趙聿修紀念中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港中文大學校友會聯會張煊昌中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "金巴崙長老會耀道中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "路德會西門英才中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天水圍香島中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT3",
+        "NT4",
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港管理專業協會羅桂祥中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "可道中學（嗇色園主辦）",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "賽馬會萬鈞毅智書院",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "裘錦秋中學（元朗）",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "萬鈞伯裘書院",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新界鄉議局元朗區中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT3",
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "博愛醫院鄧佩瓊紀念中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教培聖中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "伊利沙伯中學舊生會中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "伊利沙伯中學舊生會湯國華中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教崇德英文書院",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會白約翰會督中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "十八鄉鄉事委員會公益社中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "順德聯誼總會翁祐中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "基督教香港信義會元朗信義中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天水圍官立中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天水圍循道衞理中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院馬振玉紀念中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT1",
+        "NT2",
+        "NT3",
+        "NT4",
+        "NT5",
+        "NT6",
+        "NT7",
+        "NT8",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院郭一葦中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院盧幹庭紀念中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "圓玄學院妙法寺內明陳呂重德紀念中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "元朗公立中學校友會鄧兆棠中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "元朗天主教中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "元朗商會中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "元朗公立中學",
+      "homeNet": "NT4",
+      "district": "元朗區",
+      "servingNets": [
+        "NT4",
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "明愛粉嶺陳震夏中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會基新中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "宣道會陳朱素華紀念中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新界喇沙中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "風采中學（教育評議會主辦）",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "粉嶺官立中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "粉嶺救恩書院",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "基督教香港信義會心誠中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "粉嶺禮賢會中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "鳳溪廖萬石堂中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "鳳溪第一中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香海正覺蓮社佛教馬錦燦紀念英文中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港道教聯合會鄧顯紀念中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局馬錦明中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "上水官立中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會陳融中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖芳濟各書院",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "田家炳中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院甲寅年總理中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院李嘉誠中學",
+      "homeNet": "NT5",
+      "district": "北區",
+      "servingNets": [
+        "NT5"
+      ]
+    },
+    {
+      "code": "",
+      "name": "神召會康樂中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教大光慈航中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "迦密聖道中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "迦密柏雨中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華基督教會馮梁結紀念中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "中華聖潔會靈風中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "孔教學院大成何郭佩珍中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港教師會李興貴中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "港九街坊婦女會孫方中書院",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港紅卍字會大埔卍慈中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港道教聯合會圓玄學院第二中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "救恩書院",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "靈糧堂劉梅軒中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新界鄉議局大埔區中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "南亞路德會沐恩中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會莫壽增會督中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "大埔三育中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "恩主教書院",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "王肇枝中學",
+      "homeNet": "NT6",
+      "district": "大埔區",
+      "servingNets": [
+        "NT5",
+        "NT6"
+      ]
+    },
+    {
+      "code": "",
+      "name": "浸信會呂明才中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教覺光法師中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "佛教黃允畋中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "明愛馬鞍山中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "HK1",
+        "HK2",
+        "HK3",
+        "HK4",
+        "KL1",
+        "KL2",
+        "KL3",
+        "KL4",
+        "KL5",
+        "NT1",
+        "NT2",
+        "NT3",
+        "NT4",
+        "NT5",
+        "NT6",
+        "NT7",
+        "NT8",
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "青年會書院",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "潮州會館中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "基督書院",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港九龍塘基督教中華宣道會鄭榮之中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港中文大學校友會聯會陳震夏中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東莞工商總會劉百樂中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "梁文燕紀念中學（沙田）",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港中國婦女會馮堯敬紀念中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖母無玷聖心書院",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "沙田蘇浙公學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT2",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教郭得勝中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "樂道中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL2",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "樂善堂楊葛小琳中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "馬鞍山聖若瑟中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "馬鞍山崇真中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL4",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "五育中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "五旬節林漢光中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL2",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局朱敬文中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局胡忠中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL1",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "博愛醫院陳楷紀念中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "沙田官立中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL2",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "沙田循道衞理中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "沙田培英中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL2",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "沙田崇真中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會林裘謀中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖公會曾肇添中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "聖羅撒書院",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "KL3",
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "台山商會中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "曾璧山（崇蘭）中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院馮黃鳳亭中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院黃鳳翎中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院邱金元中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁濟醫院董之英紀念中學",
+      "homeNet": "NT7",
+      "district": "沙田區",
+      "servingNets": [
+        "NT7"
+      ]
+    },
+    {
+      "code": "",
+      "name": "基督教宣道會宣基中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "迦密主恩中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "天主教鳴遠中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "KL4",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "新界西貢坑口區鄭植之中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "KL4",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香海正覺蓮社佛教正覺中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "港澳信義會慕德中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "KL4",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港道教聯合會圓玄學院第三中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "景嶺書院",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "馬錦明慈善基金馬陳端喜紀念中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "寶覺中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局甲子何玉清中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "博愛醫院八十週年鄧英喜中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "西貢崇真天主教學校（中學部）",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "KL4",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "順德聯誼總會鄭裕彤中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "將軍澳官立中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東華三院呂潤財紀念中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "威靈頓教育機構張沛松紀念中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁濟醫院靚次伯紀念中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "KL4",
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "仁濟醫院王華湘中學",
+      "homeNet": "NT8",
+      "district": "西貢區",
+      "servingNets": [
+        "NT8"
+      ]
+    },
+    {
+      "code": "",
+      "name": "明愛胡振中書院",
+      "homeNet": "NT9",
+      "district": "離島區",
+      "servingNets": [
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "香港教育工作者聯會黃楚標中學",
+      "homeNet": "NT9",
+      "district": "離島區",
+      "servingNets": [
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "嗇色園主辦可譽中學暨可譽小學",
+      "homeNet": "NT9",
+      "district": "離島區",
+      "servingNets": [
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "靈糧堂怡文中學",
+      "homeNet": "NT9",
+      "district": "離島區",
+      "servingNets": [
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "保良局馬錦明夫人章馥仙中學",
+      "homeNet": "NT9",
+      "district": "離島區",
+      "servingNets": [
+        "NT9"
+      ]
+    },
+    {
+      "code": "",
+      "name": "東涌天主教學校",
+      "homeNet": "NT9",
+      "district": "離島區",
+      "servingNets": [
+        "NT9"
+      ]
+    }
   ]
 }
