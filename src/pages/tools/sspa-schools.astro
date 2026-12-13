@@ -1,0 +1,446 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import sspaData from '../../data/sspa-schools.json';
+
+const netEntries = Object.entries(sspaData.nets);
+const syncedDate = new Date(sspaData.lastSyncedAt).toLocaleDateString('zh-HK', {
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`升中校網速查＋Gemini 比較器 · DATA.GOV.HK | ${SITE.brandZh}`}
+  description="按香港 18 區教育局 SSPA 校網快速篩選中學，揀選最多 5 間心水學校，一鍵複製去 Gemini 客觀比較車程同特色。"
+  currentPath="/tools/sspa-schools/"
+>
+  <section class="section-block">
+    <div class="wrap">
+      <a class="back-link" href="/tools/">← 返回免費生活工具</a>
+      <div class="tool-header">
+        <div>
+          <div class="badge-row">
+            <span class="pill pill-live">● 官方校網數據</span>
+            <span class="pill pill-white">來源：教育局 SSPA 學校網</span>
+            {sspaData.isSampleData && (
+              <span class="pill pill-blush">精選示範名單（啟用 GitHub Actions 後同步全港完整名單）</span>
+            )}
+          </div>
+          <h1 class="section-title">升中校網速查＋心水比較器</h1>
+          <p class="section-lede">
+            放工返屋企想做定升中功課，但唔想睇論壇睇到好焦慮？揀你嘅校網，剔最多 5 間心水學校，一鍵複製去 Gemini 客觀比較車程、教學語言同校風。
+          </p>
+        </div>
+        <div class="sync-box">
+          <span>資料同步</span>
+          <strong>{syncedDate}</strong>
+        </div>
+      </div>
+
+      <!-- Sticky Shortlist Bar -->
+      <div class="card card-sage shortlist-bar">
+        <div class="shortlist-info">
+          <strong id="sl-count">心水比較清單：0 / 5 間</strong>
+          <span id="sl-names">喺下面撳「＋加入比較」，就可以生成乾淨嘅 Gemini 比較指令。</span>
+        </div>
+        <div class="shortlist-actions">
+          <input
+            type="text"
+            id="sl-mtr"
+            placeholder="屋企附近港鐵站（例：沙田站）"
+            aria-label="屋企附近港鐵站"
+          />
+          <button type="button" class="btn" id="copy-school-btn">
+            複製去 Gemini 比較
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="clear-school-btn" hidden>
+            清除
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-bar">
+        <label class="field-group">
+          <span>選擇校網 / 地區</span>
+          <select id="net-select">
+            <option value="ALL">全港 18 區（全部）</option>
+            {netEntries.map(([code, label]) => (
+              <option value={code}>{code} · {label}</option>
+            ))}
+          </select>
+        </label>
+
+        <label class="field-group" style="flex: 1;">
+          <span>搜尋學校名稱</span>
+          <input
+            type="search"
+            id="school-search"
+            placeholder="輸入關鍵字（例：沙田、九龍、書院）"
+          />
+        </label>
+
+        <label class="toggle-check">
+          <input type="checkbox" id="include-serving" checked />
+          <span>包含他區服務本網中學</span>
+        </label>
+      </div>
+
+      <p class="results-meta" id="school-results-meta">顯示 {sspaData.schools.length} 間中學</p>
+
+      <div class="grid-3 school-grid" id="school-grid">
+        {sspaData.schools.map((sch) => (
+          <article
+            class="card school-card"
+            data-code={sch.code}
+            data-name={sch.name}
+            data-homenet={sch.homeNet}
+            data-district={sch.district}
+            data-serving={sch.servingNets.join(',')}
+            data-search={`${sch.name} ${sch.district} ${sch.homeNet}`.toLowerCase()}
+          >
+            <div class="school-top">
+              <span class="pill pill-sage">{sch.homeNet} · {sch.district}</span>
+              <span class="school-code">#{sch.code}</span>
+            </div>
+            <h3>{sch.name}</h3>
+            <p class="serving-line">
+              服務校網：{sch.servingNets.join('、')}
+            </p>
+            <button type="button" class="btn btn-outline btn-sm add-school-btn">
+              ＋ 加入比較
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <!-- Privacy & Calm Reminder -->
+      <div class="card card-blush funnel-card">
+        <div>
+          <span class="pill pill-white">私隱＋零焦慮提醒</span>
+          <h3>貼去 Gemini 時，唔需要輸入小朋友全名或現讀小學</h3>
+          <p>只需輸入附近港鐵站同小朋友性格（例如：鍾意閱讀、怕太催谷），已經足夠做好客觀功課。</p>
+        </div>
+        <a class="btn" href="/#free">免費攞 10 張指令卡</a>
+      </div>
+
+      <p class="data-credit">
+        資料來源：<a href={sspaData.sourceUrl} target="_blank" rel="noopener">{sspaData.sourceName}</a>（不包括不參加中學學位分配辦法之直資／私立中學）。實際派位及收生詳情請以教育局及各校官方公布為準。
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.school-card'));
+      const netSelect = document.getElementById('net-select');
+      const searchInput = document.getElementById('school-search');
+      const includeServing = document.getElementById('include-serving');
+      const metaEl = document.getElementById('school-results-meta');
+      const countEl = document.getElementById('sl-count');
+      const namesEl = document.getElementById('sl-names');
+      const mtrInput = document.getElementById('sl-mtr');
+      const copyBtn = document.getElementById('copy-school-btn');
+      const clearBtn = document.getElementById('clear-school-btn');
+
+      const MAX_SHORTLIST = 5;
+      const shortlist = new Map();
+
+      function updateShortlistUi() {
+        countEl.textContent = `心水比較清單：${shortlist.size} / ${MAX_SHORTLIST} 間`;
+        if (shortlist.size === 0) {
+          namesEl.textContent = '喺下面撳「＋加入比較」，就可以生成乾淨嘅 Gemini 比較指令。';
+          clearBtn.hidden = true;
+        } else {
+          namesEl.textContent = Array.from(shortlist.values()).join('、');
+          clearBtn.hidden = false;
+        }
+      }
+
+      function applyFilters() {
+        const net = netSelect.value;
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const allowCross = includeServing.checked;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const homeNet = card.dataset.homenet || '';
+          const serving = (card.dataset.serving || '').split(',');
+          const hay = card.dataset.search || '';
+
+          const matchNet =
+            net === 'ALL' ||
+            homeNet === net ||
+            (allowCross && serving.includes(net));
+          const matchQ = !q || hay.includes(q);
+
+          const show = matchNet && matchQ;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+
+        metaEl.textContent = `顯示 ${visible} 間中學`;
+      }
+
+      netSelect.addEventListener('change', applyFilters);
+      searchInput.addEventListener('input', applyFilters);
+      includeServing.addEventListener('change', applyFilters);
+
+      cards.forEach((card) => {
+        const btn = card.querySelector('.add-school-btn');
+        btn.addEventListener('click', () => {
+          const code = card.dataset.code;
+          const label = `${card.dataset.name}（${card.dataset.district}）`;
+          if (shortlist.has(code)) {
+            shortlist.delete(code);
+            card.classList.remove('is-selected');
+            btn.textContent = '＋ 加入比較';
+          } else {
+            if (shortlist.size >= MAX_SHORTLIST) {
+              window.showToast('一次最多比較 5 間心水學校，方便睇得清楚');
+              return;
+            }
+            shortlist.set(code, label);
+            card.classList.add('is-selected');
+            btn.textContent = '✓ 已加入';
+          }
+          updateShortlistUi();
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        shortlist.clear();
+        cards.forEach((card) => {
+          card.classList.remove('is-selected');
+          const btn = card.querySelector('.add-school-btn');
+          if (btn) btn.textContent = '＋ 加入比較';
+        });
+        updateShortlistUi();
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const picked =
+          shortlist.size > 0
+            ? Array.from(shortlist.values())
+            : cards
+                .filter((c) => !c.hidden)
+                .slice(0, 3)
+                .map((c) => `${c.dataset.name}（${c.dataset.district}）`);
+
+        const mtr = (mtrInput.value || '').trim() || '【填入附近港鐵站，例：沙田站】';
+
+        const prompt = `你係一位冷靜、客觀嘅香港升中資料整理助手。以下係我初步揀出嚟嘅心水中學名單：
+${picked.map((s, i) => `${i + 1}. ${s}`).join('\n')}
+
+屋企附近地標／港鐵站：${mtr}
+小朋友性格與興趣（不含真實姓名）：【例如：慢熱、鍾意畫畫同閱讀】
+
+請用表格幫我整理：
+1. 由上述港鐵站出發嘅大約返學車程同交通方式
+2. 辦學團體、主要教學語言取向同校風特色
+3. 值得留意嘅課外活動或支援特色
+4. 建議我去學校開放日或睇《中學概覽》時，可以重點問嘅 3 條問題
+
+請用平和、唔製造焦慮嘅香港廣東話口語回答。如果你對某間學校最新資料唔肯定，請直接標明「需再核對官方《中學概覽》」，唔好估。`;
+
+        window.copyToClipboard(prompt, '已複製校網比較指令！開 Gemini 貼上就用得');
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .tool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sync-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 18px;
+    text-align: right;
+  }
+
+  .sync-box span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .sync-box strong {
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .shortlist-bar {
+    position: sticky;
+    top: 78px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+  }
+
+  .shortlist-info strong {
+    display: block;
+    color: var(--ink);
+    font-size: 16px;
+  }
+
+  .shortlist-info span {
+    font-size: 13.5px;
+    color: var(--ink-body);
+  }
+
+  .shortlist-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .shortlist-actions input {
+    padding: 9px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-sage);
+    background: var(--surface);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    min-width: 210px;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 220px;
+  }
+
+  .field-group span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .field-group select,
+  .field-group input {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .toggle-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    padding-bottom: 10px;
+    cursor: pointer;
+  }
+
+  .results-meta {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .school-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .school-card.is-selected {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 2px rgba(110, 133, 107, 0.2);
+  }
+
+  .school-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .school-code {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .school-card h3 {
+    margin: 2px 0 0;
+    font-size: 17.5px;
+    color: var(--ink);
+  }
+
+  .serving-line {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .funnel-card {
+    margin-top: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .funnel-card h3 {
+    margin: 8px 0 6px;
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  .funnel-card p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .data-credit {
+    margin-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>

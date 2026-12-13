@@ -1,0 +1,1270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import {
+  PAID_PRODUCTS,
+  BUNDLE_OFFER,
+  FREE_DOWNLOADS,
+  TONIGHT_PROMPTS,
+} from '../data/products';
+import fbFeed from '../data/facebook-feed.json';
+
+const featuredProduct = PAID_PRODUCTS.find((p) => p.featured);
+const gridProducts = PAID_PRODUCTS.filter((p) => !p.featured);
+const latestReels = fbFeed.items.slice(0, 3);
+
+function resolveCta(stage: string, url: string, liveLabel: string, waitlistLabel = '登記早鳥通知') {
+  if (stage === 'live' && url) {
+    return { href: url, label: liveLabel, disabled: false, external: true };
+  }
+  if (stage === 'waitlist' && (url || SITE.waitlistFormUrl)) {
+    return { href: url || SITE.waitlistFormUrl, label: waitlistLabel, disabled: false, external: true };
+  }
+  if (stage === 'waitlist') {
+    return { href: SITE.facebookMessengerUrl, label: 'FB 私訊預留早鳥', disabled: false, external: true };
+  }
+  return { href: '', label: '即將推出', disabled: true, external: false };
+}
+
+function formatSyncDate(iso: string) {
+  try {
+    return new Date(iso).toLocaleDateString('zh-HK', {
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+    });
+  } catch {
+    return iso;
+  }
+}
+---
+
+<BaseLayout
+  title={`${SITE.brandZh} · ${SITE.brandEn} | 香港返工媽媽 AI 小工具`}
+  description={SITE.description}
+  currentPath="/"
+>
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">{SITE.brandZh} · {SITE.brandEn}</p>
+        <h1 class="hero-title">
+          工作再忙，<br />
+          都有豆腐幫忙。<span class="heart" aria-hidden="true">♥</span>
+        </h1>
+        <p class="hero-lede">
+          香港返工媽媽嘅 AI 小工具與免費生活速查站：每日自動更新嘅超市格價、升中校網、即用廣東話指令卡，仲有你隻貓嘅巨貓短片。免費版 Gemini、ChatGPT 已經用得。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="/tools/">用免費生活工具</a>
+          <a class="btn btn-outline" href="#free">免費攞 10 張指令卡</a>
+        </div>
+        <p class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          試業中：免費工具同免費指令卡即時可用；付費產品按階段陸續推出，付款連結開咗先會收費。
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="/images/hero-family.jpg"
+          alt="阿晴、2 米高巨型貓豆腐同 5 歲樂樂喺香港屋企梳化上用電腦"
+          width="600"
+          height="450"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <!-- Soft pastel wave ribbon -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 36" preserveAspectRatio="none">
+        <path
+          d="M0,20 C360,36 720,4 1080,20 C1260,28 1360,24 1440,18"
+          fill="none"
+          stroke="#EED9D6"
+          stroke-width="4"
+        />
+        <path
+          d="M0,26 C380,10 760,34 1140,16 C1290,9 1380,14 1440,22"
+          fill="none"
+          stroke="#DCE6DA"
+          stroke-width="4"
+        />
+      </svg>
+    </div>
+
+    <!-- Meet the Tofu Family -->
+    <div class="wrap">
+      <div class="card card-sage family-card">
+        <img
+          class="family-avatar"
+          src="/images/tofu-sheet.jpg"
+          alt="巨型貓豆腐角色參考圖"
+          width="110"
+          height="110"
+        />
+        <div class="family-body">
+          <h2>認識豆腐一家</h2>
+          <p>
+            巨型貓咪豆腐登場！職場媽媽阿晴善用 AI 處理工作，帶 5 歲女兒樂樂趣味學習。豆腐係一隻 2 米高嘅長毛金吉拉混銀漸層貓，溫柔又黏人；豆腐做到嘅，你用 AI 都做到。
+          </p>
+          <div class="family-tags">
+            <span class="pill pill-white">工作</span>
+            <span class="pill pill-white">家務</span>
+            <span class="pill pill-white">陪伴</span>
+            <span class="pill pill-white">成長</span>
+          </div>
+          <p class="family-whisper">放心，外婆一直喺門後面睇住。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Facebook Feed (Auto-Synced) -->
+  <section id="reels" class="section-block">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div>
+          <p class="eyebrow">Facebook 最新短片 · 自動同步</p>
+          <h2 class="section-title">睇吓豆腐今日又幫手做乜</h2>
+          <p class="section-lede">
+            撳一下，就會喺新分頁開 Facebook 播放。每次 @mama.tofu.family 出新片，網站會經自動化流程自動更新。
+          </p>
+        </div>
+        <span class="pill pill-sage sync-pill">
+          最近同步：{formatSyncDate(fbFeed.lastSyncedAt)}
+        </span>
+      </div>
+
+      <div class="grid-3 reels-grid">
+        {latestReels.map((reel) => (
+          <a class="reel-card" href={reel.url} target="_blank" rel="noopener">
+            <div class="reel-thumb">
+              <img src={reel.thumbnail} alt={reel.title} loading="lazy" />
+              <span class="play-badge" aria-hidden="true">▶</span>
+              <span class="duration-badge">{reel.duration}</span>
+              {reel.aiLabeled && <span class="ai-badge">AI 內容</span>}
+            </div>
+            <div class="reel-info">
+              <span class="reel-cat">{reel.category}</span>
+              <h3>{reel.title}</h3>
+              <p>{reel.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="reels-footer">
+        <a class="btn btn-outline" href={`${SITE.facebookUrl}/reels/`} target="_blank" rel="noopener">
+          喺 Facebook 睇全部短片
+        </a>
+        <span class="micro-note">短片由 AI 協助生成，經人手覆核並標示「AI 內容」。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: Traffic-Driving data.gov.hk Tools Hub -->
+  <section id="tools" class="section-block tools-band">
+    <div class="wrap">
+      <p class="eyebrow">免費生活工具 · DATA.GOV.HK 開放數據</p>
+      <h2 class="section-title">放工搭車 3 分鐘搞掂：返工媽媽速查工具</h2>
+      <p class="section-lede">
+        唔使註冊、零廣告、唔收集你屋企資料。直接過濾香港政府開放數據，一鍵複製去 Gemini 幫你諗晚餐或者比較校網。
+      </p>
+
+      <div class="grid-2">
+        <article class="card tool-card">
+          <div class="tool-meta">
+            <span class="pill pill-live">● 已上線 · 每日自動更新</span>
+            <span class="pill pill-white">消委會網上價格一覽通</span>
+          </div>
+          <h3>返工媽媽超市格價雷達</h3>
+          <p>
+            自動篩走雜項，專睇返工媽媽最常買嘅快手晚餐食材、米麵油鹽、小朋友奶類零食同家居日用品。揀幾樣特價貨，一鍵複製去 Gemini 幫你出今晚食譜同購物清單。
+          </p>
+          <div class="tool-actions">
+            <a class="btn" href="/tools/price-watch/">立即格價＋複製去 Gemini →</a>
+          </div>
+        </article>
+
+        <article class="card tool-card">
+          <div class="tool-meta">
+            <span class="pill pill-live">● 已上線 · 官方校網數據</span>
+            <span class="pill pill-white">教育局 SSPA 校網</span>
+          </div>
+          <h3>升中校網速查＋心水比較器</h3>
+          <p>
+            按全港 18 區校網（HK1–NT9）快速篩選中學，加入最多 5 間心水學校，一鍵生成溫和、唔製造焦慮嘅 Gemini 比較指令（比較車程、教學語言同特色）。
+          </p>
+          <div class="tool-actions">
+            <a class="btn" href="/tools/sspa-schools/">查校網＋複製去 Gemini →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="tools-more-row">
+        <span>陸續加入：課餘託管及暫託速查、週末自修室及康文署場地、圖書館熱門童書清單</span>
+        <a href="/tools/">睇全部工具路線圖 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phased Paid Products ("Piece by Piece") -->
+  <section id="products" class="section-block">
+    <div class="wrap">
+      <p class="eyebrow">按階段陸續推出 · 逐件做好先賣</p>
+      <h2 class="section-title">豆腐嘅小工具</h2>
+      <p class="section-lede">
+        每樣都用 AI 幫手整，再由我哋逐樣睇過同實測。我哋唔會一次過推晒，而係逐件做好先開賣；你可以先免費試用，啱用先登記早鳥。
+      </p>
+
+      {featuredProduct && (
+        <article class="card featured-product">
+          <div class="featured-visual">
+            <img
+              src="/images/tofu-sheet.jpg"
+              alt="巨型貓豆腐訂製短片示範"
+              loading="lazy"
+            />
+            <span class="ai-caption-badge">示範片段 · AI 生成</span>
+          </div>
+          <div class="featured-content">
+            <div class="badge-row">
+              <span class="pill pill-blush">{featuredProduct.badgePrimary}</span>
+              {featuredProduct.badgeSecondary && (
+                <span class="pill pill-sage">{featuredProduct.badgeSecondary}</span>
+              )}
+            </div>
+            <h3>{featuredProduct.title}</h3>
+            <p class="product-sub">{featuredProduct.subtitle}</p>
+            <ul class="product-bullets">
+              {featuredProduct.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+            <div class="price-bar">
+              <span class="price-num">{featuredProduct.priceText}</span>
+              {featuredProduct.priceUnit && (
+                <span class="price-unit">{featuredProduct.priceUnit}</span>
+              )}
+            </div>
+            {(() => {
+              const cta = resolveCta(
+                featuredProduct.stage,
+                featuredProduct.ctaUrl,
+                '立即預訂',
+                '登記 1 月中首批名額'
+              );
+              return cta.disabled ? (
+                <span class="btn btn-soft btn-full">{cta.label}</span>
+              ) : (
+                <a class="btn btn-full" href={cta.href} target="_blank" rel="noopener">
+                  {cta.label}
+                </a>
+              );
+            })()}
+          </div>
+        </article>
+      )}
+
+      <div class="grid-2 products-grid">
+        {gridProducts.map((product) => {
+          const cta = resolveCta(product.stage, product.ctaUrl, '立即購買', '登記早鳥通知');
+          return (
+            <article class="card product-card">
+              <div class="product-head">
+                <img
+                  class="product-thumb"
+                  src="/images/tofu-sheet.jpg"
+                  alt=""
+                  width="52"
+                  height="52"
+                  loading="lazy"
+                />
+                <div class="badge-row">
+                  <span class="pill pill-blush">{product.badgePrimary}</span>
+                  {product.badgeSecondary && (
+                    <span class="pill pill-sage">{product.badgeSecondary}</span>
+                  )}
+                </div>
+              </div>
+              <h3>{product.title}</h3>
+              <p class="product-sub">{product.subtitle}</p>
+              <ul class="product-bullets">
+                {product.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+              <p class="format-note">{product.formatNote}</p>
+              <div class="price-bar">
+                <span class="price-num">{product.priceText}</span>
+                {product.priceUnit && <span class="price-unit">{product.priceUnit}</span>}
+              </div>
+              {cta.disabled ? (
+                <span class="btn btn-soft btn-full">{cta.label}</span>
+              ) : (
+                <a class="btn btn-full" href={cta.href} target="_blank" rel="noopener">
+                  {cta.label}
+                </a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Bundle Strip -->
+      <div class="bundle-strip">
+        <div>
+          <span class="pill pill-blush">{BUNDLE_OFFER.badge}</span>
+          <h3>{BUNDLE_OFFER.title}</h3>
+          <span class="compare-price">{BUNDLE_OFFER.compareText}</span>
+        </div>
+        <div class="bundle-right">
+          <span class="price-num">{BUNDLE_OFFER.priceText}</span>
+          <span class="btn btn-soft">即將推出</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Downloads & Tonight's 3 Prompts -->
+  <section id="free" class="section-block">
+    <div class="wrap">
+      <p class="eyebrow">免費下載</p>
+      <h2 class="section-title">先攞免費嘢試吓</h2>
+      <p class="section-lede">留低 email 或喺 Facebook 留言「貓」就收到檔案，唔使俾錢。</p>
+
+      <div class="grid-3 freebies-grid">
+        {FREE_DOWNLOADS.map((item) => {
+          const cta = resolveCta(
+            item.stage,
+            item.ctaUrl,
+            '免費下載',
+            item.ctaLabel || '免費登記領取'
+          );
+          return (
+            <article class="card card-sage freebie-card">
+              <span class="pill pill-blush">{item.badge}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <div class="freebie-cta">
+                {cta.disabled ? (
+                  <span class="btn btn-soft btn-full">{cta.label}</span>
+                ) : (
+                  <a class="btn btn-full" href={cta.href} target="_blank" rel="noopener">
+                    {cta.label}
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Tonight's 3 Interactive Copy-Paste Prompts -->
+      <div class="tonight-block">
+        <h3 class="sub-section-title">今晚就用得：3 條指令</h3>
+        <p class="section-lede">粉紅色位係填空位，換成你自己嘅資料。用之前睇埋下面嗰句「用前檢查」。</p>
+
+        <div class="grid-3 prompts-grid">
+          {TONIGHT_PROMPTS.map((item) => (
+            <article class="card prompt-card">
+              <span class="pill pill-sage">{item.tag}</span>
+              <h4>{item.title}</h4>
+              <pre class="prompt-box" id={item.id}>{item.prompt}</pre>
+              <p class="prompt-check">
+                <strong>用前檢查：</strong>{item.check}
+              </p>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm copy-prompt-btn"
+                data-copy-target={item.id}
+              >
+                複製指令
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tofu Weekly Newsletter Blush Banner -->
+      <div class="card card-blush newsletter-banner">
+        <div>
+          <span class="newsletter-eyebrow">豆腐週報</span>
+          <h3>每星期一封，一個 AI 慳時間小技巧</h3>
+          <p>新短片、新免費工具、新指令卡同早鳥名額，第一時間話你知。隨時可以取消訂閱。</p>
+        </div>
+        <div>
+          {SITE.newsletterFormUrl ? (
+            <a class="btn" href={SITE.newsletterFormUrl} target="_blank" rel="noopener">
+              免費訂閱週報
+            </a>
+          ) : (
+            <a class="btn" href={SITE.facebookMessengerUrl} target="_blank" rel="noopener">
+              FB 留言「貓」先收指令卡
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Buy & Trust -->
+  <section id="how-to-buy" class="section-block">
+    <div class="wrap">
+      <p class="eyebrow">點樣買</p>
+      <h2 class="section-title">三步，就收到檔案</h2>
+
+      <div class="buy-grid">
+        <ol class="steps-list">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>揀產品，撳「立即購買」</strong>
+              <p>會開去 Payhip 嘅網上收銀頁，過程安全透明。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>用信用卡、Apple Pay 或 Google Pay 付款</strong>
+              <p>想用 FPS 轉數快或 PayMe，可以直接 Facebook 私訊我哋。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>即時收到 email 下載連結</strong>
+              <p>訂製短片會請你上載貓相，3 日內交片。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="card help-card">
+          <img
+            src="/images/tofu-sheet.jpg"
+            alt="豆腐客服小圖"
+            width="64"
+            height="64"
+            loading="lazy"
+          />
+          <div>
+            <h3>有問題？</h3>
+            <p>Facebook 私訊我哋，我哋會親自覆。</p>
+            <a class="btn btn-outline btn-sm" href={SITE.facebookMessengerUrl} target="_blank" rel="noopener">
+              Facebook 私訊我哋
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-block">
+        <p class="eyebrow">點樣製作</p>
+        <h2 class="section-title">每樣嘢，我哋都試過先放上嚟</h2>
+        <div class="grid-3 trust-grid">
+          <div>
+            <h3>免費版實測</h3>
+            <p>每條指令都喺免費版 Gemini 同 ChatGPT 試過，唔使另外課金。</p>
+          </div>
+          <div>
+            <h3>AI 幫手整，人手覆核</h3>
+            <p>AI 幫手整理同起稿，內容由我哋逐條睇過先收錄。</p>
+          </div>
+          <div>
+            <h3>唔使上載真資料</h3>
+            <p>示範全部用虛構例子，亦會教你上載前點樣遮走名同敏感資料。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section-block">
+    <div class="wrap">
+      <p class="eyebrow">常見問題</p>
+      <h2 class="section-title">買之前，你可能想知</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>要付費 AI 先用得嗎？</summary>
+          <p>唔使。所有免費工具嘅「複製去 Gemini」功能同指令卡，都係專為免費版 Gemini 同 ChatGPT 而寫。</p>
+        </details>
+        <details class="faq-item">
+          <summary>幾時推出？點樣付款？</summary>
+          <p>我哋會逐件做好先開賣。未開賣嘅產品唔會收任何費用；開賣後會經 Payhip 網上收銀頁付款，亦接受 FPS / PayMe（請 Facebook 私訊）。</p>
+        </details>
+        <details class="faq-item">
+          <summary>可唔可以退款？</summary>
+          <p>數碼下載檔案一經下載恕不設退款；訂製短片包一次修改，如未開始製作前取消可獲全額退款。</p>
+        </details>
+        <details class="faq-item">
+          <summary>訂製短片，我隻貓嘅相會點處理？</summary>
+          <p>請只傳貓咪嘅相，唔好包含真人或小朋友樣貌。相片只用於製作你嘅訂製短片，交片後 30 日內會徹底刪除。</p>
+        </details>
+        <details class="faq-item">
+          <summary>冇養貓都啱用嗎？</summary>
+          <p>絕對啱用！超市格價、升中校網工具、10 張指令卡同 Master Prompts 合集大部分都係關於返工、學校同屋企雜務。</p>
+        </details>
+        <details class="faq-item">
+          <summary>網站會收集我咩資料？</summary>
+          <p>免費工具（超市格價、升中校網）完全唔使登入，亦唔會儲存你嘅搜尋紀錄。登記免費下載只需電郵，隨時可取消訂閱。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Legal -->
+  <section id="contact" class="section-block">
+    <div class="wrap">
+      <p class="eyebrow">聯絡我哋</p>
+      <h2 class="section-title">訂製短片、品牌合作，搵我哋傾</h2>
+      <p class="section-lede">
+        寵物店、寵物美容、貓 cafe 或者親子品牌想合作，或者想一次訂幾條短片，都可以直接聯絡我哋。
+      </p>
+
+      <div class="grid-3 contact-grid">
+        <div class="card contact-card">
+          <h3>WhatsApp</h3>
+          <p>最快回覆。訂製短片請講埋貓嘅名同想要嘅場景。</p>
+          {SITE.whatsappUrl ? (
+            <a class="btn btn-outline btn-full" href={SITE.whatsappUrl} target="_blank" rel="noopener">
+              WhatsApp 聯絡我哋
+            </a>
+          ) : (
+            <span class="btn btn-outline btn-full disabled-outline">WhatsApp 即將開通</span>
+          )}
+        </div>
+
+        <div class="card contact-card">
+          <h3>Facebook</h3>
+          <p>睇最新短片，或者私訊我哋（留言「貓」拎免費指令卡）。</p>
+          <a class="btn btn-outline btn-full" href={SITE.facebookMessengerUrl} target="_blank" rel="noopener">
+            Facebook 私訊我哋
+          </a>
+        </div>
+
+        <div class="card contact-card">
+          <h3>電郵</h3>
+          <p>{SITE.contactEmail || '即將提供（可先以 Facebook 私訊聯絡）'}</p>
+          {SITE.contactEmail && (
+            <a class="btn btn-outline btn-full" href={`mailto:${SITE.contactEmail}`}>
+              發送電郵
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div id="legal" class="faq-list legal-list">
+        <details class="faq-item">
+          <summary>私隱政策</summary>
+          <p>
+            本網站（olmamahk.com）遵守香港《個人資料（私隱）條例》（PDPO）。除你主動填寫早鳥或免費下載表格所提供嘅電郵地址外，本網站唔會收集任何個人識別資料，亦唔會向第三方出售或分享你嘅資料。你可隨時透過 Facebook 私訊要求查閱或刪除電郵紀錄。
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>免責聲明</summary>
+          <p>
+            本網站提供之 AI 指令、超市價格及學校校網資料僅供參考。政府開放數據來自 DATA.GOV.HK（消費者委員會及教育局），實際價格、貨存及收生安排請以相關商戶及官方最新公布為準。所有寵物或兒童相關內容均唔構成醫療、獸醫或專業教育建議；如有疑問，請諮詢註冊醫生或獸醫。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (!el) return;
+        const ok = await window.copyToClipboard(el.textContent || '', '已複製指令！去 Gemini 貼上就用得');
+        if (ok) {
+          const orig = btn.textContent;
+          btn.textContent = '已複製 ✓';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1800);
+        }
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero-section {
+    padding-top: 34px;
+    padding-bottom: 16px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .hero-title {
+    margin: 0 0 18px;
+    font-size: clamp(36px, 5.5vw, 54px);
+    line-height: 1.18;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title .heart {
+    color: var(--heart);
+    font-size: 0.72em;
+    vertical-align: 4px;
+  }
+
+  .hero-lede {
+    margin: 0 0 24px;
+    font-size: 16px;
+    color: var(--ink-body);
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .hero-status {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--heart);
+    flex-shrink: 0;
+  }
+
+  .hero-visual img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 82% center;
+    border-radius: 26px;
+    box-shadow: 0 14px 36px rgba(70, 53, 41, 0.09);
+  }
+
+  /* Family Card */
+  .family-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 28px;
+  }
+
+  .family-avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 42%;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 14px rgba(70, 53, 41, 0.08);
+    flex-shrink: 0;
+  }
+
+  .family-body h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  .family-body p {
+    margin: 0 0 12px;
+    font-size: 15px;
+  }
+
+  .family-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .family-whisper {
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: var(--muted);
+  }
+
+  /* Reels */
+  .section-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .sync-pill {
+    margin-top: 6px;
+  }
+
+  .reel-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .reel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .reel-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-warm);
+    overflow: hidden;
+  }
+
+  .reel-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  .play-badge {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    padding-left: 3px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+
+  .duration-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(40, 32, 26, 0.78);
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .ai-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .reel-info {
+    padding: 18px;
+  }
+
+  .reel-cat {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sage);
+    margin-bottom: 4px;
+  }
+
+  .reel-info h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .reel-info p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .reels-footer {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .micro-note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Data.gov.hk Tools Band */
+  .tools-band {
+    background: linear-gradient(180deg, rgba(233, 240, 231, 0.45), rgba(250, 248, 244, 0));
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tool-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tool-card h3 {
+    margin: 0;
+    font-size: 21px;
+    color: var(--ink);
+  }
+
+  .tool-card p {
+    margin: 0;
+    font-size: 14.5px;
+    flex: 1;
+  }
+
+  .tool-actions {
+    padding-top: 6px;
+  }
+
+  .tools-more-row {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .tools-more-row a {
+    font-weight: 600;
+  }
+
+  /* Products */
+  .featured-product {
+    display: grid;
+    grid-template-columns: 0.92fr 1.15fr;
+    gap: 28px;
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+
+  .featured-visual {
+    position: relative;
+    min-height: 300px;
+    background: var(--surface-warm);
+  }
+
+  .featured-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .ai-caption-badge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .featured-content {
+    padding: 28px 28px 28px 4px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .featured-content h3,
+  .product-card h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    color: var(--ink);
+  }
+
+  .product-sub {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    color: var(--ink-body);
+  }
+
+  .product-bullets {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--ink-body);
+    display: grid;
+    gap: 5px;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .product-thumb {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center 38%;
+    border: 1px solid var(--line);
+  }
+
+  .format-note {
+    margin: auto 0 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .price-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .price-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .price-unit {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .bundle-strip {
+    margin-top: 22px;
+    border: 1.5px dashed #D3C9BD;
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  .bundle-strip h3 {
+    margin: 8px 0 4px;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .compare-price {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .bundle-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Freebies & Prompts */
+  .freebie-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .freebie-card h3 {
+    margin: 4px 0 0;
+    font-size: 19px;
+    color: var(--ink);
+  }
+
+  .freebie-card p {
+    margin: 0;
+    font-size: 14px;
+    flex: 1;
+  }
+
+  .freebie-cta {
+    margin-top: 12px;
+  }
+
+  .tonight-block {
+    margin-top: 44px;
+  }
+
+  .sub-section-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .prompt-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .prompt-card h4 {
+    margin: 2px 0 0;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .prompt-box {
+    margin: 0;
+    padding: 14px;
+    background: var(--surface-warm);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: var(--ink-body);
+    flex: 1;
+  }
+
+  .prompt-check {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .prompt-check strong {
+    color: var(--ink);
+  }
+
+  /* Newsletter */
+  .newsletter-banner {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 28px 30px;
+  }
+
+  .newsletter-eyebrow {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--blush-ink);
+  }
+
+  .newsletter-banner h3 {
+    margin: 4px 0 6px;
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .newsletter-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-body);
+  }
+
+  /* How to buy */
+  .buy-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 48px;
+  }
+
+  .steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+
+  .steps-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface-blush);
+    color: var(--blush-ink);
+    font-weight: 700;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .steps-list strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .steps-list p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .help-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .help-card img {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .help-card h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .help-card p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .trust-block {
+    padding-top: 12px;
+  }
+
+  .trust-grid h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    color: var(--ink);
+  }
+
+  .trust-grid p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* Contact & Legal */
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-card h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .contact-card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .disabled-outline {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .disabled-outline:hover {
+    transform: none;
+    background: transparent;
+    border-color: #C7C0B6;
+    color: var(--ink);
+  }
+
+  .legal-list {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .featured-product,
+    .buy-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-content {
+      padding: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .family-card {
+      flex-direction: column;
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

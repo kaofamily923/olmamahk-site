@@ -1,0 +1,51 @@
+name: Auto-Sync Facebook & DATA.GOV.HK to olmamahk.com
+
+on:
+  # Run every morning at 07:30 Hong Kong Time (23:30 UTC)
+  schedule:
+    - cron: '30 23 * * *'
+  # Allow one-click manual sync from GitHub Actions tab
+  workflow_dispatch:
+  # Allow instant sync from Make.com / Zapier when a new Facebook Reel is published
+  repository_dispatch:
+    types: [facebook-new-post, data-refresh]
+
+permissions:
+  contents: write
+
+jobs:
+  sync-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync Facebook Page Feed (@mama.tofu.family)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          DISPATCH_PAYLOAD_JSON: ${{ toJson(github.event.client_payload) }}
+        run: node scripts/sync-facebook.mjs
+
+      - name: Sync Consumer Council Online Price Watch (DATA.GOV.HK)
+        run: node scripts/sync-pricewatch.mjs
+
+      - name: Sync EDB SSPA School Nets (DATA.GOV.HK)
+        run: node scripts/sync-sspa.mjs
+
+      - name: Commit updated data if changed (triggers Cloudflare Pages deploy)
+        run: |
+          git config user.name "Tofu Automation Bot"
+          git config user.email "bot@olmamahk.com"
+          git add src/data/facebook-feed.json src/data/price-watch.json src/data/sspa-schools.json
+          if git diff --cached --quiet; then
+            echo "No data changes today."
+          else
+            git commit -m "chore(sync): auto-update Facebook feed & DATA.GOV.HK datasets"
+            git push
+          fi

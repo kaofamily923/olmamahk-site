@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const LIVE_TOOLS = [
+  {
+    href: '/tools/price-watch/',
+    badge: '已上線 · 每日自動更新',
+    source: '消委會《網上價格一覽通》',
+    title: '返工媽媽超市格價雷達',
+    desc: '過濾出快手晚餐、米麵油鹽、小朋友奶類零食同家居清潔用品。揀幾樣特價貨，一鍵複製去 Gemini 幫你出今晚晚餐食譜同購物清單。',
+    cta: '開啟超市格價雷達 →',
+  },
+  {
+    href: '/tools/sspa-schools/',
+    badge: '已上線 · 官方校網數據',
+    source: '教育局 SSPA 學校網',
+    title: '升中校網速查＋心水比較器',
+    desc: '按全港 18 區校網（HK1–NT9）篩選中學，揀最多 5 間心水學校，一鍵複製去 Gemini 比較車程、教學語言同特色（零焦慮版）。',
+    cta: '開啟升中校網工具 →',
+  },
+];
+
+const UPCOMING_TOOLS = [
+  {
+    phase: '下一階段 · Phase 2',
+    source: '社署課餘託管及暫託服務 API',
+    title: '緊急加班：18 區課餘託管及暫託速查',
+    desc: '突然要 OT 或者家裡有突發事，按區搵鄰近課餘託管 / 偶爾幼兒服務，配埋 Gemini 通知屋企人或姐姐嘅訊息範本。',
+  },
+  {
+    phase: '之後推出 · Phase 3',
+    source: '教育局自修室＋康文署設施數據',
+    title: '週末自修室＋公園放電行程器',
+    desc: '按區搵靜靜溫書嘅自修室或者康文署公園/泳池，一鍵交俾 Gemini 排一個唔使睇芒嘅週末半日行程。',
+  },
+  {
+    phase: '之後推出 · Phase 3',
+    source: '康文署公共圖書館開放數據',
+    title: '圖書館熱門童書／繪本速選',
+    desc: '按年齡同興趣搵實體中英文童書，抄低索書號去附近圖書館借，減少小朋友對住電子螢幕時間。',
+  },
+];
+---
+
+<BaseLayout
+  title={`免費生活工具 · DATA.GOV.HK | ${SITE.brandZh}`}
+  description="香港返工媽媽免費生活速查工具：每日超市格價、升中校網速查，一鍵複製去 Gemini 即用。零廣告、免登入。"
+  currentPath="/tools/"
+>
+  <section class="section-block">
+    <div class="wrap">
+      <p class="eyebrow">DATA.GOV.HK 開放數據 × Gemini 工作流</p>
+      <h1 class="section-title">返工媽媽免費生活工具</h1>
+      <p class="section-lede">
+        每件工具都係幫你喺放工搭車或者夜晚 8 點慳返半個鐘。全部免登入、零廣告、唔儲存你屋企任何私隱資料，每個頁面都有「一鍵複製去 Gemini」掣。
+      </p>
+
+      <div class="grid-2" style="margin-bottom: 44px;">
+        {LIVE_TOOLS.map((tool) => (
+          <article class="card tool-hub-card">
+            <div class="badge-row">
+              <span class="pill pill-live">● {tool.badge}</span>
+              <span class="pill pill-white">{tool.source}</span>
+            </div>
+            <h2>{tool.title}</h2>
+            <p>{tool.desc}</p>
+            <a class="btn" href={tool.href}>{tool.cta}</a>
+          </article>
+        ))}
+      </div>
+
+      <p class="eyebrow">逐件開發路線圖（唔急一次過做晒）</p>
+      <h2 class="section-title" style="font-size: 24px;">即將陸續加入嘅小工具</h2>
+      <div class="grid-3">
+        {UPCOMING_TOOLS.map((tool) => (
+          <article class="card card-sage upcoming-card">
+            <span class="pill pill-blush">{tool.phase}</span>
+            <h3>{tool.title}</h3>
+            <p class="source-tag">數據來源：{tool.source}</p>
+            <p>{tool.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="card card-blush" style="margin-top: 38px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;">
+        <div>
+          <strong style="color: var(--ink); font-size: 18px; display: block; margin-bottom: 4px;">
+            想學點樣將呢啲免費工具配埋 Gemini 每日慳 1 個鐘？
+          </strong>
+          <span style="font-size: 14px;">去 Facebook 睇豆腐示範短片，留言「貓」即時攞 10 張免費指令卡。</span>
+        </div>
+        <a class="btn" href={SITE.facebookUrl} target="_blank" rel="noopener">
+          去 @mama.tofu.family 睇片
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tool-hub-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tool-hub-card h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .tool-hub-card p {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    flex: 1;
+  }
+
+  .upcoming-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .upcoming-card h3 {
+    margin: 4px 0 0;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .upcoming-card .source-tag {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--sage);
+    font-weight: 600;
+  }
+
+  .upcoming-card p {
+    margin: 0;
+    font-size: 14px;
+  }
+</style>

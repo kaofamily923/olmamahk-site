@@ -1,0 +1,455 @@
+/* ==========================================================================
+   olmamahk.com — 職場媽媽與毛孩童 Mama & Tofu Family
+   Warm cream, sage green & soft blush design system
+   ========================================================================== */
+
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-warm: #F6F2EC;
+  --surface-sage: #E9F0E7;
+  --surface-blush: #F5E6E4;
+  --ink: #463529;
+  --ink-body: #5C4E44;
+  --muted: #84776D;
+  --line: #EAE3DA;
+  --line-sage: #D4E0D1;
+  --sage: #6E856B;
+  --sage-hover: #5A7057;
+  --sage-soft: #9FB19C;
+  --blush-ink: #9A5A52;
+  --heart: #B35852;
+  --highlight: #F5E5DF;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 4px 20px rgba(70, 53, 41, 0.045);
+  --shadow-hover: 0 10px 28px rgba(70, 53, 41, 0.08);
+  --font-display: "Chiron Hei HK", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --font-serif: "LXGW WenKai TC", "Kaiti TC", serif;
+  --font-body: "Chiron Hei HK", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--sage);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--sage-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+/* Header / Nav */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(234, 227, 218, 0.7);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.brand-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 68% 35%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(70, 53, 41, 0.12);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text strong {
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.brand-text span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: var(--ink-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--sage);
+}
+
+.main-nav a.nav-pill {
+  background: var(--surface-sage);
+  color: var(--ink);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.main-nav a.nav-pill:hover {
+  background: var(--sage);
+  color: #fff;
+}
+
+/* Typography helpers */
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage);
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.8vw, 34px);
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.section-lede {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 640px;
+}
+
+.section-block {
+  padding-block: 52px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--sage);
+  background: var(--sage);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--sage-hover);
+  border-color: var(--sage-hover);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: #C7C0B6;
+}
+
+.btn-outline:hover {
+  background: var(--surface);
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.btn-soft {
+  background: var(--sage-soft);
+  border-color: var(--sage-soft);
+  color: #fff;
+  cursor: default;
+}
+
+.btn-soft:hover {
+  background: var(--sage-soft);
+  border-color: var(--sage-soft);
+  transform: none;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0 15px;
+  font-size: 13.5px;
+}
+
+/* Pills / Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pill-blush {
+  background: var(--surface-blush);
+  color: var(--blush-ink);
+}
+
+.pill-sage {
+  background: var(--surface-sage);
+  color: #486045;
+}
+
+.pill-white {
+  background: var(--surface);
+  color: var(--ink-body);
+  border: 1px solid var(--line);
+}
+
+.pill-live {
+  background: #DCECD9;
+  color: #2E5A2A;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-sage {
+  background: var(--surface-sage);
+  border-color: var(--line-sage);
+}
+
+.card-blush {
+  background: var(--surface-blush);
+  border-color: #ECD3D0;
+}
+
+/* Wave Divider */
+.wave-divider {
+  width: 100%;
+  height: 28px;
+  margin: 12px 0 28px;
+  overflow: hidden;
+}
+
+.wave-divider svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0 20px;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 0;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 20px;
+  color: var(--sage);
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  color: var(--ink-body);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-block: 36px 48px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.site-footer .footer-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.site-footer strong {
+  color: var(--ink);
+}
+
+.site-footer a {
+  color: var(--sage);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .site-header .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 12px;
+    gap: 10px;
+  }
+
+  .main-nav {
+    gap: 14px;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-block {
+    padding-block: 36px;
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
+  "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
+  "lastSyncedAt": "2026-12-12T07:30:00+08:00",
+  "isSampleData": true,
+  "totalMatched": 10,
+  "items": [
+    {
+      "code": "SAMPLE-001",
+      "brand": "金象牌",
+      "name": "頂上茉莉香米 5公斤",
+      "category": "米麵油鹽",
+      "minPrice": 66.9,
+      "maxPrice": 79.9,
+      "spread": 13.0,
+      "cheapestStore": "百佳",
+      "prices": [
+        { "code": "PARKNSHOP", "store": "百佳", "price": 66.9 },
+        { "code": "WELLCOME", "store": "惠康", "price": 72.5 },
+        { "code": "AEON", "store": "AEON", "price": 79.9 }
+      ],
+      "offers": ["百佳：限時優惠價"]
+    },
+    {
+      "code": "SAMPLE-002",
+      "brand": "刀嘜",
+      "name": "純正芥花籽油 900毫升 × 3支裝",
+      "category": "米麵油鹽",
+      "minPrice": 98.0,
+      "maxPrice": 115.0,
+      "spread": 17.0,
+      "cheapestStore": "惠康",
+      "prices": [
+        { "code": "WELLCOME", "store": "惠康", "price": 98.0 },
+        { "code": "PARKNSHOP", "store": "百佳", "price": 108.0 },
+        { "code": "MARKET_PLACE", "store": "Market Place", "price": 115.0 }
+      ],
+      "offers": ["惠康：買滿 $100 送優惠券"]
+    },
+    {
+      "code": "SAMPLE-003",
+      "brand": "灣仔碼頭",
+      "name": "粟米豬肉水餃 350克",
+      "category": "快手晚餐食材",
+      "minPrice": 24.5,
+      "maxPrice": 31.9,
+      "spread": 7.4,
+      "cheapestStore": "惠康",
+      "prices": [
+        { "code": "WELLCOME", "store": "惠康", "price": 24.5 },
+        { "code": "PARKNSHOP", "store": "百佳", "price": 27.9 },
+        { "code": "AEON", "store": "AEON", "price": 31.9 }
+      ],
+      "offers": ["惠康：2包 $46"]
+    },
+    {
+      "code": "SAMPLE-004",
+      "brand": "CP",
+      "name": "急凍去骨雞扒 500克",
+      "category": "快手晚餐食材",
+      "minPrice": 32.0,
+      "maxPrice": 39.9,
+      "spread": 7.9,
+      "cheapestStore": "百佳",
+      "prices": [
+        { "code": "PARKNSHOP", "store": "百佳", "price": 32.0 },
+        { "code": "WELLCOME", "store": "惠康", "price": 36.9 },
+        { "code": "MARKET_PLACE", "store": "Market Place", "price": 39.9 }
+      ],
+      "offers": []
+    },
+    {
+      "code": "SAMPLE-005",
+      "brand": "維記",
+      "name": "高鈣低脂牛奶飲品 946毫升",
+      "category": "奶類及小朋友",
+      "minPrice": 21.5,
+      "maxPrice": 26.5,
+      "spread": 5.0,
+      "cheapestStore": "AEON",
+      "prices": [
+        { "code": "AEON", "store": "AEON", "price": 21.5 },
+        { "code": "WELLCOME", "store": "惠康", "price": 24.0 },
+        { "code": "PARKNSHOP", "store": "百佳", "price": 26.5 }
+      ],
+      "offers": ["惠康：2盒 $44"]
+    },
+    {
+      "code": "SAMPLE-006",
+      "brand": "維他奶",
+      "name": "鈣思寶大豆高鈣健康飲品 250毫升 × 6包",
+      "category": "奶類及小朋友",
+      "minPrice": 22.9,
+      "maxPrice": 29.9,
+      "spread": 7.0,
+      "cheapestStore": "百佳",
+      "prices": [
+        { "code": "PARKNSHOP", "store": "百佳", "price": 22.9 },
+        { "code": "WELLCOME", "store": "惠康", "price": 26.5 },
+        { "code": "AEON", "store": "AEON", "price": 29.9 }
+      ],
+      "offers": ["百佳：2排 $43"]
+    },
+    {
+      "code": "SAMPLE-007",
+      "brand": "維達",
+      "name": "立體壓花4層衛生紙 10卷裝",
+      "category": "家居清潔",
+      "minPrice": 33.9,
+      "maxPrice": 44.9,
+      "spread": 11.0,
+      "cheapestStore": "惠康",
+      "prices": [
+        { "code": "WELLCOME", "store": "惠康", "price": 33.9 },
+        { "code": "PARKNSHOP", "store": "百佳", "price": 38.9 },
+        { "code": "WATSONS", "store": "屈臣氏", "price": 44.9 }
+      ],
+      "offers": ["惠康：買2條送盒裝紙巾"]
+    },
+    {
+      "code": "SAMPLE-008",
+      "brand": "Ariel",
+      "name": "超濃縮抗菌洗衣珠 39粒裝",
+      "category": "家居清潔",
+      "minPrice": 69.9,
+      "maxPrice": 89.9,
+      "spread": 20.0,
+      "cheapestStore": "屈臣氏",
+      "prices": [
+        { "code": "WATSONS", "store": "屈臣氏", "price": 69.9 },
+        { "code": "PARKNSHOP", "store": "百佳", "price": 79.9 },
+        { "code": "WELLCOME", "store": "惠康", "price": 89.9 }
+      ],
+      "offers": ["屈臣氏：2盒 $132"]
+    },
+    {
+      "code": "SAMPLE-009",
+      "brand": "出前一丁",
+      "name": "麻油味即食麵 5包裝",
+      "category": "米麵油鹽",
+      "minPrice": 18.5,
+      "maxPrice": 23.9,
+      "spread": 5.4,
+      "cheapestStore": "惠康",
+      "prices": [
+        { "code": "WELLCOME", "store": "惠康", "price": 18.5 },
+        { "code": "PARKNSHOP", "store": "百佳", "price": 20.5 },
+        { "code": "MARKET_PLACE", "store": "Market Place", "price": 23.9 }
+      ],
+      "offers": []
+    },
+    {
+      "code": "SAMPLE-010",
+      "brand": "Dove 多芬",
+      "name": "滋養柔膚沐浴乳 1000克",
+      "category": "個人及護理",
+      "minPrice": 39.9,
+      "maxPrice": 54.9,
+      "spread": 15.0,
+      "cheapestStore": "屈臣氏",
+      "prices": [
+        { "code": "WATSONS", "store": "屈臣氏", "price": 39.9 },
+        { "code": "WELLCOME", "store": "惠康", "price": 46.9 },
+        { "code": "PARKNSHOP", "store": "百佳", "price": 54.9 }
+      ],
+      "offers": ["屈臣氏：買2支 85 折"]
+    }
+  ]
+}

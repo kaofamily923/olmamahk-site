@@ -1,0 +1,74 @@
+{
+  "pageName": "職場媽媽與毛孩童 Mama & Tofu Family",
+  "pageUrl": "https://www.facebook.com/mama.tofu.family",
+  "lastSyncedAt": "2026-12-12T15:10:00+08:00",
+  "syncSource": "live-facebook-seed",
+  "items": [
+    {
+      "id": "904571269378850",
+      "title": "阿晴媽媽小學堂｜Google Gemini 整活動報表",
+      "summary": "連埋 Prompt 俾大家跟住整，放工前快啲搞掂文書工作。",
+      "url": "https://www.facebook.com/reel/904571269378850/",
+      "thumbnail": "/images/ahching-sheet.jpg",
+      "category": "阿晴媽媽小學堂",
+      "duration": "短片",
+      "aiLabeled": true,
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "1350486053816787",
+      "title": "豆腐小廚房｜第二堂：重慶辣子雞",
+      "summary": "外婆同豆腐拍住上煮惹味晚餐，下次想學咩菜式歡迎留言。",
+      "url": "https://www.facebook.com/reel/1350486053816787/",
+      "thumbnail": "/images/grandma-sheet.jpg",
+      "category": "豆腐小廚房",
+      "duration": "短片",
+      "aiLabeled": true,
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "id": "3642613142586427",
+      "title": "豆腐小廚房｜第一堂：西蘭花蕃茄炒蛋",
+      "summary": "豆腐同外婆示範快手家常菜，放工返屋企 15 分鐘開飯。",
+      "url": "https://www.facebook.com/reel/3642613142586427/",
+      "thumbnail": "/images/tofu-sheet.jpg",
+      "category": "豆腐小廚房",
+      "duration": "短片",
+      "aiLabeled": true,
+      "publishedAt": "2026-11-29"
+    },
+    {
+      "id": "1710907557413771",
+      "title": "豆腐唱兒歌｜ABC Song 下半首（M to Z）",
+      "summary": "下半首 M to Z 接力登場，放工同小朋友一齊輕鬆玩住學。",
+      "url": "https://www.facebook.com/reel/1710907557413771/",
+      "thumbnail": "/images/tofu-sheet.jpg",
+      "category": "豆腐唱兒歌",
+      "duration": "0:21",
+      "aiLabeled": true,
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "id": "1193335343644724",
+      "title": "豆腐唱兒歌｜ABC Song 上半首（A to L）",
+      "summary": "豆腐陪 5 歲樂樂一齊唱住學英文，Facebook 仲有 RAP 版。",
+      "url": "https://www.facebook.com/reel/1193335343644724/",
+      "thumbnail": "/images/loklok-sheet.jpg",
+      "category": "豆腐唱兒歌",
+      "duration": "0:20",
+      "aiLabeled": true,
+      "publishedAt": "2026-11-26"
+    },
+    {
+      "id": "2376234976476949",
+      "title": "豆腐一家登場｜阿晴 × 巨型貓豆腐 × 樂樂",
+      "summary": "2 米高巨型貓管家豆腐登場，用實用 AI 工具將忙碌生活過成療癒日常。",
+      "url": "https://www.facebook.com/reel/2376234976476949/",
+      "thumbnail": "/images/hero-family.jpg",
+      "category": "豆腐一家",
+      "duration": "0:38",
+      "aiLabeled": true,
+      "publishedAt": "2026-11-24"
+    }
+  ]
+}

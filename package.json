@@ -1,0 +1,19 @@
+{
+  "name": "olmamahk-site",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "職場媽媽與毛孩童 Mama & Tofu Family — olmamahk.com (Astro + GitHub + Cloudflare Pages)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sync:fb": "node scripts/sync-facebook.mjs",
+    "sync:pricewatch": "node scripts/sync-pricewatch.mjs",
+    "sync:sspa": "node scripts/sync-sspa.mjs",
+    "sync:all": "node scripts/sync-facebook.mjs && node scripts/sync-pricewatch.mjs && node scripts/sync-sspa.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.5.0"
+  }
+}

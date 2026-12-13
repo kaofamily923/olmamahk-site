@@ -1,0 +1,495 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import priceData from '../../data/price-watch.json';
+
+const CATEGORIES = ['全部', '快手晚餐食材', '米麵油鹽', '奶類及小朋友', '家居清潔', '個人及護理'];
+const syncedDate = new Date(priceData.lastSyncedAt).toLocaleDateString('zh-HK', {
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`返工媽媽超市格價雷達 · DATA.GOV.HK | ${SITE.brandZh}`}
+  description="每日自動同步消委會網上價格一覽通，專為香港返工媽媽過濾常見超市食材及日用品，一鍵複製去 Gemini 幫你出今晚晚餐食譜同購物清單。"
+  currentPath="/tools/price-watch/"
+>
+  <section class="section-block">
+    <div class="wrap">
+      <a class="back-link" href="/tools/">← 返回免費生活工具</a>
+      <div class="tool-header">
+        <div>
+          <div class="badge-row">
+            <span class="pill pill-live">● 每日自動同步</span>
+            <span class="pill pill-white">來源：消委會《網上價格一覽通》</span>
+            {priceData.isSampleData && (
+              <span class="pill pill-blush">示範種子數據（啟用 GitHub Actions 後自動更新）</span>
+            )}
+          </div>
+          <h1 class="section-title">返工媽媽超市格價雷達</h1>
+          <p class="section-lede">
+            專睇惠康、百佳、Market Place、屈臣氏同 AEON 嘅屋企必買日用品同快手食材。剔選幾樣特價貨，撳一下就可以複製去 Gemini 幫你出今晚晚餐餐單同慳錢清單。
+          </p>
+        </div>
+        <div class="sync-box">
+          <span>更新日期</span>
+          <strong>{syncedDate}</strong>
+        </div>
+      </div>
+
+      <!-- Sticky Basket / Copy-to-Gemini Bar -->
+      <div class="card card-sage basket-bar" id="basket-bar">
+        <div class="basket-info">
+          <strong id="basket-count">未揀貨品（可以直接複製目前最抵 5 件）</strong>
+          <span id="basket-hint">喺下面撳「＋加入清單」，再一鍵貼去免費版 Gemini 就得。</span>
+        </div>
+        <div class="basket-actions">
+          <button type="button" class="btn" id="copy-dinner-btn">
+            複製去 Gemini 諗晚餐＋清單
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="clear-basket-btn" hidden>
+            清除已選
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="controls-row">
+        <div class="cat-pills" role="tablist" aria-label="貨品分類">
+          {CATEGORIES.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['cat-btn', { active: idx === 0 }]}
+              data-cat={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div class="search-controls">
+          <input
+            type="search"
+            id="pw-search"
+            placeholder="搜尋牌子或貨品（例：米、水餃、紙巾）"
+            aria-label="搜尋貨品"
+          />
+          <label class="toggle-check">
+            <input type="checkbox" id="pw-big-savings" />
+            <span>只睇差價 ≥ HK$5</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <p class="results-meta" id="pw-results-meta">顯示 {priceData.items.length} 項精選超市貨品</p>
+
+      <!-- Cards Grid -->
+      <div class="grid-2 pw-grid" id="pw-grid">
+        {priceData.items.map((item) => (
+          <article
+            class="card pw-card"
+            data-code={item.code}
+            data-category={item.category}
+            data-spread={item.spread}
+            data-search={`${item.brand} ${item.name} ${item.category}`.toLowerCase()}
+            data-label={`${item.brand ? item.brand + ' ' : ''}${item.name}（最抵 ${item.cheapestStore} HK$${item.minPrice}）`}
+          >
+            <div class="pw-top">
+              <span class="pill pill-sage">{item.category}</span>
+              {item.spread > 0 && (
+                <span class="pill pill-blush">最多慳 HK${item.spread.toFixed(1)}</span>
+              )}
+            </div>
+            <h3>
+              {item.brand && <span class="brand-prefix">{item.brand}</span>}
+              {item.name}
+            </h3>
+
+            <div class="store-prices">
+              {item.prices.map((p, idx) => (
+                <div class:list={['store-chip', { cheapest: idx === 0 }]}>
+                  <span class="store-name">{p.store}</span>
+                  <strong class="store-price">HK${p.price.toFixed(1)}</strong>
+                </div>
+              ))}
+            </div>
+
+            {item.offers.length > 0 && (
+              <p class="offer-line">優惠：{item.offers.join(' · ')}</p>
+            )}
+
+            <div class="pw-footer">
+              <button type="button" class="btn btn-outline btn-sm select-item-btn">
+                ＋ 加入清單
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Funnel Banner -->
+      <div class="card card-blush funnel-card">
+        <div>
+          <span class="pill pill-white">豆腐小廚房 × AI 慳時間</span>
+          <h3>影張雪櫃相，再配今日特價貨，20 分鐘搞掂晚餐</h3>
+          <p>去我哋 Facebook 睇《豆腐小廚房》短片，留言「貓」即送 10 張免費《職場媽媽 AI 指令卡》。</p>
+        </div>
+        <a class="btn" href={SITE.facebookUrl} target="_blank" rel="noopener">
+          去 Facebook 留言「貓」
+        </a>
+      </div>
+
+      <p class="data-credit">
+        資料來源：<a href={priceData.sourceUrl} target="_blank" rel="noopener">{priceData.sourceName}</a>。實際售價及優惠以各超市門市及網店為準；使用 AI 建議食譜前請自行核對食物敏感及生熟處理。
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.pw-card'));
+      const catBtns = Array.from(document.querySelectorAll('.cat-btn'));
+      const searchInput = document.getElementById('pw-search');
+      const savingsCheck = document.getElementById('pw-big-savings');
+      const resultsMeta = document.getElementById('pw-results-meta');
+      const basketCount = document.getElementById('basket-count');
+      const basketHint = document.getElementById('basket-hint');
+      const copyDinnerBtn = document.getElementById('copy-dinner-btn');
+      const clearBtn = document.getElementById('clear-basket-btn');
+
+      let activeCat = '全部';
+      const selected = new Map();
+
+      function updateBasketUi() {
+        if (selected.size === 0) {
+          basketCount.textContent = '未揀貨品（可以直接複製目前最抵 5 件）';
+          basketHint.textContent = '喺下面撳「＋加入清單」，再一鍵貼去免費版 Gemini 就得。';
+          clearBtn.hidden = true;
+        } else {
+          basketCount.textContent = `已揀 ${selected.size} 件特價貨品`;
+          basketHint.textContent = Array.from(selected.values()).slice(0, 2).join('、') + (selected.size > 2 ? ' 等…' : '');
+          clearBtn.hidden = false;
+        }
+      }
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const onlyBig = savingsCheck.checked;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.category || '';
+          const spread = Number(card.dataset.spread || 0);
+          const hay = card.dataset.search || '';
+          const matchCat = activeCat === '全部' || cat === activeCat;
+          const matchQuery = !q || hay.includes(q);
+          const matchSpread = !onlyBig || spread >= 5;
+          const show = matchCat && matchQuery && matchSpread;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+
+        resultsMeta.textContent = `顯示 ${visible} 項精選超市貨品`;
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          catBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.dataset.cat || '全部';
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      savingsCheck.addEventListener('change', applyFilters);
+
+      cards.forEach((card) => {
+        const btn = card.querySelector('.select-item-btn');
+        btn.addEventListener('click', () => {
+          const code = card.dataset.code;
+          const label = card.dataset.label;
+          if (selected.has(code)) {
+            selected.delete(code);
+            card.classList.remove('is-selected');
+            btn.textContent = '＋ 加入清單';
+          } else {
+            selected.set(code, label);
+            card.classList.add('is-selected');
+            btn.textContent = '✓ 已加入';
+          }
+          updateBasketUi();
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        selected.clear();
+        cards.forEach((card) => {
+          card.classList.remove('is-selected');
+          const btn = card.querySelector('.select-item-btn');
+          if (btn) btn.textContent = '＋ 加入清單';
+        });
+        updateBasketUi();
+      });
+
+      copyDinnerBtn.addEventListener('click', () => {
+        const pickedList =
+          selected.size > 0
+            ? Array.from(selected.values())
+            : cards
+                .filter((c) => !c.hidden)
+                .slice(0, 5)
+                .map((c) => c.dataset.label);
+
+        const prompt = `你係我嘅香港返工媽媽買餸同晚餐助手。以下係我今日喺消委會格價搵到嘅特價超市貨品：
+${pickedList.map((item, i) => `${i + 1}. ${item}`).join('\n')}
+
+請幫我：
+1. 按超市分類整理一張簡短嘅「放工快買清單」（標明建議去邊間買最抵）。
+2. 利用以上食材（加埋屋企基本調味），建議 2 個 20 分鐘內煮完、【5】歲小朋友都啱食嘅快手晚餐。
+3. 屋企人唔食：【例如：辣、蝦、花生】。
+
+用香港廣東話口語、分點寫清楚就得。唔好作假嘅價錢，並提醒我留意食物敏感同生熟處理。`;
+
+        window.copyToClipboard(prompt, '已複製超市清單指令！開 Gemini 貼上就用得');
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .tool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sync-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 18px;
+    text-align: right;
+  }
+
+  .sync-box span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .sync-box strong {
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .basket-bar {
+    position: sticky;
+    top: 78px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+  }
+
+  .basket-info strong {
+    display: block;
+    color: var(--ink);
+    font-size: 16px;
+  }
+
+  .basket-info span {
+    font-size: 13.5px;
+    color: var(--ink-body);
+  }
+
+  .basket-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .controls-row {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cat-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-body);
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .cat-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .search-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .search-controls input[type='search'] {
+    flex: 1;
+    min-width: 240px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .toggle-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .results-meta {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .pw-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease;
+  }
+
+  .pw-card.is-selected {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 2px rgba(110, 133, 107, 0.2);
+  }
+
+  .pw-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pw-card h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  .brand-prefix {
+    color: var(--muted);
+    font-weight: 500;
+    margin-right: 6px;
+  }
+
+  .store-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .store-chip {
+    background: var(--surface-warm);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 13px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .store-chip.cheapest {
+    background: var(--surface-sage);
+    color: var(--ink);
+  }
+
+  .store-price {
+    color: var(--ink);
+  }
+
+  .offer-line {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--blush-ink);
+  }
+
+  .pw-footer {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .funnel-card {
+    margin-top: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .funnel-card h3 {
+    margin: 8px 0 6px;
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  .funnel-card p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .data-credit {
+    margin-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
