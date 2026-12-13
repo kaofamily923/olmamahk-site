@@ -94,7 +94,7 @@ const syncedDate = new Date(sspaData.lastSyncedAt).toLocaleDateString('zh-HK', {
         {sspaData.schools.map((sch) => (
           <article
             class="card school-card"
-            data-code={sch.code}
+            data-code={sch.code || `${sch.homeNet}-${sch.name}`}
             data-name={sch.name}
             data-homenet={sch.homeNet}
             data-district={sch.district}
@@ -103,7 +103,7 @@ const syncedDate = new Date(sspaData.lastSyncedAt).toLocaleDateString('zh-HK', {
           >
             <div class="school-top">
               <span class="pill pill-sage">{sch.homeNet} · {sch.district}</span>
-              <span class="school-code">#{sch.code}</span>
+              {sch.code && !sch.code.startsWith('SCH-') && <span class="school-code">#{sch.code}</span>}
             </div>
             <h3>{sch.name}</h3>
             <p class="serving-line">

@@ -94,7 +94,7 @@ const syncedDate = new Date(priceData.lastSyncedAt).toLocaleDateString('zh-HK', 
             data-code={item.code}
             data-category={item.category}
             data-spread={item.spread}
-            data-search={`${item.brand} ${item.name} ${item.category}`.toLowerCase()}
+            data-search={`${item.brand} ${item.name}`.toLowerCase()}
             data-label={`${item.brand ? item.brand + ' ' : ''}${item.name}（最抵 ${item.cheapestStore} HK$${item.minPrice}）`}
           >
             <div class="pw-top">

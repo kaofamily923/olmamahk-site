@@ -72,15 +72,16 @@ async function main() {
   }
 
   const headers = parseCsvLine(lines[0]);
-  const idxNet = headers.findIndex((h) => /^net$/i.test(h));
-  const idxCode = headers.findIndex((h) => /^sch_code$/i.test(h));
-  const idxName = headers.findIndex((h) => /^sch_name$/i.test(h));
+  const idxNet = headers.findIndex((h) => /^net$|所屬.*網/i.test(h));
+  const idxCode = headers.findIndex((h) => /^sch_?code$|^sch_?no$|編號/i.test(h));
+  const idxName = headers.findIndex((h) => /^sch_?name$|學校名稱/i.test(h));
 
   const schools = [];
   for (let i = 1; i < lines.length; i++) {
     const cols = parseCsvLine(lines[i]);
     const homeNet = (cols[idxNet] || '').toUpperCase();
-    const code = cols[idxCode] || '';
+    const rawCode = idxCode >= 0 ? (cols[idxCode] || '').trim() : '';
+    const code = rawCode || `SCH-${i}`;
     const name = cols[idxName] || '';
     if (!homeNet || !name) continue;
 

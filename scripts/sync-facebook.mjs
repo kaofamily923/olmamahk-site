@@ -85,7 +85,12 @@ async function handleMakeDispatch(rawJson) {
 }
 
 async function main() {
-  if (DISPATCH_PAYLOAD_RAW && DISPATCH_PAYLOAD_RAW.trim() && DISPATCH_PAYLOAD_RAW.trim() !== '{}') {
+  if (
+    DISPATCH_PAYLOAD_RAW &&
+    DISPATCH_PAYLOAD_RAW.trim() &&
+    DISPATCH_PAYLOAD_RAW.trim() !== '{}' &&
+    DISPATCH_PAYLOAD_RAW.trim() !== 'null'
+  ) {
     const handled = await handleMakeDispatch(DISPATCH_PAYLOAD_RAW);
     if (handled) return;
   }
