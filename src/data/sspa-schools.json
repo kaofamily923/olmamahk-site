@@ -1,7 +1,7 @@
 {
   "sourceName": "香港教育局《中學學位分配辦法學校網資料》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/hk-edb-sspa-sspa-schservingnet",
-  "lastSyncedAt": "2026-12-13T09:11:00.893Z",
+  "lastSyncedAt": "2026-12-13T10:24:11.729Z",
   "isSampleData": false,
   "nets": {
     "HK1": "中西區",
@@ -25,7 +25,7 @@
   },
   "schools": [
     {
-      "code": "",
+      "code": "SCH-1",
       "name": "英皇書院",
       "homeNet": "HK1",
       "district": "中西區",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-2",
       "name": "樂善堂梁銶琚書院",
       "homeNet": "HK1",
       "district": "中西區",
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-3",
       "name": "高主教書院",
       "homeNet": "HK1",
       "district": "中西區",
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-4",
       "name": "聖嘉勒女書院",
       "homeNet": "HK1",
       "district": "中西區",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-5",
       "name": "聖若瑟書院",
       "homeNet": "HK1",
       "district": "中西區",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-6",
       "name": "聖類斯中學",
       "homeNet": "HK1",
       "district": "中西區",
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-7",
       "name": "聖士提反堂中學",
       "homeNet": "HK1",
       "district": "中西區",
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-8",
       "name": "聖士提反女子中學",
       "homeNet": "HK1",
       "district": "中西區",
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-9",
       "name": "英華女學校",
       "homeNet": "HK1",
       "district": "中西區",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-10",
       "name": "佛教黃鳳翎中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-11",
       "name": "北角協同中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-12",
       "name": "香港鄧鏡波書院",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-13",
       "name": "何東中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-14",
       "name": "瑪利曼中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-15",
       "name": "皇仁書院",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-16",
       "name": "聖公會鄧肇堅中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-17",
       "name": "嘉諾撒聖方濟各書院",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-18",
       "name": "聖保祿中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-19",
       "name": "鄧肇堅維多利亞官立中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-20",
       "name": "香港真光中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-21",
       "name": "東華三院李潤田紀念中學",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-22",
       "name": "香港華仁書院",
       "homeNet": "HK2",
       "district": "灣仔區",
@@ -279,7 +279,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-23",
       "name": "庇理羅士女子中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-24",
       "name": "嘉諾撒書院",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-25",
       "name": "中華基督教會桂華山中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-26",
       "name": "張祝珊英文中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-27",
       "name": "張振興伉儷書院",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-28",
       "name": "金文泰中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -348,7 +348,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-29",
       "name": "中華傳道會劉永生中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-30",
       "name": "文理書院（香港）",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-31",
       "name": "炮台山循道衛理中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-32",
       "name": "福建中學（小西灣）",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-33",
       "name": "顯理中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -402,7 +402,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-34",
       "name": "漢華中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -413,7 +413,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-35",
       "name": "香港中國婦女會中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-36",
       "name": "伊斯蘭脫維善紀念中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-37",
       "name": "蘇浙公學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -462,7 +462,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-38",
       "name": "嶺南衡怡紀念中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-39",
       "name": "嶺南中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-40",
       "name": "衞理中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-41",
       "name": "港島民生書院",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-42",
       "name": "寶血女子中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -516,7 +516,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-43",
       "name": "培僑中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -527,7 +527,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-44",
       "name": "慈幼英文學校",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -538,7 +538,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-45",
       "name": "筲箕灣官立中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-46",
       "name": "聖公會李福慶中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -559,7 +559,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-47",
       "name": "聖貞德中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -571,7 +571,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-48",
       "name": "聖馬可中學",
       "homeNet": "HK3",
       "district": "香港東區",
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-49",
       "name": "香港仔浸信會呂明才書院",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-50",
       "name": "香港仔工業學校",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -612,7 +612,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-51",
       "name": "明愛莊月明中學",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -625,7 +625,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-52",
       "name": "香港航海學校",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -648,7 +648,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-53",
       "name": "香港真光書院",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-54",
       "name": "嘉諾撒培德書院",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -672,7 +672,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-55",
       "name": "培英中學",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -684,7 +684,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-56",
       "name": "嘉諾撒聖心書院",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -694,7 +694,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-57",
       "name": "新會商會陳白沙紀念中學",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-58",
       "name": "聖公會呂明才中學",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -716,7 +716,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-59",
       "name": "聖伯多祿中學",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -726,7 +726,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-60",
       "name": "余振強紀念第二中學",
       "homeNet": "HK4",
       "district": "香港南區",
@@ -739,7 +739,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-61",
       "name": "中華基督教會銘基書院",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -749,7 +749,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-62",
       "name": "基督教香港信義會信義中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-63",
       "name": "港九潮州公會中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -771,7 +771,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-64",
       "name": "九龍三育中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -781,7 +781,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-65",
       "name": "麗澤中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -792,7 +792,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-66",
       "name": "世界龍岡學校劉皇發中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -803,7 +803,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-67",
       "name": "循道中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -814,7 +814,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-68",
       "name": "天主教新民書院",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-69",
       "name": "伊利沙伯中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -835,7 +835,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-70",
       "name": "官立嘉道理爵士中學（西九龍）",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -861,7 +861,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-71",
       "name": "聖公會諸聖中學",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -872,7 +872,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-72",
       "name": "聖芳濟書院",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-73",
       "name": "嘉諾撒聖瑪利書院",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -893,7 +893,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-74",
       "name": "真光女書院",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -903,7 +903,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-75",
       "name": "華仁書院（九龍）",
       "homeNet": "KL1",
       "district": "油尖旺區",
@@ -914,7 +914,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-76",
       "name": "佛教大雄中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -923,7 +923,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-77",
       "name": "中華基督教會銘賢書院",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -933,7 +933,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-78",
       "name": "長沙灣天主教英文中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -942,7 +942,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-79",
       "name": "中聖書院",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -951,7 +951,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-80",
       "name": "廠商會中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -961,7 +961,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-81",
       "name": "路德會協同中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -972,7 +972,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-82",
       "name": "香港四邑商工總會黃棣珊紀念中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -983,7 +983,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-83",
       "name": "寶血會上智英文書院",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-84",
       "name": "九龍工業學校",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1004,7 +1004,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-85",
       "name": "瑪利諾神父教會學校",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1013,7 +1013,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-86",
       "name": "天主教南華中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1025,7 +1025,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-87",
       "name": "聖母玫瑰書院",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1035,7 +1035,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-88",
       "name": "保良局唐乃勤初中書院",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1051,7 +1051,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-89",
       "name": "聖公會聖馬利亞堂莫慶堯中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1062,7 +1062,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-90",
       "name": "德貞女子中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1072,7 +1072,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-91",
       "name": "德雅中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1082,7 +1082,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-92",
       "name": "東華三院張明添中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1092,7 +1092,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-93",
       "name": "滙基書院",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1102,7 +1102,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-94",
       "name": "惠僑英文中學",
       "homeNet": "KL2",
       "district": "深水埗區",
@@ -1115,7 +1115,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-95",
       "name": "何明華會督銀禧中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1127,7 +1127,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-96",
       "name": "迦密中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-97",
       "name": "中華基督教會基道中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1146,7 +1146,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-98",
       "name": "陳瑞祺（喇沙）書院",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1156,7 +1156,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-99",
       "name": "文理書院（九龍）",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1167,7 +1167,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-100",
       "name": "旅港開平商會中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1177,7 +1177,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-101",
       "name": "嘉諾撒聖家書院",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1186,7 +1186,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-102",
       "name": "何文田官立中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1201,7 +1201,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-103",
       "name": "賽馬會官立中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-104",
       "name": "九龍塘學校（中學部）",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1226,7 +1226,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-105",
       "name": "九龍真光中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1236,7 +1236,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-106",
       "name": "喇沙書院",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1247,7 +1247,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-107",
       "name": "瑪利諾修院學校（中學部）",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1257,7 +1257,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-108",
       "name": "民生書院",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1266,7 +1266,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-109",
       "name": "新亞中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1276,7 +1276,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-110",
       "name": "獻主會聖母院書院",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1285,7 +1285,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-111",
       "name": "五旬節中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1294,7 +1294,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-112",
       "name": "香港培道中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1306,7 +1306,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-113",
       "name": "香港培正中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1315,7 +1315,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-114",
       "name": "禮賢會彭學高紀念中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1326,7 +1326,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-115",
       "name": "創知中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1341,7 +1341,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-116",
       "name": "聖公會聖匠中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1352,7 +1352,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-117",
       "name": "聖公會聖三一堂中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1362,7 +1362,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-118",
       "name": "聖公會蔡功譜中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1372,7 +1372,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-119",
       "name": "德蘭中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1381,7 +1381,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-120",
       "name": "順德聯誼總會胡兆熾中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1390,7 +1390,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-121",
       "name": "鄧鏡波學校",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1400,7 +1400,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-122",
       "name": "基督教女青年會丘佐榮中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1409,7 +1409,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-123",
       "name": "東華三院黃笏南中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1419,7 +1419,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-124",
       "name": "華英中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1429,7 +1429,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-125",
       "name": "余振強紀念中學",
       "homeNet": "KL3",
       "district": "九龍城區",
@@ -1439,7 +1439,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-126",
       "name": "佛教孔仙洲紀念中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1450,7 +1450,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-127",
       "name": "中華基督教會協和書院",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1461,7 +1461,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-128",
       "name": "中華基督教會基協中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1473,7 +1473,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-129",
       "name": "中華基督教會扶輪中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1486,7 +1486,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-130",
       "name": "佛教志蓮中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1502,7 +1502,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-131",
       "name": "彩虹邨天主教英文中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1513,7 +1513,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-132",
       "name": "可立中學（嗇色園主辦）",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1524,7 +1524,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-133",
       "name": "潔心林炳炎中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1535,7 +1535,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-134",
       "name": "李求恩紀念中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1546,7 +1546,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-135",
       "name": "樂善堂王仲銘中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1558,7 +1558,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-136",
       "name": "樂善堂余近卿中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1569,7 +1569,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-137",
       "name": "天主教伍華中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1580,7 +1580,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-138",
       "name": "聖母書院",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1591,7 +1591,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-139",
       "name": "五旬節聖潔會永光書院",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1602,7 +1602,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-140",
       "name": "保良局何蔭棠中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1612,7 +1612,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-141",
       "name": "保良局第一張永慶中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1622,7 +1622,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-142",
       "name": "救世軍卜維廉中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1633,7 +1633,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-143",
       "name": "聖公會聖本德中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1644,7 +1644,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-144",
       "name": "聖文德書院",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1655,7 +1655,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-145",
       "name": "香港神託會培敦中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1666,7 +1666,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-146",
       "name": "德愛中學",
       "homeNet": "KL4",
       "district": "黃大仙區",
@@ -1677,7 +1677,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-147",
       "name": "佛教何南金中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1688,7 +1688,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-148",
       "name": "中華基督教會基智中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1697,7 +1697,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-149",
       "name": "中華基督教會蒙民偉書院",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1706,7 +1706,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-150",
       "name": "五邑司徒浩中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1716,7 +1716,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-151",
       "name": "香港聖公會何明華會督中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1725,7 +1725,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-152",
       "name": "香港布廠商會朱石麟中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1736,7 +1736,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-153",
       "name": "高雷中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1745,7 +1745,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-154",
       "name": "觀塘官立中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1756,7 +1756,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-155",
       "name": "觀塘功樂官立中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1766,7 +1766,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-156",
       "name": "觀塘瑪利諾書院",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1776,7 +1776,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-157",
       "name": "梁式芝書院",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1785,7 +1785,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-158",
       "name": "瑪利諾中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1795,7 +1795,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-159",
       "name": "基督教聖約教會堅樂中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1804,7 +1804,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-160",
       "name": "慕光英文書院",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1817,7 +1817,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-161",
       "name": "寧波公學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1826,7 +1826,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-162",
       "name": "寧波第二中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1836,7 +1836,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-163",
       "name": "新生命教育協會呂郭碧鳳中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1845,7 +1845,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-164",
       "name": "天主教普照中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1854,7 +1854,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-165",
       "name": "順利天主教中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1863,7 +1863,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-166",
       "name": "聖言中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1872,7 +1872,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-167",
       "name": "聖公會基孝中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1881,7 +1881,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-168",
       "name": "聖公會梁季彜中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1890,7 +1890,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-169",
       "name": "聖安當女書院",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1899,7 +1899,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-170",
       "name": "聖傑靈女子中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1909,7 +1909,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-171",
       "name": "聖若瑟英文中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1919,7 +1919,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-172",
       "name": "藍田聖保祿中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1928,7 +1928,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-173",
       "name": "香港道教聯合會青松中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1938,7 +1938,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-174",
       "name": "仁濟醫院羅陳楚思中學",
       "homeNet": "KL5",
       "district": "觀塘區",
@@ -1947,7 +1947,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-175",
       "name": "佛教善德英文中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -1958,7 +1958,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-176",
       "name": "佛教葉紀南紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -1969,7 +1969,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-177",
       "name": "明愛聖若瑟中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -1980,7 +1980,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-178",
       "name": "迦密愛禮信中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -1991,7 +1991,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-179",
       "name": "中華基督教會全完中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2001,7 +2001,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-180",
       "name": "中華基督教會燕京書院",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2011,7 +2011,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-181",
       "name": "中華傳道會安柱中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2020,7 +2020,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-182",
       "name": "中華傳道會李賢堯紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2031,7 +2031,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-183",
       "name": "棉紡會中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2042,7 +2042,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-184",
       "name": "天主教母佑會蕭明中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2053,7 +2053,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-185",
       "name": "香港四邑商工總會陳南昌紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2064,7 +2064,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-186",
       "name": "香港道教聯合會圓玄學院第一中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2076,7 +2076,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-187",
       "name": "裘錦秋中學（葵涌）",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2087,7 +2087,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-188",
       "name": "葵涌蘇浙公學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2099,7 +2099,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-189",
       "name": "葵涌循道中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2110,7 +2110,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-190",
       "name": "荔景天主教中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2121,7 +2121,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-191",
       "name": "嶺南鍾榮光博士紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2132,7 +2132,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-192",
       "name": "獅子會蔣翠琼中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2143,7 +2143,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-193",
       "name": "樂善堂顧超文中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2152,7 +2152,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-194",
       "name": "樂善堂梁植偉紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2163,7 +2163,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-195",
       "name": "保良局羅傑承（一九八三）中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2173,7 +2173,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-196",
       "name": "保祿六世書院",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2184,7 +2184,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-197",
       "name": "皇仁舊生會中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2196,7 +2196,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-198",
       "name": "天主教慈幼會伍少梅中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2208,7 +2208,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-199",
       "name": "石籬天主教中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2218,7 +2218,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-200",
       "name": "聖公會林護紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2228,7 +2228,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-201",
       "name": "順德聯誼總會李兆基中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2239,7 +2239,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-202",
       "name": "李惠利中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2250,7 +2250,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-203",
       "name": "東華三院陳兆民中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2260,7 +2260,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-204",
       "name": "東華三院伍若瑜夫人紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2271,7 +2271,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-205",
       "name": "東華三院吳祥川紀念中學",
       "homeNet": "NT1",
       "district": "葵青區",
@@ -2282,7 +2282,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-206",
       "name": "博愛醫院歷屆總理聯誼會梁省德中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2291,7 +2291,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-207",
       "name": "可風中學（嗇色園主辦）",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2301,7 +2301,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-208",
       "name": "廖寶珊紀念書院",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2310,7 +2310,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-209",
       "name": "路德會呂明才中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2319,7 +2319,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-210",
       "name": "保良局李城璧中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2328,7 +2328,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-211",
       "name": "保良局姚連生中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2337,7 +2337,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-212",
       "name": "寶安商會王少清中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2346,7 +2346,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-213",
       "name": "聖公會李炳中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2356,7 +2356,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-214",
       "name": "荃灣聖芳濟中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2365,7 +2365,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-215",
       "name": "紡織學會美國商會胡漢輝中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2374,7 +2374,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-216",
       "name": "荃灣官立中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2384,7 +2384,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-217",
       "name": "荃灣公立何傳耀紀念中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2394,7 +2394,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-218",
       "name": "仁濟醫院林百欣中學",
       "homeNet": "NT2",
       "district": "荃灣區",
@@ -2403,7 +2403,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-219",
       "name": "浸信會永隆中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2412,7 +2412,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-220",
       "name": "佛教沈香林紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2422,7 +2422,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-221",
       "name": "明愛屯門馬登基金中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2432,7 +2432,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-222",
       "name": "迦密唐賓南紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2441,7 +2441,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-223",
       "name": "中華基督教會何福堂書院",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2450,7 +2450,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-224",
       "name": "中華基督教會譚李麗芬紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2460,7 +2460,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-225",
       "name": "青松侯寶垣中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2470,7 +2470,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-226",
       "name": "宣道中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2479,7 +2479,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-227",
       "name": "香港九龍塘基督教中華宣道會陳瑞芝紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2488,7 +2488,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-228",
       "name": "廠商會蔡章閣中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2498,7 +2498,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-229",
       "name": "鐘聲慈善社胡陳金枝中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2508,7 +2508,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-230",
       "name": "香海正覺蓮社佛教梁植偉中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2518,7 +2518,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-231",
       "name": "嗇色園主辦可藝中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2528,7 +2528,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-232",
       "name": "裘錦秋中學﹝屯門﹞",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2538,7 +2538,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-233",
       "name": "路德會呂祥光中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2547,7 +2547,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-234",
       "name": "妙法寺劉金龍中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2556,7 +2556,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-235",
       "name": "新生命教育協會平安福音中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2566,7 +2566,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-236",
       "name": "加拿大神召會嘉智中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2576,7 +2576,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-237",
       "name": "保良局百周年李兆忠紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2585,7 +2585,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-238",
       "name": "保良局董玉娣中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2594,7 +2594,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-239",
       "name": "新會商會中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2604,7 +2604,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-240",
       "name": "深培中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2613,7 +2613,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-241",
       "name": "聖公會聖西門呂明才中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2623,7 +2623,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-242",
       "name": "馬錦明慈善基金馬可賓紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2632,7 +2632,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-243",
       "name": "南屯門官立中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2641,7 +2641,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-244",
       "name": "順德聯誼總會梁銶琚中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2650,7 +2650,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-245",
       "name": "順德聯誼總會譚伯羽中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2659,7 +2659,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-246",
       "name": "崇真書院",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2668,7 +2668,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-247",
       "name": "屯門天主教中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2678,7 +2678,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-248",
       "name": "屯門官立中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2687,7 +2687,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-249",
       "name": "東華三院鄺錫坤伉儷中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2699,7 +2699,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-250",
       "name": "東華三院辛亥年總理中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2708,7 +2708,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-251",
       "name": "東華三院邱子田紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2718,7 +2718,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-252",
       "name": "仁濟醫院第二中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2728,7 +2728,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-253",
       "name": "仁愛堂田家炳中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2737,7 +2737,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-254",
       "name": "仁愛堂陳黃淑芳紀念中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2746,7 +2746,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-255",
       "name": "恩平工商會李琳明中學",
       "homeNet": "NT3",
       "district": "屯門區",
@@ -2756,7 +2756,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-256",
       "name": "伯特利中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2766,7 +2766,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-257",
       "name": "佛教茂峰法師紀念中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2776,7 +2776,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-258",
       "name": "明愛元朗陳震夏中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2786,7 +2786,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-259",
       "name": "中華基督教會方潤華中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2796,7 +2796,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-260",
       "name": "中華基督教會基朗中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2806,7 +2806,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-261",
       "name": "中華基督教會基元中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2816,7 +2816,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-262",
       "name": "趙聿修紀念中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2826,7 +2826,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-263",
       "name": "香港中文大學校友會聯會張煊昌中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2836,7 +2836,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-264",
       "name": "金巴崙長老會耀道中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2846,7 +2846,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-265",
       "name": "路德會西門英才中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2856,7 +2856,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-266",
       "name": "天水圍香島中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2868,7 +2868,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-267",
       "name": "香港管理專業協會羅桂祥中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2878,7 +2878,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-268",
       "name": "可道中學（嗇色園主辦）",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2888,7 +2888,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-269",
       "name": "賽馬會萬鈞毅智書院",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2898,7 +2898,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-270",
       "name": "裘錦秋中學（元朗）",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2908,7 +2908,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-271",
       "name": "萬鈞伯裘書院",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2918,7 +2918,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-272",
       "name": "新界鄉議局元朗區中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2929,7 +2929,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-273",
       "name": "博愛醫院鄧佩瓊紀念中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2939,7 +2939,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-274",
       "name": "天主教培聖中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2949,7 +2949,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-275",
       "name": "伊利沙伯中學舊生會中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2959,7 +2959,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-276",
       "name": "伊利沙伯中學舊生會湯國華中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2969,7 +2969,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-277",
       "name": "天主教崇德英文書院",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2979,7 +2979,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-278",
       "name": "聖公會白約翰會督中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2989,7 +2989,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-279",
       "name": "十八鄉鄉事委員會公益社中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -2999,7 +2999,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-280",
       "name": "順德聯誼總會翁祐中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3009,7 +3009,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-281",
       "name": "基督教香港信義會元朗信義中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3019,7 +3019,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-282",
       "name": "天水圍官立中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3029,7 +3029,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-283",
       "name": "天水圍循道衞理中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3039,7 +3039,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-284",
       "name": "東華三院馬振玉紀念中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3065,7 +3065,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-285",
       "name": "東華三院郭一葦中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3075,7 +3075,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-286",
       "name": "東華三院盧幹庭紀念中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3085,7 +3085,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-287",
       "name": "圓玄學院妙法寺內明陳呂重德紀念中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3095,7 +3095,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-288",
       "name": "元朗公立中學校友會鄧兆棠中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3105,7 +3105,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-289",
       "name": "元朗天主教中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3115,7 +3115,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-290",
       "name": "元朗商會中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3125,7 +3125,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-291",
       "name": "元朗公立中學",
       "homeNet": "NT4",
       "district": "元朗區",
@@ -3135,7 +3135,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-292",
       "name": "明愛粉嶺陳震夏中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3145,7 +3145,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-293",
       "name": "中華基督教會基新中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3154,7 +3154,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-294",
       "name": "宣道會陳朱素華紀念中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3163,7 +3163,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-295",
       "name": "新界喇沙中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3172,7 +3172,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-296",
       "name": "風采中學（教育評議會主辦）",
       "homeNet": "NT5",
       "district": "北區",
@@ -3181,7 +3181,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-297",
       "name": "粉嶺官立中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3191,7 +3191,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-298",
       "name": "粉嶺救恩書院",
       "homeNet": "NT5",
       "district": "北區",
@@ -3200,7 +3200,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-299",
       "name": "基督教香港信義會心誠中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3210,7 +3210,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-300",
       "name": "粉嶺禮賢會中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3219,7 +3219,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-301",
       "name": "鳳溪廖萬石堂中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3228,7 +3228,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-302",
       "name": "鳳溪第一中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3237,7 +3237,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-303",
       "name": "香海正覺蓮社佛教馬錦燦紀念英文中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3246,7 +3246,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-304",
       "name": "香港道教聯合會鄧顯紀念中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3255,7 +3255,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-305",
       "name": "保良局馬錦明中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3264,7 +3264,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-306",
       "name": "上水官立中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3274,7 +3274,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-307",
       "name": "聖公會陳融中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3283,7 +3283,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-308",
       "name": "聖芳濟各書院",
       "homeNet": "NT5",
       "district": "北區",
@@ -3292,7 +3292,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-309",
       "name": "田家炳中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3301,7 +3301,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-310",
       "name": "東華三院甲寅年總理中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3310,7 +3310,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-311",
       "name": "東華三院李嘉誠中學",
       "homeNet": "NT5",
       "district": "北區",
@@ -3319,7 +3319,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-312",
       "name": "神召會康樂中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3329,7 +3329,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-313",
       "name": "佛教大光慈航中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3339,7 +3339,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-314",
       "name": "迦密聖道中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3349,7 +3349,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-315",
       "name": "迦密柏雨中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3359,7 +3359,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-316",
       "name": "中華基督教會馮梁結紀念中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3369,7 +3369,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-317",
       "name": "中華聖潔會靈風中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3379,7 +3379,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-318",
       "name": "孔教學院大成何郭佩珍中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3389,7 +3389,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-319",
       "name": "香港教師會李興貴中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3399,7 +3399,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-320",
       "name": "港九街坊婦女會孫方中書院",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3409,7 +3409,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-321",
       "name": "香港紅卍字會大埔卍慈中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3419,7 +3419,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-322",
       "name": "香港道教聯合會圓玄學院第二中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3429,7 +3429,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-323",
       "name": "救恩書院",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3439,7 +3439,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-324",
       "name": "靈糧堂劉梅軒中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3449,7 +3449,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-325",
       "name": "新界鄉議局大埔區中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3459,7 +3459,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-326",
       "name": "南亞路德會沐恩中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3469,7 +3469,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-327",
       "name": "聖公會莫壽增會督中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3479,7 +3479,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-328",
       "name": "大埔三育中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3489,7 +3489,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-329",
       "name": "恩主教書院",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3499,7 +3499,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-330",
       "name": "王肇枝中學",
       "homeNet": "NT6",
       "district": "大埔區",
@@ -3509,7 +3509,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-331",
       "name": "浸信會呂明才中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3518,7 +3518,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-332",
       "name": "佛教覺光法師中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3527,7 +3527,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-333",
       "name": "佛教黃允畋中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3536,7 +3536,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-334",
       "name": "明愛馬鞍山中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3562,7 +3562,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-335",
       "name": "青年會書院",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3571,7 +3571,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-336",
       "name": "潮州會館中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3580,7 +3580,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-337",
       "name": "基督書院",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3589,7 +3589,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-338",
       "name": "香港九龍塘基督教中華宣道會鄭榮之中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3598,7 +3598,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-339",
       "name": "香港中文大學校友會聯會陳震夏中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3607,7 +3607,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-340",
       "name": "東莞工商總會劉百樂中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3616,7 +3616,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-341",
       "name": "梁文燕紀念中學（沙田）",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3625,7 +3625,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-342",
       "name": "香港中國婦女會馮堯敬紀念中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3634,7 +3634,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-343",
       "name": "聖母無玷聖心書院",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3643,7 +3643,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-344",
       "name": "沙田蘇浙公學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3653,7 +3653,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-345",
       "name": "天主教郭得勝中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3663,7 +3663,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-346",
       "name": "樂道中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3673,7 +3673,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-347",
       "name": "樂善堂楊葛小琳中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3682,7 +3682,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-348",
       "name": "馬鞍山聖若瑟中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3691,7 +3691,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-349",
       "name": "馬鞍山崇真中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3701,7 +3701,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-350",
       "name": "五育中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3710,7 +3710,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-351",
       "name": "五旬節林漢光中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3720,7 +3720,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-352",
       "name": "保良局朱敬文中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3729,7 +3729,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-353",
       "name": "保良局胡忠中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3739,7 +3739,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-354",
       "name": "博愛醫院陳楷紀念中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3748,7 +3748,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-355",
       "name": "沙田官立中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3758,7 +3758,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-356",
       "name": "沙田循道衞理中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3767,7 +3767,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-357",
       "name": "沙田培英中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3777,7 +3777,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-358",
       "name": "沙田崇真中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3786,7 +3786,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-359",
       "name": "聖公會林裘謀中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3795,7 +3795,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-360",
       "name": "聖公會曾肇添中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3804,7 +3804,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-361",
       "name": "聖羅撒書院",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3814,7 +3814,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-362",
       "name": "台山商會中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3823,7 +3823,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-363",
       "name": "曾璧山（崇蘭）中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3832,7 +3832,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-364",
       "name": "東華三院馮黃鳳亭中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3841,7 +3841,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-365",
       "name": "東華三院黃鳳翎中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3850,7 +3850,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-366",
       "name": "東華三院邱金元中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3859,7 +3859,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-367",
       "name": "仁濟醫院董之英紀念中學",
       "homeNet": "NT7",
       "district": "沙田區",
@@ -3868,7 +3868,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-368",
       "name": "基督教宣道會宣基中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3877,7 +3877,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-369",
       "name": "迦密主恩中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3886,7 +3886,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-370",
       "name": "天主教鳴遠中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3896,7 +3896,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-371",
       "name": "新界西貢坑口區鄭植之中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3906,7 +3906,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-372",
       "name": "香海正覺蓮社佛教正覺中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3915,7 +3915,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-373",
       "name": "港澳信義會慕德中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3925,7 +3925,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-374",
       "name": "香港道教聯合會圓玄學院第三中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3934,7 +3934,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-375",
       "name": "景嶺書院",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3943,7 +3943,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-376",
       "name": "馬錦明慈善基金馬陳端喜紀念中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3952,7 +3952,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-377",
       "name": "寶覺中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3961,7 +3961,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-378",
       "name": "保良局甲子何玉清中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3970,7 +3970,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-379",
       "name": "博愛醫院八十週年鄧英喜中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3979,7 +3979,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-380",
       "name": "西貢崇真天主教學校（中學部）",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3989,7 +3989,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-381",
       "name": "順德聯誼總會鄭裕彤中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -3998,7 +3998,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-382",
       "name": "將軍澳官立中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -4007,7 +4007,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-383",
       "name": "東華三院呂潤財紀念中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -4016,7 +4016,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-384",
       "name": "威靈頓教育機構張沛松紀念中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -4025,7 +4025,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-385",
       "name": "仁濟醫院靚次伯紀念中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -4035,7 +4035,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-386",
       "name": "仁濟醫院王華湘中學",
       "homeNet": "NT8",
       "district": "西貢區",
@@ -4044,7 +4044,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-387",
       "name": "明愛胡振中書院",
       "homeNet": "NT9",
       "district": "離島區",
@@ -4053,7 +4053,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-388",
       "name": "香港教育工作者聯會黃楚標中學",
       "homeNet": "NT9",
       "district": "離島區",
@@ -4062,7 +4062,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-389",
       "name": "嗇色園主辦可譽中學暨可譽小學",
       "homeNet": "NT9",
       "district": "離島區",
@@ -4071,7 +4071,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-390",
       "name": "靈糧堂怡文中學",
       "homeNet": "NT9",
       "district": "離島區",
@@ -4080,7 +4080,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-391",
       "name": "保良局馬錦明夫人章馥仙中學",
       "homeNet": "NT9",
       "district": "離島區",
@@ -4089,7 +4089,7 @@
       ]
     },
     {
-      "code": "",
+      "code": "SCH-392",
       "name": "東涌天主教學校",
       "homeNet": "NT9",
       "district": "離島區",
