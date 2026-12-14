@@ -1,7 +1,7 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2026-12-13T10:24:10.218Z",
+  "lastSyncedAt": "2026-12-14T10:56:41.653Z",
   "isSampleData": false,
   "totalMatched": 2128,
   "items": [
@@ -901,6 +901,99 @@
         }
       ],
       "offers": []
+    },
+    {
+      "code": "P000001679",
+      "brand": "Haagen-Dazs",
+      "name": "抹茶雪糕 (473毫升) 392克",
+      "category": "奶類及小朋友",
+      "minPrice": 56,
+      "maxPrice": 88,
+      "spread": 32,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 56
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 56
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 88
+        }
+      ],
+      "offers": [
+        "惠康：家庭裝雪糕雪條兩件享9折",
+        "百佳：買2件慳$16.00"
+      ]
+    },
+    {
+      "code": "P000003366",
+      "brand": "Haagen-Dazs",
+      "name": "士多啤梨雪糕 (473毫升) 392克",
+      "category": "奶類及小朋友",
+      "minPrice": 56,
+      "maxPrice": 88,
+      "spread": 32,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 56
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 56
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 88
+        }
+      ],
+      "offers": [
+        "惠康：家庭裝雪糕雪條兩件享9折",
+        "百佳：買2件慳$16.00"
+      ]
+    },
+    {
+      "code": "P000001160",
+      "brand": "Haagen-Dazs",
+      "name": "雲呢拿雪糕 (473毫升) 392克",
+      "category": "奶類及小朋友",
+      "minPrice": 56,
+      "maxPrice": 88,
+      "spread": 32,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 56
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 56
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 88
+        }
+      ],
+      "offers": [
+        "惠康：家庭裝雪糕雪條兩件享9折",
+        "百佳：買2件慳$16.00"
+      ]
     },
     {
       "code": "P000005190",
@@ -3395,39 +3488,6 @@
       "offers": []
     },
     {
-      "code": "P000002265",
-      "brand": "金妹牌",
-      "name": "煙肉片160克",
-      "category": "快手晚餐食材",
-      "minPrice": 20,
-      "maxPrice": 33.9,
-      "spread": 13.9,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 20
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 25.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 25.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 33.9
-        }
-      ],
-      "offers": []
-    },
-    {
       "code": "P000001697",
       "brand": "唯潔雅",
       "name": "珍寶系列三層盒裝面紙 5盒裝",
@@ -4010,109 +4070,6 @@
       "offers": []
     },
     {
-      "code": "P000001798",
-      "brand": "雀巢鷹嘜",
-      "name": "煉奶 350克",
-      "category": "奶類及小朋友",
-      "minPrice": 12.9,
-      "maxPrice": 25,
-      "spread": 12.1,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 12.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 18
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 18
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 19.9
-        },
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 25
-        }
-      ],
-      "offers": [
-        "惠康：買2件$26.00",
-        "百佳：買2件慳$13.80"
-      ]
-    },
-    {
-      "code": "P000002544",
-      "brand": "美國非凡",
-      "name": "芝士金魚仔餅乾 187克",
-      "category": "奶類及小朋友",
-      "minPrice": 37.9,
-      "maxPrice": 50,
-      "spread": 12.1,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 37.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 50
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 50
-        }
-      ],
-      "offers": [
-        "惠康：買1件送1件",
-        "Market Place：買1件送1件"
-      ]
-    },
-    {
-      "code": "P000002998",
-      "brand": "Movenpick",
-      "name": "瑞士朱古力雪糕 500毫升",
-      "category": "奶類及小朋友",
-      "minPrice": 68,
-      "maxPrice": 80,
-      "spread": 12,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 68
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 68
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 80
-        }
-      ],
-      "offers": [
-        "惠康：家庭裝雪糕雪條兩件享9折",
-        "百佳：買2件慳$14.00"
-      ]
-    },
-    {
       "code": "P000002573",
       "brand": "淘大",
       "name": "鮑魚XO醬 (原味) 80克",
@@ -4190,6 +4147,42 @@
         }
       ],
       "offers": []
+    },
+    {
+      "code": "P000001107",
+      "brand": "尊遜牌",
+      "name": "煙燻芝士腸 (12.7安士) 360克",
+      "category": "快手晚餐食材",
+      "minPrice": 62,
+      "maxPrice": 73.9,
+      "spread": 11.9,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 62
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 62.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 62.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 73.9
+        }
+      ],
+      "offers": [
+        "百佳：買2件慳$48.80",
+        "AEON：買2件$99.00"
+      ]
     },
     {
       "code": "P000000750",
@@ -4401,7 +4394,7 @@
       ],
       "offers": [
         "惠康：買2件$58.00",
-        "百佳：Buy 2 to save $19.80"
+        "百佳：買2件慳$19.80"
       ]
     },
     {
@@ -4497,8 +4490,8 @@
         }
       ],
       "offers": [
-        "惠康：買2件$56.00",
-        "百佳：Buy 2 to save $23.80"
+        "惠康：買2件$58.00",
+        "百佳：買2件慳$23.80"
       ]
     },
     {
