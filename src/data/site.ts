@@ -1,5 +1,5 @@
 export const SITE = {
-  domain: 'olmamahk.com',
+  domain: 'tofu.olmamahk.com',
   brandZh: '職場媽媽與毛孩童',
   brandEn: 'Mama & Tofu Family',
   tagline: '工作再忙，都有豆腐幫忙。',

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://olmamahk.com',
+  site: 'https://tofu.olmamahk.com',
   output: 'static',
   trailingSlash: 'ignore',
   build: {

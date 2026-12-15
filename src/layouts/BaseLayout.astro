@@ -25,8 +25,8 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`https://olmamahk.com${currentPath}`} />
-    <meta property="og:image" content="https://olmamahk.com/images/hero-family.jpg" />
+    <meta property="og:url" content={`https://${SITE.domain}${currentPath}`} />
+    <meta property="og:image" content={`https://${SITE.domain}/images/hero-family.jpg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -84,7 +84,7 @@ const {
           免費工具資料來源：<a href="https://data.gov.hk/tc/" target="_blank" rel="noopener">DATA.GOV.HK 香港政府開放數據</a>
         </div>
         <div>
-          <a href="/#legal">私隱政策</a> · <a href="/#legal">免責聲明</a> · © 2026 {SITE.brandZh}（olmamahk.com）
+          <a href="/#legal">私隱政策</a> · <a href="/#legal">免責聲明</a> · © 2026 {SITE.brandZh}（{SITE.domain}）
         </div>
         <div>
           插圖及示範片段由 AI 協助生成，經人手覆核。豆腐、阿晴、樂樂同外婆都係虛構角色。

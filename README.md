@@ -1,6 +1,6 @@
-# olmamahk.com — 職場媽媽與毛孩童 Mama & Tofu Family
+# tofu.olmamahk.com — 職場媽媽與毛孩童 Mama & Tofu Family
 
-Astro static site built for **GitHub + Cloudflare Pages**, combining:
+Astro static site built for **GitHub + Vercel / Cloudflare Pages**, combining:
 - The warm cream / sage / blush brand layout for **職場媽媽與毛孩童**
 - **Auto-synced Facebook Reels feed** (`@mama.tofu.family`)
 - **Traffic-driving DATA.GOV.HK utility subpages** (`/tools/price-watch/` and `/tools/sspa-schools/`) with **1-Tap Copy-to-Gemini** prompts
@@ -8,16 +8,10 @@ Astro static site built for **GitHub + Cloudflare Pages**, combining:
 
 ---
 
-## 1. Deploy to Cloudflare Pages (`olmamahk.com`) in 5 Minutes
+## 1. Connect `tofu.olmamahk.com` (Vercel or Cloudflare Pages)
 
-1. Create a new GitHub repository (e.g., `olmamahk-site`) and upload/push everything inside the `olmamahk-site/` folder.
-2. Log in to **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select your `olmamahk-site` repo and set:
-   - **Framework preset:** `Astro`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Click **Save and Deploy**.
-5. Once deployed, open the project's **Custom domains** tab → add `olmamahk.com` (and `www.olmamahk.com`). Since your domain is registered, point its nameservers to Cloudflare for free SSL & CDN.
+- **On Vercel (already live):** Vercel Project → **Settings → Domains** → add `tofu.olmamahk.com`, then add the `CNAME` record (`tofu` → `cname.vercel-dns.com`, Proxy status: **DNS only** first for SSL verification) in Cloudflare DNS.
+- **On Cloudflare Pages:** Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → select `kaofamily923/olmamahk-site` (`npm run build`, output `dist`) → **Custom domains** → add `tofu.olmamahk.com` (Cloudflare adds the DNS record automatically!).
 
 ---
 
