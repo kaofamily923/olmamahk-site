@@ -1,7 +1,7 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2026-12-14T10:56:41.653Z",
+  "lastSyncedAt": "2026-12-15T16:57:13.208Z",
   "isSampleData": false,
   "totalMatched": 2128,
   "items": [
@@ -2518,29 +2518,6 @@
       ]
     },
     {
-      "code": "P000005453",
-      "brand": "印尼急凍海捕白蝦",
-      "name": "300克 (947630)",
-      "category": "快手晚餐食材",
-      "minPrice": 55,
-      "maxPrice": 72,
-      "spread": 17,
-      "cheapestStore": "Market Place",
-      "prices": [
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 55
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 72
-        }
-      ],
-      "offers": []
-    },
-    {
       "code": "P000001254",
       "brand": "萬歲",
       "name": "粟米油 900毫升 x 3",
@@ -4068,6 +4045,37 @@
         }
       ],
       "offers": []
+    },
+    {
+      "code": "P000005457",
+      "brand": "紐西蘭全殼綠殼青口",
+      "name": "包裝 500克 (821058)",
+      "category": "快手晚餐食材",
+      "minPrice": 26.9,
+      "maxPrice": 39,
+      "spread": 12.1,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 26.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 38
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 39
+        }
+      ],
+      "offers": [
+        "惠康：買4件$122.00",
+        "Market Place：買4件$122.00"
+      ]
     },
     {
       "code": "P000002573",
