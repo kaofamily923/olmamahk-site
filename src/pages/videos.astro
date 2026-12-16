@@ -106,38 +106,39 @@ const CATEGORIES = ['全部', '阿晴媽媽小學堂', '豆腐小廚房', '豆�
         .map((v) => {
           const thumb = resolveVideoThumb(v);
           const ytId = extractYouTubeId(v.video_url);
-          const platformLabel = v.platform === 'youtube' || ytId ? 'YouTube' : 'Facebook';
-          return `
-            <article class="reel-card" data-yt="${escapeHtml(ytId || '')}" data-url="${escapeHtml(v.video_url)}" data-title="${escapeHtml(v.title)}">
-              <div class="reel-thumb">
-                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(v.title)}" loading="lazy" />
-                <span class="play-badge" aria-hidden="true">▶</span>
-                <span class="duration-badge">${escapeHtml(v.duration || '短片')}</span>
-                ${v.ai_labeled ? '<span class="ai-badge">AI 內容</span>' : ''}
-              </div>
-              <div class="reel-info">
-                <span class="reel-cat">${escapeHtml(v.category)} · ${platformLabel}</span>
-                <h3>${escapeHtml(v.title)}</h3>
-                <p>${escapeHtml(v.summary)}</p>
-              </div>
-            </article>
+          const isYoutube = v.platform === 'youtube' || Boolean(ytId);
+          const platformLabel = isYoutube ? 'YouTube' : 'Facebook';
+          const inner = `
+            <div class="reel-thumb">
+              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+              <span class="play-badge" aria-hidden="true">▶</span>
+              <span class="duration-badge">${escapeHtml(v.duration || '短片')}</span>
+              ${v.ai_labeled ? '<span class="ai-badge">AI 內容</span>' : ''}
+            </div>
+            <div class="reel-info">
+              <span class="reel-cat">${escapeHtml(v.category)} · ${platformLabel}</span>
+              <h3>${escapeHtml(v.title)}</h3>
+              <p>${escapeHtml(v.summary)}</p>
+              <span class="reel-watch-cta">${isYoutube ? '即時播放影片 ▶' : '去 Facebook 睇片 ↗'}</span>
+            </div>
           `;
+          if (ytId) {
+            return `<article class="reel-card" role="button" tabindex="0" data-yt="${escapeHtml(ytId)}" data-title="${escapeHtml(v.title)}">${inner}</article>`;
+          }
+          return `<a class="reel-card" href="${escapeHtml(v.video_url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
         })
         .join('');
     }
 
     grid.addEventListener('click', (e) => {
-      const card = (e.target as HTMLElement).closest<HTMLElement>('.reel-card[data-url]');
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.reel-card[data-yt]');
       if (!card) return;
       const ytId = card.dataset.yt;
-      const url = card.dataset.url || '#';
       const title = card.dataset.title || '播放影片';
       if (ytId) {
         modalTitle.textContent = title;
         iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1`;
         modal.hidden = false;
-      } else {
-        window.open(url, '_blank', 'noopener');
       }
     });
 

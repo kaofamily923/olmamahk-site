@@ -637,8 +637,9 @@ function formatSyncDate(iso: string) {
         reelsGrid.innerHTML = list
           .map((v) => {
             const thumb = resolveVideoThumb(v);
+            const platformLabel = v.platform === 'youtube' ? 'YouTube' : 'Facebook';
             return `
-              <a class="reel-card" href="${escapeHtml(v.video_url)}" target="_blank" rel="noopener">
+              <a class="reel-card" href="${escapeHtml(v.video_url)}" target="_blank" rel="noopener noreferrer">
                 <div class="reel-thumb">
                   <img src="${escapeHtml(thumb)}" alt="${escapeHtml(v.title)}" loading="lazy" />
                   <span class="play-badge" aria-hidden="true">▶</span>
@@ -646,9 +647,10 @@ function formatSyncDate(iso: string) {
                   ${v.ai_labeled ? '<span class="ai-badge">AI 內容</span>' : ''}
                 </div>
                 <div class="reel-info">
-                  <span class="reel-cat">${escapeHtml(v.category)}</span>
+                  <span class="reel-cat">${escapeHtml(v.category)} · ${platformLabel}</span>
                   <h3>${escapeHtml(v.title)}</h3>
                   <p>${escapeHtml(v.summary)}</p>
+                  <span class="reel-watch-cta">去 ${platformLabel} 睇片 ↗</span>
                 </div>
               </a>
             `;
