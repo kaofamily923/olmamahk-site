@@ -1,7 +1,7 @@
 {
   "sourceName": "香港教育局《中學學位分配辦法學校網資料》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/hk-edb-sspa-sspa-schservingnet",
-  "lastSyncedAt": "2026-12-15T16:57:14.041Z",
+  "lastSyncedAt": "2026-12-16T10:15:44.646Z",
   "isSampleData": false,
   "nets": {
     "HK1": "中西區",
