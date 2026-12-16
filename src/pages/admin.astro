@@ -1,0 +1,780 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`私人後台 CMS · Admin | ${SITE.brandZh}`}
+  description="職場媽媽與毛孩童私人內容管理後台（Supabase Auth + RLS 保護）。"
+  currentPath="/admin/"
+>
+  <section class="section-block">
+    <div class="wrap admin-wrap">
+      <div class="admin-top">
+        <div>
+          <p class="eyebrow">PRIVATE CMS · SUPABASE AUTH + RLS</p>
+          <h1 class="section-title">豆腐內容管理後台</h1>
+        </div>
+        <div id="admin-user-bar" class="user-bar" hidden>
+          <span class="pill pill-live" id="admin-email-badge">已登入</span>
+          <a class="btn btn-outline btn-sm" href="/videos/" target="_blank">睇前台短片</a>
+          <a class="btn btn-outline btn-sm" href="/articles/" target="_blank">睇前台文章</a>
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn">登出</button>
+        </div>
+      </div>
+
+      <!-- Login Card -->
+      <div id="login-card" class="card login-card">
+        <h2>管理員登入</h2>
+        <p class="login-desc">
+          只有授權管理員登入後先可以新增、修改、排序或公開內容。外人只能瀏覽已公開嘅頁面。
+        </p>
+        <form id="login-form" class="form-stack">
+          <label class="field">
+            <span>管理員電郵</span>
+            <input type="email" id="login-email" value="olmamahk@gmail.com" required autocomplete="username" />
+          </label>
+          <label class="field">
+            <span>密碼</span>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="輸入後台密碼" />
+          </label>
+          <p id="login-error" class="error-msg" hidden></p>
+          <button type="submit" class="btn btn-full" id="login-submit">登入後台</button>
+        </form>
+      </div>
+
+      <!-- Authenticated CMS Workspace -->
+      <div id="cms-workspace" hidden>
+        <div class="cms-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="videos">🎬 影片管理（Video Listing）</button>
+          <button type="button" class="tab-btn" data-tab="articles">📝 文章管理（兩層目錄＋內文）</button>
+        </div>
+
+        <!-- TAB 1: VIDEOS -->
+        <div id="panel-videos" class="cms-panel">
+          <div class="cms-grid">
+            <form id="video-form" class="card form-stack">
+              <div class="form-head">
+                <h2 id="video-form-title">新增影片</h2>
+                <button type="button" class="btn btn-outline btn-sm" id="video-reset-btn" hidden>取消編輯</button>
+              </div>
+              <input type="hidden" id="v-id" />
+              <label class="field">
+                <span>影片連結（貼上 YouTube 或 Facebook Reel 連結）*</span>
+                <input type="url" id="v-url" required placeholder="https://youtu.be/... 或 https://www.facebook.com/reel/..." />
+              </label>
+              <label class="field">
+                <span>影片標題 *</span>
+                <input type="text" id="v-title" required placeholder="例：阿晴媽媽小學堂｜5 分鐘寫完週報" />
+              </label>
+              <label class="field">
+                <span>簡短介紹</span>
+                <textarea id="v-summary" rows="2" placeholder="一至兩句講清楚條片幫到媽媽啲乜"></textarea>
+              </label>
+              <div class="two-col">
+                <label class="field">
+                  <span>平台</span>
+                  <select id="v-platform">
+                    <option value="youtube">YouTube</option>
+                    <option value="facebook">Facebook Reel</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>分類</span>
+                  <select id="v-category">
+                    <option value="阿晴媽媽小學堂">阿晴媽媽小學堂</option>
+                    <option value="豆腐小廚房">豆腐小廚房</option>
+                    <option value="豆腐唱兒歌">豆腐唱兒歌</option>
+                    <option value="豆腐一家">豆腐一家</option>
+                  </select>
+                </label>
+              </div>
+              <div class="two-col">
+                <label class="field">
+                  <span>排序數字（細排先）</span>
+                  <input type="number" id="v-order" value="10" />
+                </label>
+                <label class="field">
+                  <span>片長標籤</span>
+                  <input type="text" id="v-duration" value="短片" placeholder="例：0:45 或 短片" />
+                </label>
+              </div>
+              <label class="field">
+                <span>封面圖片網址（YouTube 可留空自動抓取）</span>
+                <input type="text" id="v-thumb" placeholder="留空會自動用 YouTube 縮圖或預設豆腐圖" />
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="v-published" checked />
+                <span>即時公開顯示於網站（唔剔 = 隱藏草稿）</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="v-ai-labeled" checked />
+                <span>顯示「AI 內容」負責任標示</span>
+              </label>
+              <button type="submit" class="btn btn-full">儲存影片</button>
+            </form>
+
+            <div class="list-col">
+              <div class="list-head">
+                <h2>現有影片列表</h2>
+                <span class="pill pill-sage" id="v-count">0 條</span>
+              </div>
+              <div id="video-list" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ARTICLES -->
+        <div id="panel-articles" class="cms-panel" hidden>
+          <div class="cms-grid">
+            <form id="article-form" class="card form-stack">
+              <div class="form-head">
+                <h2 id="article-form-title">新增文章</h2>
+                <button type="button" class="btn btn-outline btn-sm" id="article-reset-btn" hidden>取消編輯</button>
+              </div>
+              <input type="hidden" id="a-id" />
+              <label class="field">
+                <span>文章標題（第一層目錄顯示）*</span>
+                <input type="text" id="a-title" required placeholder="例：影張雪櫃相，20 分鐘搞掂親子晚餐" />
+              </label>
+              <div class="two-col">
+                <label class="field">
+                  <span>網址代稱 Slug（英文字母＋連字號）*</span>
+                  <input type="text" id="a-slug" required placeholder="例：fridge-dinner-guide" />
+                </label>
+                <label class="field">
+                  <span>分類</span>
+                  <select id="a-category">
+                    <option value="阿晴媽媽小學堂">阿晴媽媽小學堂</option>
+                    <option value="豆腐小廚房">豆腐小廚房</option>
+                    <option value="樂樂小學堂">樂樂小學堂</option>
+                    <option value="返工媽媽心法">返工媽媽心法</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>文章簡介（第一層目錄顯示）*</span>
+                <textarea id="a-excerpt" rows="2" required placeholder="兩句話吸引返工媽媽撳入去睇"></textarea>
+              </label>
+              <label class="field">
+                <span>文章內文（第二層詳細內容，支援 ## 標題、- 項目、> 提示）*</span>
+                <textarea id="a-content" rows="7" required placeholder="## 點解好用？&#10;&#10;- 第一步...&#10;- 第二步..."></textarea>
+              </label>
+              <label class="field">
+                <span>附送 Gemini 指令（會顯示「一鍵複製」方塊，可留空）</span>
+                <textarea id="a-prompt" rows="4" placeholder="貼上可複製嘅廣東話 AI 指令"></textarea>
+              </label>
+              <label class="field">
+                <span>用前檢查 / 人手覆核提醒</span>
+                <input type="text" id="a-check" placeholder="例：貼之前刪走公司同客戶名；對返每個數字。" />
+              </label>
+              <div class="two-col">
+                <label class="field">
+                  <span>排序數字（細排先）</span>
+                  <input type="number" id="a-order" value="10" />
+                </label>
+                <label class="check-row" style="padding-top: 24px;">
+                  <input type="checkbox" id="a-published" checked />
+                  <span>公開顯示（唔剔 = 草稿隱藏）</span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-full">儲存文章</button>
+            </form>
+
+            <div class="list-col">
+              <div class="list-head">
+                <h2>現有文章列表</h2>
+                <span class="pill pill-sage" id="a-count">0 篇</span>
+              </div>
+              <p class="md-tip">每篇文章都可以一鍵下載成 Astro 用嘅 <code>.md</code> 檔案作備份。</p>
+              <div id="article-list" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import {
+      supabase,
+      extractYouTubeId,
+      escapeHtml,
+      articleToAstroMarkdown,
+      type CmsVideo,
+      type CmsArticle,
+    } from '../lib/supabase';
+
+    const loginCard = document.getElementById('login-card')!;
+    const workspace = document.getElementById('cms-workspace')!;
+    const userBar = document.getElementById('admin-user-bar')!;
+    const emailBadge = document.getElementById('admin-email-badge')!;
+    const loginForm = document.getElementById('login-form') as HTMLFormElement;
+    const loginError = document.getElementById('login-error')!;
+    const logoutBtn = document.getElementById('logout-btn')!;
+
+    // Tabs
+    document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        document.getElementById('panel-videos')!.hidden = target !== 'videos';
+        document.getElementById('panel-articles')!.hidden = target !== 'articles';
+      });
+    });
+
+    // Video form elements
+    const vForm = document.getElementById('video-form') as HTMLFormElement;
+    const vId = document.getElementById('v-id') as HTMLInputElement;
+    const vUrl = document.getElementById('v-url') as HTMLInputElement;
+    const vTitle = document.getElementById('v-title') as HTMLInputElement;
+    const vSummary = document.getElementById('v-summary') as HTMLTextAreaElement;
+    const vPlatform = document.getElementById('v-platform') as HTMLSelectElement;
+    const vCategory = document.getElementById('v-category') as HTMLSelectElement;
+    const vOrder = document.getElementById('v-order') as HTMLInputElement;
+    const vDuration = document.getElementById('v-duration') as HTMLInputElement;
+    const vThumb = document.getElementById('v-thumb') as HTMLInputElement;
+    const vPublished = document.getElementById('v-published') as HTMLInputElement;
+    const vAiLabeled = document.getElementById('v-ai-labeled') as HTMLInputElement;
+    const vFormTitle = document.getElementById('video-form-title')!;
+    const vResetBtn = document.getElementById('video-reset-btn')!;
+    const videoListEl = document.getElementById('video-list')!;
+    const vCountEl = document.getElementById('v-count')!;
+
+    // Article form elements
+    const aForm = document.getElementById('article-form') as HTMLFormElement;
+    const aId = document.getElementById('a-id') as HTMLInputElement;
+    const aTitle = document.getElementById('a-title') as HTMLInputElement;
+    const aSlug = document.getElementById('a-slug') as HTMLInputElement;
+    const aCategory = document.getElementById('a-category') as HTMLSelectElement;
+    const aExcerpt = document.getElementById('a-excerpt') as HTMLTextAreaElement;
+    const aContent = document.getElementById('a-content') as HTMLTextAreaElement;
+    const aPrompt = document.getElementById('a-prompt') as HTMLTextAreaElement;
+    const aCheck = document.getElementById('a-check') as HTMLInputElement;
+    const aOrder = document.getElementById('a-order') as HTMLInputElement;
+    const aPublished = document.getElementById('a-published') as HTMLInputElement;
+    const aFormTitle = document.getElementById('article-form-title')!;
+    const aResetBtn = document.getElementById('article-reset-btn')!;
+    const articleListEl = document.getElementById('article-list')!;
+    const aCountEl = document.getElementById('a-count')!;
+
+    let videosCache: CmsVideo[] = [];
+    let articlesCache: CmsArticle[] = [];
+
+    function toast(msg: string) {
+      (window as any).showToast?.(msg);
+    }
+
+    // Auto-detect YouTube vs Facebook when pasting URL
+    vUrl.addEventListener('input', () => {
+      const val = vUrl.value.trim();
+      if (extractYouTubeId(val)) {
+        vPlatform.value = 'youtube';
+      } else if (val.includes('facebook.com') || val.includes('fb.watch')) {
+        vPlatform.value = 'facebook';
+      }
+    });
+
+    function resetVideoForm() {
+      vForm.reset();
+      vId.value = '';
+      vOrder.value = String((videosCache.length + 1) * 10);
+      vDuration.value = '短片';
+      vPublished.checked = true;
+      vAiLabeled.checked = true;
+      vFormTitle.textContent = '新增影片';
+      vResetBtn.hidden = true;
+    }
+    vResetBtn.addEventListener('click', resetVideoForm);
+
+    function resetArticleForm() {
+      aForm.reset();
+      aId.value = '';
+      aOrder.value = String((articlesCache.length + 1) * 10);
+      aPublished.checked = true;
+      aFormTitle.textContent = '新增文章';
+      aResetBtn.hidden = true;
+    }
+    aResetBtn.addEventListener('click', resetArticleForm);
+
+    async function loadVideos() {
+      const { data, error } = await supabase
+        .from('videos')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        toast(`讀取影片失敗：${error.message}`);
+        return;
+      }
+      videosCache = (data || []) as CmsVideo[];
+      vCountEl.textContent = `${videosCache.length} 條`;
+      videoListEl.innerHTML = videosCache
+        .map(
+          (v) => `
+          <div class="card cms-item">
+            <div class="cms-item-top">
+              <span class="pill ${v.is_published ? 'pill-live' : 'pill-blush'}">
+                ${v.is_published ? '● 公開中' : '草稿隱藏'}
+              </span>
+              <span class="pill pill-white">排序 #${v.sort_order} · ${escapeHtml(v.platform)}</span>
+            </div>
+            <h3>${escapeHtml(v.title)}</h3>
+            <p>${escapeHtml(v.summary || v.video_url)}</p>
+            <div class="cms-item-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-v-toggle="${v.id}">
+                ${v.is_published ? '設為隱藏' : '立即公開'}
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" data-v-move="${v.id}" data-delta="-10">↑ 排前</button>
+              <button type="button" class="btn btn-outline btn-sm" data-v-move="${v.id}" data-delta="10">↓ 排後</button>
+              <button type="button" class="btn btn-outline btn-sm" data-v-edit="${v.id}">編輯</button>
+              <button type="button" class="btn btn-outline btn-sm danger-btn" data-v-del="${v.id}">刪除</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    async function loadArticles() {
+      const { data, error } = await supabase
+        .from('articles')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        toast(`讀取文章失敗：${error.message}`);
+        return;
+      }
+      articlesCache = (data || []) as CmsArticle[];
+      aCountEl.textContent = `${articlesCache.length} 篇`;
+      articleListEl.innerHTML = articlesCache
+        .map(
+          (a) => `
+          <div class="card cms-item">
+            <div class="cms-item-top">
+              <span class="pill ${a.is_published ? 'pill-live' : 'pill-blush'}">
+                ${a.is_published ? '● 公開中' : '草稿隱藏'}
+              </span>
+              <span class="pill pill-white">排序 #${a.sort_order} · ${escapeHtml(a.category)}</span>
+            </div>
+            <h3>${escapeHtml(a.title)}</h3>
+            <p>${escapeHtml(a.excerpt)}</p>
+            <div class="cms-item-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-a-toggle="${a.id}">
+                ${a.is_published ? '設為隱藏' : '立即公開'}
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" data-a-move="${a.id}" data-delta="-10">↑ 排前</button>
+              <button type="button" class="btn btn-outline btn-sm" data-a-move="${a.id}" data-delta="10">↓ 排後</button>
+              <button type="button" class="btn btn-outline btn-sm" data-a-edit="${a.id}">編輯</button>
+              <a class="btn btn-outline btn-sm" href="/articles/view/?slug=${encodeURIComponent(a.slug)}" target="_blank">睇頁面</a>
+              <button type="button" class="btn btn-outline btn-sm" data-a-md="${a.id}">下載 .md</button>
+              <button type="button" class="btn btn-outline btn-sm danger-btn" data-a-del="${a.id}">刪除</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    vForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: vTitle.value.trim(),
+        summary: vSummary.value.trim(),
+        platform: vPlatform.value,
+        video_url: vUrl.value.trim(),
+        thumbnail_url: vThumb.value.trim(),
+        category: vCategory.value,
+        duration: vDuration.value.trim() || '短片',
+        sort_order: Number(vOrder.value) || 10,
+        is_published: vPublished.checked,
+        ai_labeled: vAiLabeled.checked,
+      };
+      const editingId = vId.value.trim();
+      const { error } = editingId
+        ? await supabase.from('videos').update(payload).eq('id', editingId)
+        : await supabase.from('videos').insert(payload);
+
+      if (error) {
+        toast(`儲存失敗：${error.message}`);
+        return;
+      }
+      toast(editingId ? '已更新影片 ✓' : '已新增影片 ✓');
+      await loadVideos();
+      resetVideoForm();
+    });
+
+    aForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cleanSlug = aSlug.value
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/^-|-$/g, '') || `post-${Date.now()}`;
+      const payload = {
+        title: aTitle.value.trim(),
+        slug: cleanSlug,
+        category: aCategory.value,
+        excerpt: aExcerpt.value.trim(),
+        content_md: aContent.value.trim(),
+        gemini_prompt: aPrompt.value.trim(),
+        human_check_note: aCheck.value.trim(),
+        sort_order: Number(aOrder.value) || 10,
+        is_published: aPublished.checked,
+        updated_at: new Date().toISOString(),
+      };
+      const editingId = aId.value.trim();
+      const { error } = editingId
+        ? await supabase.from('articles').update(payload).eq('id', editingId)
+        : await supabase.from('articles').insert(payload);
+
+      if (error) {
+        toast(`儲存失敗：${error.message}`);
+        return;
+      }
+      toast(editingId ? '已更新文章 ✓' : '已新增文章 ✓');
+      await loadArticles();
+      resetArticleForm();
+    });
+
+    videoListEl.addEventListener('click', async (e) => {
+      const target = e.target as HTMLElement;
+      const toggleId = target.getAttribute('data-v-toggle');
+      const moveId = target.getAttribute('data-v-move');
+      const editId = target.getAttribute('data-v-edit');
+      const delId = target.getAttribute('data-v-del');
+
+      if (toggleId) {
+        const v = videosCache.find((x) => x.id === toggleId);
+        if (!v) return;
+        const { error } = await supabase.from('videos').update({ is_published: !v.is_published }).eq('id', v.id);
+        if (error) toast(error.message);
+        else { toast('已更新公開狀態 ✓'); loadVideos(); }
+      } else if (moveId) {
+        const v = videosCache.find((x) => x.id === moveId);
+        const delta = Number(target.getAttribute('data-delta') || 0);
+        if (!v) return;
+        const { error } = await supabase.from('videos').update({ sort_order: v.sort_order + delta }).eq('id', v.id);
+        if (error) toast(error.message);
+        else { toast('已調整排序 ✓'); loadVideos(); }
+      } else if (editId) {
+        const v = videosCache.find((x) => x.id === editId);
+        if (!v) return;
+        vId.value = v.id;
+        vUrl.value = v.video_url;
+        vTitle.value = v.title;
+        vSummary.value = v.summary;
+        vPlatform.value = v.platform;
+        vCategory.value = v.category;
+        vOrder.value = String(v.sort_order);
+        vDuration.value = v.duration;
+        vThumb.value = v.thumbnail_url || '';
+        vPublished.checked = v.is_published;
+        vAiLabeled.checked = v.ai_labeled;
+        vFormTitle.textContent = '編輯影片';
+        vResetBtn.hidden = false;
+        vForm.scrollIntoView({ behavior: 'smooth' });
+      } else if (delId) {
+        if (!confirm('確定要刪除呢條影片？')) return;
+        const { error } = await supabase.from('videos').delete().eq('id', delId);
+        if (error) toast(error.message);
+        else { toast('已刪除影片'); loadVideos(); }
+      }
+    });
+
+    articleListEl.addEventListener('click', async (e) => {
+      const target = e.target as HTMLElement;
+      const toggleId = target.getAttribute('data-a-toggle');
+      const moveId = target.getAttribute('data-a-move');
+      const editId = target.getAttribute('data-a-edit');
+      const mdId = target.getAttribute('data-a-md');
+      const delId = target.getAttribute('data-a-del');
+
+      if (toggleId) {
+        const a = articlesCache.find((x) => x.id === toggleId);
+        if (!a) return;
+        const { error } = await supabase.from('articles').update({ is_published: !a.is_published }).eq('id', a.id);
+        if (error) toast(error.message);
+        else { toast('已更新公開狀態 ✓'); loadArticles(); }
+      } else if (moveId) {
+        const a = articlesCache.find((x) => x.id === moveId);
+        const delta = Number(target.getAttribute('data-delta') || 0);
+        if (!a) return;
+        const { error } = await supabase.from('articles').update({ sort_order: a.sort_order + delta }).eq('id', a.id);
+        if (error) toast(error.message);
+        else { toast('已調整排序 ✓'); loadArticles(); }
+      } else if (editId) {
+        const a = articlesCache.find((x) => x.id === editId);
+        if (!a) return;
+        aId.value = a.id;
+        aTitle.value = a.title;
+        aSlug.value = a.slug;
+        aCategory.value = a.category;
+        aExcerpt.value = a.excerpt;
+        aContent.value = a.content_md;
+        aPrompt.value = a.gemini_prompt || '';
+        aCheck.value = a.human_check_note || '';
+        aOrder.value = String(a.sort_order);
+        aPublished.checked = a.is_published;
+        aFormTitle.textContent = '編輯文章';
+        aResetBtn.hidden = false;
+        aForm.scrollIntoView({ behavior: 'smooth' });
+      } else if (mdId) {
+        const a = articlesCache.find((x) => x.id === mdId);
+        if (!a) return;
+        const mdContent = articleToAstroMarkdown(a);
+        const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${a.slug}.md`;
+        link.click();
+        URL.revokeObjectURL(url);
+        toast(`已下載 ${a.slug}.md ✓`);
+      } else if (delId) {
+        if (!confirm('確定要刪除呢篇文章？')) return;
+        const { error } = await supabase.from('articles').delete().eq('id', delId);
+        if (error) toast(error.message);
+        else { toast('已刪除文章'); loadArticles(); }
+      }
+    });
+
+    async function syncSessionUi() {
+      const { data } = await supabase.auth.getUser();
+      const user = data?.user;
+      if (user) {
+        loginCard.hidden = true;
+        workspace.hidden = false;
+        userBar.hidden = false;
+        emailBadge.textContent = `● ${user.email}`;
+        await Promise.all([loadVideos(), loadArticles()]);
+      } else {
+        loginCard.hidden = false;
+        workspace.hidden = true;
+        userBar.hidden = true;
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.hidden = true;
+      const email = (document.getElementById('login-email') as HTMLInputElement).value.trim();
+      const password = (document.getElementById('login-password') as HTMLInputElement).value;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        loginError.textContent = `登入失敗：${error.message}`;
+        loginError.hidden = false;
+        return;
+      }
+      toast('歡迎返嚟後台 ✓');
+      await syncSessionUi();
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      toast('已登出後台');
+      await syncSessionUi();
+    });
+
+    syncSessionUi();
+  </script>
+</BaseLayout>
+
+<style>
+  .admin-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .user-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .login-card {
+    max-width: 460px;
+    margin: 24px auto;
+  }
+
+  .login-card h2 {
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  .login-desc {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .cms-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .tab-btn {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-body);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tab-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+
+  .cms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .form-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .form-head h2,
+  .list-head h2 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--ink);
+  }
+
+  .form-stack {
+    display: grid;
+    gap: 14px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .error-msg {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-blush);
+    color: var(--blush-ink);
+    font-size: 13.5px;
+  }
+
+  .list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .md-tip {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .item-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .cms-item {
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .cms-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cms-item h3 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .cms-item p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .cms-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .danger-btn {
+    color: var(--blush-ink);
+    border-color: #E2C3BF;
+  }
+
+  @media (max-width: 900px) {
+    .cms-grid,
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

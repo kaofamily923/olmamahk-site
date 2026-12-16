@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`文章內文 | ${SITE.brandZh}`}
+  description="職場媽媽與毛孩童 AI 實戰教學文章內文，附免費版 Gemini 即用指令及人手覆核提醒。"
+  currentPath="/articles/view/"
+>
+  <section class="section-block">
+    <div class="wrap article-wrap">
+      <a class="back-link" href="/articles/">← 返回文章目錄</a>
+
+      <article class="card article-shell" id="article-shell">
+        <p style="color: var(--muted); margin: 0;">正在讀取文章內文…</p>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    import { supabase, renderSafeMarkdown, escapeHtml, type CmsArticle } from '../../lib/supabase';
+
+    const shell = document.getElementById('article-shell')!;
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get('slug') || '').trim();
+
+    async function loadArticle() {
+      if (!slug) {
+        shell.innerHTML = `<h1>找不到文章</h1><p>請先從<a href="/articles/">文章目錄</a>揀選你想睇嘅文章。</p>`;
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('articles')
+        .select('*')
+        .eq('slug', slug)
+        .eq('is_published', true)
+        .maybeSingle();
+
+      if (error || !data) {
+        shell.innerHTML = `<h1>呢篇文章未公開或者已經移除</h1><p>返回<a href="/articles/">文章目錄</a>睇其他實用教學。</p>`;
+        return;
+      }
+
+      const article = data as CmsArticle;
+      document.title = `${article.title} | 職場媽媽與毛孩童`;
+      const dateStr = (article.updated_at || article.created_at || '').slice(0, 10);
+
+      shell.innerHTML = `
+        <div class="detail-meta">
+          <span class="pill pill-sage">${escapeHtml(article.category)}</span>
+          <span class="detail-date">更新日期：${escapeHtml(dateStr)}</span>
+        </div>
+        <h1 class="detail-title">${escapeHtml(article.title)}</h1>
+        <p class="detail-excerpt">${escapeHtml(article.excerpt)}</p>
+        <hr class="detail-divider" />
+        <div class="detail-body">
+          ${renderSafeMarkdown(article.content_md)}
+        </div>
+        ${
+          article.gemini_prompt
+            ? `
+          <div class="prompt-panel">
+            <div class="prompt-panel-head">
+              <strong>即用 Gemini / ChatGPT 指令</strong>
+              <button type="button" class="btn btn-sm" id="copy-article-prompt">複製指令</button>
+            </div>
+            <pre id="article-prompt-text">${escapeHtml(article.gemini_prompt)}</pre>
+            ${
+              article.human_check_note
+                ? `<p class="human-check"><strong>用前檢查：</strong>${escapeHtml(article.human_check_note)}</p>`
+                : ''
+            }
+          </div>
+        `
+            : ''
+        }
+        <div class="detail-footer">
+          <a class="btn btn-outline" href="/articles/">← 睇更多文章</a>
+          <a class="btn" href="/tools/">用免費生活工具 →</a>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById('copy-article-prompt');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = document.getElementById('article-prompt-text')?.textContent || '';
+          const ok = await (window as any).copyToClipboard(text, '已複製指令！開免費版 Gemini 貼上就用得');
+          if (ok) {
+            copyBtn.textContent = '已複製 ✓';
+            setTimeout(() => {
+              copyBtn.textContent = '複製指令';
+            }, 1800);
+          }
+        });
+      }
+    }
+
+    loadArticle();
+  </script>
+</BaseLayout>
+
+<style>
+  .article-wrap {
+    max-width: 820px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .article-shell {
+    padding: clamp(22px, 4vw, 40px);
+  }
+
+  .detail-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .detail-date {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .detail-title {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  .detail-excerpt {
+    margin: 0;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .detail-divider {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 24px 0;
+  }
+
+  .detail-body :global(h2) {
+    margin: 26px 0 10px;
+    font-size: 21px;
+    color: var(--ink);
+  }
+
+  .detail-body :global(h3) {
+    margin: 20px 0 8px;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .detail-body :global(p) {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .detail-body :global(ul) {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .detail-body :global(blockquote) {
+    margin: 18px 0;
+    padding: 14px 18px;
+    background: var(--surface-sage);
+    border-left: 4px solid var(--sage);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+
+  .prompt-panel {
+    margin-top: 28px;
+    background: var(--surface-warm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .prompt-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .prompt-panel pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.65;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    color: var(--ink-body);
+  }
+
+  .human-check {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--blush-ink);
+  }
+
+  .detail-footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const CATEGORIES = ['全部', '阿晴媽媽小學堂', '豆腐小廚房', '樂樂小學堂', '返工媽媽心法'];
+---
+
+<BaseLayout
+  title={`AI 實戰文章目錄 | ${SITE.brandZh}`}
+  description="香港返工媽媽實用 AI 教學文章：放工寫週報、雪櫃晚餐、零焦慮升中校網比較，由 Supabase CMS 即時管理。"
+  currentPath="/articles/"
+>
+  <section class="section-block">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">ARTICLE DIRECTORY · 兩層結構（目錄 → 內文）</p>
+          <h1 class="section-title">返工媽媽 AI 實戰文章</h1>
+          <p class="section-lede">
+            每篇文章只講一個真實返工媽媽痛點＋一條免費版 Gemini 即用指令，全部經人手實測覆核。撳入任何一篇文章即可睇完整步驟同複製指令。
+          </p>
+        </div>
+        <span class="pill pill-sage" id="articles-status">即時載入文章目錄中…</span>
+      </div>
+
+      <div class="cat-pills" role="tablist" aria-label="文章分類">
+        {CATEGORIES.map((cat, idx) => (
+          <button type="button" class:list={['cat-btn', { active: idx === 0 }]} data-cat={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid-2 articles-grid" id="articles-grid">
+        <div class="card" style="grid-column: 1 / -1; color: var(--muted);">正在從 Supabase 讀取最新公開文章…</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { supabase, escapeHtml, type CmsArticle } from '../../lib/supabase';
+
+    const grid = document.getElementById('articles-grid')!;
+    const statusEl = document.getElementById('articles-status')!;
+    const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.cat-btn'));
+
+    let allArticles: CmsArticle[] = [];
+    let activeCat = '全部';
+
+    function renderArticles() {
+      const list = activeCat === '全部' ? allArticles : allArticles.filter((a) => a.category === activeCat);
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align:center; color: var(--muted);">呢個分類暫時未有公開文章。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((a) => {
+          const dateStr = (a.updated_at || a.created_at || '').slice(0, 10);
+          return `
+            <a class="card article-card" href="/articles/view/?slug=${encodeURIComponent(a.slug)}">
+              <div class="article-meta">
+                <span class="pill pill-sage">${escapeHtml(a.category)}</span>
+                <span class="article-date">${escapeHtml(dateStr)}</span>
+              </div>
+              <h2>${escapeHtml(a.title)}</h2>
+              <p>${escapeHtml(a.excerpt)}</p>
+              <span class="read-more">閱讀完整教學＋複製指令 →</span>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat || '全部';
+        renderArticles();
+      });
+    });
+
+    async function loadArticles() {
+      const { data, error } = await supabase
+        .from('articles')
+        .select('id, slug, title, excerpt, category, cover_image, sort_order, is_published, created_at, updated_at')
+        .eq('is_published', true)
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        statusEl.textContent = '載入失敗，請稍後重試';
+        grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; color: var(--blush-ink);">暫時無法連線至資料庫（${escapeHtml(error.message)}）。</div>`;
+        return;
+      }
+
+      allArticles = (data || []) as CmsArticle[];
+      statusEl.textContent = `● 即時同步（共 ${allArticles.length} 篇）`;
+      renderArticles();
+    }
+
+    loadArticles();
+  </script>
+</BaseLayout>
+
+<style>
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .cat-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-body);
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .cat-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--line-sage);
+  }
+
+  .article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .article-date {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .article-card h2 {
+    margin: 2px 0 0;
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .article-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-body);
+    flex: 1;
+  }
+
+  .read-more {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sage);
+  }
+</style>

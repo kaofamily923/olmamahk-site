@@ -122,23 +122,23 @@ function formatSyncDate(iso: string) {
     </div>
   </section>
 
-  <!-- Live Facebook Feed (Auto-Synced) -->
+  <!-- Live Video Showcase (Supabase CMS Connected) -->
   <section id="reels" class="section-block">
     <div class="wrap">
       <div class="section-head-row">
         <div>
-          <p class="eyebrow">Facebook 最新短片 · 自動同步</p>
+          <p class="eyebrow">最新短片 · SUPABASE CMS 即時同步</p>
           <h2 class="section-title">睇吓豆腐今日又幫手做乜</h2>
           <p class="section-lede">
-            撳一下，就會喺新分頁開 Facebook 播放。每次 @mama.tofu.family 出新片，網站會經自動化流程自動更新。
+            支援 YouTube 同 Facebook 短片，由後台 CMS 控制排序同公開開關，更新後網站即時顯示。
           </p>
         </div>
-        <span class="pill pill-sage sync-pill">
+        <span class="pill pill-sage sync-pill" id="home-videos-badge">
           最近同步：{formatSyncDate(fbFeed.lastSyncedAt)}
         </span>
       </div>
 
-      <div class="grid-3 reels-grid">
+      <div class="grid-3 reels-grid" id="home-reels-grid">
         {latestReels.map((reel) => (
           <a class="reel-card" href={reel.url} target="_blank" rel="noopener">
             <div class="reel-thumb">
@@ -157,10 +157,48 @@ function formatSyncDate(iso: string) {
       </div>
 
       <div class="reels-footer">
+        <a class="btn" href="/videos/">睇全部短片（Video Listing）→</a>
         <a class="btn btn-outline" href={`${SITE.facebookUrl}/reels/`} target="_blank" rel="noopener">
           喺 Facebook 睇全部短片
         </a>
         <span class="micro-note">短片由 AI 協助生成，經人手覆核並標示「AI 內容」。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Articles Preview (2-Layer Supabase CMS) -->
+  <section id="articles-preview" class="section-block" style="padding-top: 12px;">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div>
+          <p class="eyebrow">AI 實戰文章 · 兩層結構（目錄 → 內文）</p>
+          <h2 class="section-title">返工媽媽即學即用文章</h2>
+          <p class="section-lede">
+            每篇都有實測步驟＋一鍵複製 Gemini 指令，由私人後台 CMS 即時更新。
+          </p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/articles/">睇全部文章目錄 →</a>
+      </div>
+
+      <div class="grid-3" id="home-articles-grid">
+        <a class="card home-article-card" href="/articles/view/?slug=weekly-report-in-5-mins">
+          <span class="pill pill-sage">阿晴媽媽小學堂</span>
+          <h3>放工前 5 分鐘搞掂週報：唔使 OT，準時返屋企攬仔攬貓</h3>
+          <p>星期五傍晚仲喺度執零碎筆記？用免費版 Gemini 三步整理週報草稿。</p>
+          <span class="home-read-more">閱讀全文 →</span>
+        </a>
+        <a class="card home-article-card" href="/articles/view/?slug=fridge-photo-dinner-plan">
+          <span class="pill pill-sage">豆腐小廚房</span>
+          <h3>影張雪櫃相＋睇超市格價：20 分鐘搞掂今晚親子晚餐</h3>
+          <p>放工返到屋企唔知煮乜？影張雪櫃相俾 Gemini 配埋超市格價雷達。</p>
+          <span class="home-read-more">閱讀全文 →</span>
+        </a>
+        <a class="card home-article-card" href="/articles/view/?slug=calm-sspa-school-comparison">
+          <span class="pill pill-sage">樂樂小學堂</span>
+          <h3>零焦慮做升中校網功課：點用官方數據＋Gemini 比較心水中學</h3>
+          <p>用教育局官方 SSPA 校網篩好 5 間心水中學，交俾 Gemini 客觀做表比較。</p>
+          <span class="home-read-more">閱讀全文 →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -568,6 +606,76 @@ function formatSyncDate(iso: string) {
       </div>
     </div>
   </section>
+
+  <script>
+    import { supabase, resolveVideoThumb, escapeHtml, type CmsVideo, type CmsArticle } from '../lib/supabase';
+
+    async function hydrateHomeCms() {
+      const reelsGrid = document.getElementById('home-reels-grid');
+      const badge = document.getElementById('home-videos-badge');
+      const articlesGrid = document.getElementById('home-articles-grid');
+
+      const [vRes, aRes] = await Promise.all([
+        supabase
+          .from('videos')
+          .select('*')
+          .eq('is_published', true)
+          .order('sort_order', { ascending: true })
+          .order('created_at', { ascending: false })
+          .limit(3),
+        supabase
+          .from('articles')
+          .select('slug, title, excerpt, category, sort_order')
+          .eq('is_published', true)
+          .order('sort_order', { ascending: true })
+          .order('created_at', { ascending: false })
+          .limit(3),
+      ]);
+
+      if (!vRes.error && vRes.data && vRes.data.length > 0 && reelsGrid) {
+        const list = vRes.data as CmsVideo[];
+        reelsGrid.innerHTML = list
+          .map((v) => {
+            const thumb = resolveVideoThumb(v);
+            return `
+              <a class="reel-card" href="${escapeHtml(v.video_url)}" target="_blank" rel="noopener">
+                <div class="reel-thumb">
+                  <img src="${escapeHtml(thumb)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+                  <span class="play-badge" aria-hidden="true">▶</span>
+                  <span class="duration-badge">${escapeHtml(v.duration || '短片')}</span>
+                  ${v.ai_labeled ? '<span class="ai-badge">AI 內容</span>' : ''}
+                </div>
+                <div class="reel-info">
+                  <span class="reel-cat">${escapeHtml(v.category)}</span>
+                  <h3>${escapeHtml(v.title)}</h3>
+                  <p>${escapeHtml(v.summary)}</p>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+        if (badge) badge.textContent = '● Supabase CMS 即時連線';
+      }
+
+      if (!aRes.error && aRes.data && aRes.data.length > 0 && articlesGrid) {
+        const articles = aRes.data as CmsArticle[];
+        articlesGrid.innerHTML = articles
+          .map(
+            (a) => `
+            <a class="card home-article-card" href="/articles/view/?slug=${encodeURIComponent(a.slug)}">
+              <span class="pill pill-sage">${escapeHtml(a.category)}</span>
+              <h3>${escapeHtml(a.title)}</h3>
+              <p>${escapeHtml(a.excerpt)}</p>
+              <span class="home-read-more">閱讀全文 →</span>
+            </a>
+          `
+          )
+          .join('');
+      }
+    }
+
+    hydrateHomeCms();
+  </script>
 
   <script is:inline>
     document.querySelectorAll('.copy-prompt-btn').forEach((btn) => {
@@ -1247,6 +1355,39 @@ function formatSyncDate(iso: string) {
 
   .legal-list {
     margin-top: 28px;
+  }
+
+  .home-article-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .home-article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .home-article-card h3 {
+    margin: 2px 0 0;
+    font-size: 17.5px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  .home-article-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .home-read-more {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--sage);
   }
 
   @media (max-width: 860px) {
