@@ -266,7 +266,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     let currentBtn: HTMLButtonElement | null = null;
 
     function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
-      supabase.rpc('record_sticker_event', { p_sticker_id: stickerId, p_action: action }).then(() => {});
+      supabase.from('sticker_events').insert({ sticker_id: stickerId, action }).then(() => {});
     }
 
     function resetCurrentBtn() {
