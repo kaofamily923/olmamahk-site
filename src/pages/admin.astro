@@ -99,10 +99,15 @@ import { SITE } from '../data/site';
                   <input type="text" id="v-duration" value="短片" placeholder="例：0:45 或 短片" />
                 </label>
               </div>
-              <label class="field">
-                <span>封面圖片網址（YouTube 可留空自動抓取）</span>
-                <input type="text" id="v-thumb" placeholder="留空會自動用 YouTube 縮圖或預設豆腐圖" />
-              </label>
+              <div class="field">
+                <span>封面圖片（上傳 Facebook Reel 截圖／封面圖，或留空自動用 YouTube 縮圖）</span>
+                <div class="thumb-upload-row">
+                  <input type="file" id="v-thumb-file" accept="image/png,image/jpeg,image/webp" />
+                  <span id="v-thumb-upload-status" class="upload-status"></span>
+                </div>
+                <img id="v-thumb-preview" class="thumb-preview" alt="封面預覽" hidden />
+                <input type="text" id="v-thumb" placeholder="上傳後會自動填入永久圖片網址（亦可手動貼網址）" />
+              </div>
               <label class="check-row">
                 <input type="checkbox" id="v-published" checked />
                 <span>即時公開顯示於網站（唔剔 = 隱藏草稿）</span>
@@ -235,6 +240,9 @@ import { SITE } from '../data/site';
     const vOrder = document.getElementById('v-order') as HTMLInputElement;
     const vDuration = document.getElementById('v-duration') as HTMLInputElement;
     const vThumb = document.getElementById('v-thumb') as HTMLInputElement;
+    const vThumbFile = document.getElementById('v-thumb-file') as HTMLInputElement;
+    const vThumbStatus = document.getElementById('v-thumb-upload-status')!;
+    const vThumbPreview = document.getElementById('v-thumb-preview') as HTMLImageElement;
     const vPublished = document.getElementById('v-published') as HTMLInputElement;
     const vAiLabeled = document.getElementById('v-ai-labeled') as HTMLInputElement;
     const vFormTitle = document.getElementById('video-form-title')!;
@@ -276,6 +284,45 @@ import { SITE } from '../data/site';
       }
     });
 
+    function updateThumbPreview(url: string) {
+      if (url && url.trim()) {
+        vThumbPreview.src = url.trim();
+        vThumbPreview.hidden = false;
+      } else {
+        vThumbPreview.src = '';
+        vThumbPreview.hidden = true;
+      }
+    }
+
+    vThumb.addEventListener('input', () => updateThumbPreview(vThumb.value));
+
+    vThumbFile.addEventListener('change', async () => {
+      const file = vThumbFile.files?.[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        toast('圖片太大，請揀 5MB 以下嘅 JPG/PNG/WebP');
+        return;
+      }
+      vThumbStatus.textContent = '上傳封面中…';
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const filePath = `covers/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await supabase.storage
+        .from('video-thumbnails')
+        .upload(filePath, file, { contentType: file.type || 'image/jpeg', upsert: true });
+
+      if (error) {
+        vThumbStatus.textContent = `上傳失敗：${error.message}`;
+        toast(`封面圖片上傳失敗：${error.message}`);
+        return;
+      }
+
+      const { data: pub } = supabase.storage.from('video-thumbnails').getPublicUrl(filePath);
+      vThumb.value = pub.publicUrl;
+      updateThumbPreview(pub.publicUrl);
+      vThumbStatus.textContent = '已上傳 ✓（記得撳「儲存影片」）';
+      toast('封面圖片已上傳 ✓');
+    });
+
     function resetVideoForm() {
       vForm.reset();
       vId.value = '';
@@ -283,6 +330,8 @@ import { SITE } from '../data/site';
       vDuration.value = '短片';
       vPublished.checked = true;
       vAiLabeled.checked = true;
+      vThumbStatus.textContent = '';
+      updateThumbPreview('');
       vFormTitle.textContent = '新增影片';
       vResetBtn.hidden = true;
     }
@@ -473,6 +522,8 @@ import { SITE } from '../data/site';
         vOrder.value = String(v.sort_order);
         vDuration.value = v.duration;
         vThumb.value = v.thumbnail_url || '';
+        vThumbStatus.textContent = '';
+        updateThumbPreview(v.thumbnail_url || '');
         vPublished.checked = v.is_published;
         vAiLabeled.checked = v.ai_labeled;
         vFormTitle.textContent = '編輯影片';
@@ -769,6 +820,30 @@ import { SITE } from '../data/site';
   .danger-btn {
     color: var(--blush-ink);
     border-color: #E2C3BF;
+  }
+
+  .thumb-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .upload-status {
+    font-size: 12.5px;
+    color: var(--sage);
+    font-weight: 600;
+  }
+
+  .thumb-preview {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    margin-bottom: 6px;
   }
 
   @media (max-width: 900px) {
