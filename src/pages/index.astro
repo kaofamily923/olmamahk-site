@@ -57,8 +57,8 @@ function formatSyncDate(iso: string) {
           香港返工媽媽嘅 AI 小工具與免費生活速查站：每日自動更新嘅超市格價、升中校網、即用廣東話指令卡，仲有你隻貓嘅巨貓短片。免費版 Gemini、ChatGPT 已經用得。
         </p>
         <div class="hero-actions">
-          <a class="btn" href="/tools/">用免費生活工具</a>
-          <a class="btn btn-outline" href="#free">免費攞 10 張指令卡</a>
+          <a class="btn" href="/stickers/">🐾 免費攞冬至有聲貼圖</a>
+          <a class="btn btn-outline" href="/tools/">用免費生活工具</a>
         </div>
         <p class="hero-status">
           <span class="status-dot" aria-hidden="true"></span>
@@ -371,7 +371,15 @@ function formatSyncDate(iso: string) {
       <p class="section-lede">留低 email 或喺 Facebook 留言「貓」就收到檔案，唔使俾錢。</p>
 
       <div class="grid-3 freebies-grid">
-        {FREE_DOWNLOADS.map((item) => {
+        <article class="card card-sage freebie-card">
+          <span class="pill pill-live">● 冬至限定 · 即時免費領取</span>
+          <h3>🐾 豆腐陪你做冬（6 款有聲貼圖）</h3>
+          <p>全港打工仔必備！免註冊即場試聽 6 句廣東話金句，免費下載 WhatsApp 有聲貼圖。</p>
+          <div class="freebie-cta">
+            <a class="btn btn-full" href="/stickers/">🔊 立即試聽＋免費下載</a>
+          </div>
+        </article>
+        {FREE_DOWNLOADS.slice(0, 2).map((item) => {
           const cta = resolveCta(
             item.stage,
             item.ctaUrl,

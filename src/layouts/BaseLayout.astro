@@ -51,14 +51,14 @@ const {
           </span>
         </a>
         <nav class="main-nav" aria-label="主要導覽">
+          <a href="/stickers/" class:list={[{ 'nav-pill': true, active: currentPath.startsWith('/stickers') }]}>
+            🐾 冬至貼圖
+          </a>
           <a href="/videos/" class:list={[{ active: currentPath.startsWith('/videos') }]}>短片</a>
           <a href="/articles/" class:list={[{ active: currentPath.startsWith('/articles') }]}>文章</a>
-          <a href="/tools/" class:list={[{ 'nav-pill': true, active: currentPath.startsWith('/tools') }]}>
-            免費生活工具
-          </a>
+          <a href="/tools/" class:list={[{ active: currentPath.startsWith('/tools') }]}>免費生活工具</a>
           <a href="/#products">產品</a>
           <a href="/#free">免費下載</a>
-          <a href="/#faq">常見問題</a>
         </nav>
       </div>
     </header>

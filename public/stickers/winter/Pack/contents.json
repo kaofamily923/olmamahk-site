@@ -1,0 +1,82 @@
+{
+  "ios_app_store_link": "",
+  "android_play_store_link": "",
+  "sticker_packs": [
+    {
+      "identifier": "1",
+      "name": "豆腐陪你做冬",
+      "publisher": "Mama & Tofu Family",
+      "tray_image_file": "tray.png",
+      "animated_sticker_pack": false,
+      "publisher_website": "https://tofu.olmamahk.com/",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "stickers": [
+        {
+          "image_file": "Tofu-01.webp",
+          "emojis": [
+            "😸",
+            "💼",
+            "🍱"
+          ],
+          "accessibility_text": "A fluffy cat runs home with a laptop and a lunch box, with text that reads “今日做冬 唔做嘢！” in Cantonese.",
+          "sound_file": "Tofu-01.opus"
+        },
+        {
+          "image_file": "Tofu-02.webp",
+          "emojis": [
+            "🤖",
+            "📱",
+            "😏"
+          ],
+          "accessibility_text": "A smirking cat hands a phone to a robot, with text that reads “有事搵AI！” in Cantonese.",
+          "sound_file": "Tofu-02.opus"
+        },
+        {
+          "image_file": "Tofu-03.webp",
+          "emojis": [
+            "😴",
+            "🛏",
+            "️",
+            "📱"
+          ],
+          "accessibility_text": "A sleepy cat checks a phone in bed, with text that reads “就到㗎喇！” in Cantonese.",
+          "sound_file": "Tofu-03.opus"
+        },
+        {
+          "image_file": "Tofu-04.webp",
+          "emojis": [
+            "🍗",
+            "😾",
+            "😋"
+          ],
+          "accessibility_text": "A suspicious cat guards a chicken drumstick, with text that reads “隻髀我㗎！” in Cantonese.",
+          "sound_file": "Tofu-04.opus"
+        },
+        {
+          "image_file": "Tofu-05.webp",
+          "emojis": [
+            "😹",
+            "😋",
+            "🥣"
+          ],
+          "accessibility_text": "A smiling cat rests its paws on its round belly, with text that reads “我唔係肥 係團圓！” in Cantonese.",
+          "sound_file": "Tofu-05.opus"
+        },
+        {
+          "image_file": "Tofu-06.webp",
+          "emojis": [
+            "🥣",
+            "❤️",
+            "😻"
+          ],
+          "accessibility_text": "A winking cat offers a bowl of sweet rice dumplings, with text that reads “冬至快樂！” in Cantonese.",
+          "sound_file": "Tofu-06.opus"
+        }
+      ],
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": ""
+    }
+  ]
+}
