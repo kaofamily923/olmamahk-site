@@ -140,25 +140,43 @@ const WA_REQUEST_URL = SITE.whatsappUrl
                 class="btn btn-outline btn-full play-sound-btn"
                 data-play-id={s.id}
                 data-audio={s.audio}
+                data-mp4={s.mp4}
               >
                 🔊 試聽豆腐金句
               </button>
-              <a
-                class="btn btn-full dl-mp4-btn"
-                href={s.mp4}
-                download={`Tofu-${s.id}-冬至有聲貼圖.mp4`}
-                data-dl-id={s.id}
+              <button
+                type="button"
+                class="btn btn-full save-media-btn"
+                data-save-id={s.id}
+                data-file-url={s.mp4}
+                data-file-name={`Tofu-${s.id}-冬至有聲貼圖.mp4`}
+                data-file-type="video/mp4"
+                data-file-title={`豆腐陪你做冬：${s.quote}`}
               >
-                ⬇️ 下載有聲短片 (MP4)
-              </a>
-              <a
-                class="png-sublink"
-                href={s.png}
-                download={`Tofu-${s.id}-透明靜態貼圖.png`}
-                data-dl-id={s.id}
-              >
-                或下載透明靜態圖 (PNG)
-              </a>
+                📲 存入相簿 / 傳去 WhatsApp
+              </button>
+              <div class="sub-dl-row">
+                <button
+                  type="button"
+                  class="png-sublink save-media-btn"
+                  data-save-id={s.id}
+                  data-file-url={s.png}
+                  data-file-name={`Tofu-${s.id}-透明靜態貼圖.png`}
+                  data-file-type="image/png"
+                  data-file-title={`豆腐陪你做冬 PNG：${s.quote}`}
+                >
+                  存入透明圖 (PNG)
+                </button>
+                <span aria-hidden="true">·</span>
+                <a
+                  class="png-sublink"
+                  href={s.mp4}
+                  download={`Tofu-${s.id}-冬至有聲貼圖.mp4`}
+                  data-dl-id={s.id}
+                >
+                  直接下載 MP4
+                </a>
+              </div>
             </div>
           </article>
         ))}
@@ -208,8 +226,8 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         <div class="grid-3 howto-steps">
           <div class="howto-step">
             <span class="step-badge">1</span>
-            <h3>儲存有聲短片 (MP4)</h3>
-            <p>撳上面鍾意嘅貼圖「下載有聲短片 (MP4)」，儲存到手機相簿。</p>
+            <h3>一鍵存入手機相簿</h3>
+            <p>撳上面<strong>「📲 存入相簿 / 傳去 WhatsApp」</strong>，喺手機彈出選單揀<strong>「儲存影片」</strong>，就會直接入相簿（唔使去下載資料夾搵！）。</p>
           </div>
           <div class="howto-step">
             <span class="step-badge">2</span>
@@ -264,10 +282,46 @@ const WA_REQUEST_URL = SITE.whatsappUrl
 
     let currentAudio: HTMLAudioElement | null = null;
     let currentBtn: HTMLButtonElement | null = null;
+    const fileCache = new Map<string, File>();
 
     function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
       supabase.from('sticker_events').insert({ sticker_id: stickerId, action }).then(() => {});
     }
+
+    async function preloadFile(url: string, name: string, type: string): Promise<File | null> {
+      if (!url) return null;
+      const existing = fileCache.get(url);
+      if (existing) return existing;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        const file = new File([blob], name, { type: type || blob.type });
+        fileCache.set(url, file);
+        return file;
+      } catch {
+        return null;
+      }
+    }
+
+    function triggerFallbackDownload(url: string, name: string) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // Gently pre-warm the 6 tiny MP4s (~1.1 MB total) so mobile Share Sheet opens in 0ms inside user tap
+    window.addEventListener('load', () => {
+      document.querySelectorAll<HTMLButtonElement>('.save-media-btn[data-file-type="video/mp4"]').forEach((btn) => {
+        const url = btn.dataset.fileUrl || '';
+        const name = btn.dataset.fileName || 'tofu-sticker.mp4';
+        const type = btn.dataset.fileType || 'video/mp4';
+        preloadFile(url, name, type);
+      });
+    });
 
     function resetCurrentBtn() {
       if (currentBtn) {
@@ -284,6 +338,10 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         const id = btn.dataset.playId || '01';
         const src = btn.dataset.audio || '';
         if (!src) return;
+
+        // Warm up the matching MP4 while user listens
+        const mp4Url = btn.dataset.mp4;
+        if (mp4Url) preloadFile(mp4Url, `Tofu-${id}-冬至有聲貼圖.mp4`, 'video/mp4');
 
         // If clicking the currently playing button, stop it
         if (currentBtn === btn && currentAudio && !currentAudio.paused) {
@@ -314,6 +372,45 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         });
 
         logEvent(id, 'play');
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.save-media-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.saveId || '01';
+        const url = btn.dataset.fileUrl || '';
+        const name = btn.dataset.fileName || 'tofu-sticker.mp4';
+        const type = btn.dataset.fileType || 'video/mp4';
+        const title = btn.dataset.fileTitle || '豆腐陪你做冬有聲貼圖';
+
+        const origText = btn.textContent || '';
+        let file = fileCache.get(url) || null;
+        if (!file) {
+          btn.textContent = '準備檔案中…';
+          file = await preloadFile(url, name, type);
+          btn.textContent = origText;
+        }
+
+        logEvent(id, 'download');
+
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title,
+            });
+            (window as any).showToast?.('已開啟分享選單！揀「儲存影片／影像」即可直接入相簿 🐾');
+            return;
+          } catch (err: any) {
+            if (err && err.name === 'AbortError') {
+              return; // User closed the share sheet normally
+            }
+          }
+        }
+
+        // Desktop or browsers without file-share support: fallback to direct download
+        triggerFallbackDownload(url, name);
+        (window as any).showToast?.('已開始下載檔案 🐾');
       });
     });
 
@@ -465,13 +562,31 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     color: var(--blush-ink);
   }
 
+  .sub-dl-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 2px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
   .png-sublink {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--font-body);
     text-align: center;
     font-size: 12.5px;
     color: var(--muted);
     text-decoration: underline;
     text-underline-offset: 3px;
-    padding-top: 2px;
+  }
+
+  .png-sublink:hover {
+    color: var(--sage);
   }
 
   .pack-bar {
