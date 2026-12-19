@@ -4,6 +4,7 @@ Stamps a subtle, tasteful warm-cream pill watermark ("tofu.olmamahk.com")
 onto all 12 talking WhatsApp sticker MP4s (Tofu-01..12.mp4), preserving
 audio losslessly (-c:a copy), and rebuilds the 12-sticker ZIP pack.
 """
+import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -109,7 +110,7 @@ def watermark_mp4(mp4_path: Path, label: str):
             ],
             check=True,
         )
-        out_tmp.replace(mp4_path)
+        shutil.move(str(out_tmp), str(mp4_path))
     print(f"[watermark] Stamped {mp4_path.name} ({w}x{h}) with '{label}' -> {mp4_path.stat().st_size} bytes")
 
 
