@@ -336,7 +336,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
                   <button type="button" class="btn btn-outline btn-sm" id="fortune-copy-btn">📋 複製運程</button>
                 </div>
                 <p class="fortune-share-hint">
-                  截圖 Share 去 IG Story / Threads 標記 <strong>@olmama.hk</strong> 啦！
+                  截圖 Share 去 IG Story（標記 <strong>@mama_tofufamily</strong>）或 Threads（<strong>@olmama.hk</strong>）啦！
                 </p>
               </div>
             </div>
@@ -670,11 +670,27 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         <div class="social-cta-btns">
           <a
             class="btn"
+            href={SITE.facebookUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            📘 追蹤 Facebook (mama.tofu.family)
+          </a>
+          <a
+            class="btn btn-outline"
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            📸 追蹤 IG (@mama_tofufamily)
+          </a>
+          <a
+            class="btn btn-outline"
             href="https://www.youtube.com/@olmama.hk"
             target="_blank"
             rel="noopener"
           >
-            ▶️ 訂閱 YouTube (OLmama HK)
+            ▶️ YouTube (OLmama HK)
           </a>
           <a
             class="btn btn-outline"
@@ -682,10 +698,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
             target="_blank"
             rel="noopener"
           >
-            🧵 追蹤 Threads (@olmama.hk)
-          </a>
-          <a class="btn btn-outline" href="/tools/">
-            🛠️ 免費超市格價／校網工具
+            🧵 Threads (@olmama.hk)
           </a>
         </div>
       </div>
