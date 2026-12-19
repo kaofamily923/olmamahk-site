@@ -10,12 +10,12 @@ interface StickerItem {
   tag: string;
   emojis: string;
   ready: boolean;
-  assetId?: '01' | '02' | '03' | '04' | '05' | '06';
-  spokenLine?: string;
+  assetId: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12';
+  spokenLine: string;
   image: string;
-  audio?: string;
-  mp4?: string;
-  png?: string;
+  audio: string;
+  mp4: string;
+  png: string;
 }
 
 const STICKER_CATEGORIES = [
@@ -62,10 +62,15 @@ const TWELVE_STICKERS: StickerItem[] = [
     category: 'work',
     categoryLabel: '職場打工貓',
     title: '聖誕放假！唔好搵我',
-    tag: '🎄 聖誕第 2 彈預告',
+    tag: '有聲版即時下載',
     emojis: '🎄 🔕 ✈️',
-    ready: false,
-    image: '/images/tofu-sheet.jpg',
+    ready: true,
+    assetId: '07',
+    spokenLine: '聖誕放假啦！唔好搵我呀！',
+    image: '/stickers/winter/PNG/Tofu-07.png',
+    audio: '/stickers/winter/Audio/Tofu-07.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-07.mp4',
+    png: '/stickers/winter/PNG/Tofu-07.png',
   },
   {
     num: 4,
@@ -104,20 +109,30 @@ const TWELVE_STICKERS: StickerItem[] = [
     category: 'food',
     categoryLabel: '暖笠笠吃貨',
     title: '凍到變豆腐',
-    tag: '🎄 聖誕第 2 彈預告',
+    tag: '有聲版即時下載',
     emojis: '🥶 🧣 ☕',
-    ready: false,
-    image: '/images/tofu-sheet.jpg',
+    ready: true,
+    assetId: '08',
+    spokenLine: '好凍呀！凍到變豆腐喇！',
+    image: '/stickers/winter/PNG/Tofu-08.png',
+    audio: '/stickers/winter/Audio/Tofu-08.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-08.mp4',
+    png: '/stickers/winter/PNG/Tofu-08.png',
   },
   {
     num: 7,
     category: 'food',
     categoryLabel: '暖笠笠吃貨',
     title: 'Merry Christ-Meow!',
-    tag: '🎄 聖誕第 2 彈預告',
+    tag: '有聲版即時下載',
     emojis: '🎅 🐾 🎁',
-    ready: false,
-    image: '/images/hero-family.jpg',
+    ready: true,
+    assetId: '09',
+    spokenLine: 'Merry Christ-Meow！祝你聖誕快樂！',
+    image: '/stickers/winter/PNG/Tofu-09.png',
+    audio: '/stickers/winter/Audio/Tofu-09.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-09.mp4',
+    png: '/stickers/winter/PNG/Tofu-09.png',
   },
   {
     num: 8,
@@ -156,30 +171,45 @@ const TWELVE_STICKERS: StickerItem[] = [
     category: 'meme',
     categoryLabel: '搞怪 AI 豆腐貓',
     title: '偷我圖？自己上 tofu.olmamahk.com 拎！',
-    tag: '🎄 聖誕第 2 彈預告',
+    tag: '有聲版即時下載',
     emojis: '👀 💻 😼',
-    ready: false,
-    image: '/images/tofu-sheet.jpg',
+    ready: true,
+    assetId: '10',
+    spokenLine: '喂！偷我圖？自己上網免費拎啦！',
+    image: '/stickers/winter/PNG/Tofu-10.png',
+    audio: '/stickers/winter/Audio/Tofu-10.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-10.mp4',
+    png: '/stickers/winter/PNG/Tofu-10.png',
   },
   {
     num: 11,
     category: 'meme',
     categoryLabel: '搞怪 AI 豆腐貓',
     title: '聖誕送你一隻豆腐',
-    tag: '🎄 聖誕第 2 彈預告',
+    tag: '有聲版即時下載',
     emojis: '🎁 🐱 🎀',
-    ready: false,
-    image: '/images/hero-family.jpg',
+    ready: true,
+    assetId: '11',
+    spokenLine: '聖誕快樂！送你一隻暖笠笠嘅豆腐！',
+    image: '/stickers/winter/PNG/Tofu-11.png',
+    audio: '/stickers/winter/Audio/Tofu-11.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-11.mp4',
+    png: '/stickers/winter/PNG/Tofu-11.png',
   },
   {
     num: 12,
     category: 'meme',
     categoryLabel: '搞怪 AI 豆腐貓',
     title: '冬至大過年，食咗先算！',
-    tag: '🎄 聖誕第 2 彈預告',
+    tag: '有聲版即時下載',
     emojis: '🍲 🥢 😋',
-    ready: false,
-    image: '/images/tofu-sheet.jpg',
+    ready: true,
+    assetId: '12',
+    spokenLine: '冬至大過年，唔理咁多，食咗先算！',
+    image: '/stickers/winter/PNG/Tofu-12.png',
+    audio: '/stickers/winter/Audio/Tofu-12.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-12.mp4',
+    png: '/stickers/winter/PNG/Tofu-12.png',
   },
 ];
 
@@ -321,7 +351,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
             <p class="eyebrow">冬至 × 聖誕全系列 · 12 款香港打工貓貼圖</p>
             <h2 class="section-title">🐾 豆腐陪你過冬至 × 聖誕貼圖庫</h2>
             <p class="section-lede">
-              首批 <strong>6 款有聲貼圖</strong>已經可以即場 <strong>🔊 試聽廣東話金句</strong> 同 <strong>📲 一鍵存入手機相簿</strong>；其餘 6 款聖誕第 2 彈即將解鎖（可先一鍵複製金句跟下面教學自製！）。
+              全部 <strong>12 款廣東話有聲貼圖</strong>已經齊晒！每張都可以即場 <strong>🔊 試聽廣東話金句</strong> 同 <strong>📲 一鍵存入手機相簿</strong>，免註冊、免裝 App 即刻喺 WhatsApp 用得！
             </p>
           </div>
           <a class="btn btn-outline btn-sm" href={WA_SHARE_URL} target="_blank" rel="noopener" id="top-share-wa">
@@ -439,20 +469,20 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         <!-- Full Pack Action Bar -->
         <div class="card card-blush pack-bar">
           <div>
-            <span class="pill pill-white">想一次過攞晒首批 6 款有聲貼圖？</span>
-            <h3>一鍵領取整套《豆腐陪你做冬》素材包</h3>
+            <span class="pill pill-white">想一次過攞晒全部 12 款有聲貼圖？</span>
+            <h3>一鍵領取整套《豆腐冬至 × 聖誕 12 款有聲素材包》</h3>
             <p>
-              包含全部 6 款有聲 MP4、透明 PNG、獨立廣東話 M4A 聲軌同 WhatsApp WebP 檔（3.7 MB），免登入即時下載。
+              包含全部 12 款有聲 MP4、透明 PNG 同獨立廣東話 M4A 聲軌，免登入即時下載。
             </p>
           </div>
           <div class="pack-bar-actions">
             <a
               class="btn"
               href="/stickers/Tofu-Winter-Stickers.zip"
-              download="Tofu-Winter-Stickers.zip"
+              download="Tofu-12-Talking-Stickers.zip"
               data-dl-id="pack"
             >
-              📦 免費下載整套 ZIP (6款)
+              📦 免費下載整套 ZIP (12款)
             </a>
             {WA_REQUEST_URL ? (
               <a class="btn btn-outline" href={WA_REQUEST_URL} target="_blank" rel="noopener">
@@ -725,7 +755,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     // 2. Anonymous Analytics Helper (PDPO-safe Supabase sticker_events)
     // =========================================================================
     function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
-      const validIds = ['01', '02', '03', '04', '05', '06', 'pack'];
+      const validIds = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', 'pack'];
       const safeId = validIds.includes(stickerId) ? stickerId : 'pack';
       supabase.from('sticker_events').insert({ sticker_id: safeId, action }).then(() => {});
     }

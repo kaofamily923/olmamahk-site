@@ -1,0 +1,37 @@
+name: Build Talking Sticker Audio & MP4s (Tofu 07-12)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-stickers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install edge-tts and Pillow
+        run: pip install --no-cache-dir edge-tts pillow
+
+      - name: Generate transparent PNGs, Cantonese M4A voiceovers, MP4 clips, and 12-pack ZIP
+        run: python3 scripts/build-stickers-media.py
+
+      - name: Commit generated sticker media to main (triggers Cloudflare deploy)
+        run: |
+          git config user.name "Tofu Media Bot"
+          git config user.email "bot@olmamahk.com"
+          git add public/stickers/winter/PNG/ public/stickers/winter/Audio/ public/stickers/winter/Clips/ public/stickers/Tofu-Winter-Stickers.zip
+          if git diff --cached --quiet; then
+            echo "No sticker media changes."
+          else
+            git commit -m "feat(stickers): generate Cantonese voiceovers and talking MP4s for stickers 07-12"
+            git push
+          fi
