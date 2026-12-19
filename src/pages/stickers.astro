@@ -2,221 +2,604 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 
-const WINTER_STICKERS = [
+interface StickerItem {
+  num: number;
+  category: 'work' | 'food' | 'meme';
+  categoryLabel: string;
+  title: string;
+  tag: string;
+  emojis: string;
+  ready: boolean;
+  assetId?: '01' | '02' | '03' | '04' | '05' | '06';
+  spokenLine?: string;
+  image: string;
+  audio?: string;
+  mp4?: string;
+  png?: string;
+}
+
+const STICKER_CATEGORIES = [
+  { id: 'all', label: '全部 12 款' },
+  { id: 'work', label: '💼 職場打工貓 (4)' },
+  { id: 'food', label: '🥣 暖笠笠吃貨 (4)' },
+  { id: 'meme', label: '😹 搞怪 AI 豆腐貓 (4)' },
+];
+
+const TWELVE_STICKERS: StickerItem[] = [
+  // 方向 1：【職場打工貓：急急子過冬至 & 聖誕】
   {
-    id: '01',
-    quote: '老細！今日做冬，唔做嘢！',
-    tag: '打工仔心聲',
+    num: 1,
+    category: 'work',
+    categoryLabel: '職場打工貓',
+    title: '冬至急住放工！',
+    tag: '有聲版即時下載',
     emojis: '😸 💼 🍱',
-    webp: '/stickers/winter/Pack/1/Tofu-01.webp',
+    ready: true,
+    assetId: '01',
+    spokenLine: '老細！今日做冬，唔做嘢！',
+    image: '/stickers/winter/PNG/Tofu-01.png',
     audio: '/stickers/winter/Audio/Tofu-01.m4a',
     mp4: '/stickers/winter/Clips/Tofu-01.mp4',
     png: '/stickers/winter/PNG/Tofu-01.png',
   },
   {
-    id: '02',
-    quote: '有事搵 AI，冇事唔好搵我！',
-    tag: '準時放工必備',
+    num: 2,
+    category: 'work',
+    categoryLabel: '職場打工貓',
+    title: '老細放人未？',
+    tag: '有聲版即時下載',
     emojis: '🤖 📱 😏',
-    webp: '/stickers/winter/Pack/1/Tofu-02.webp',
+    ready: true,
+    assetId: '02',
+    spokenLine: '有事搵 AI，冇事唔好搵我！',
+    image: '/stickers/winter/PNG/Tofu-02.png',
     audio: '/stickers/winter/Audio/Tofu-02.m4a',
     mp4: '/stickers/winter/Clips/Tofu-02.mp4',
     png: '/stickers/winter/PNG/Tofu-02.png',
   },
   {
-    id: '03',
-    quote: '就到㗎喇！爭起身咋嘛！',
-    tag: '約飯必用',
+    num: 3,
+    category: 'work',
+    categoryLabel: '職場打工貓',
+    title: '聖誕放假！唔好搵我',
+    tag: '🎄 聖誕第 2 彈預告',
+    emojis: '🎄 🔕 ✈️',
+    ready: false,
+    image: '/images/tofu-sheet.jpg',
+  },
+  {
+    num: 4,
+    category: 'work',
+    categoryLabel: '職場打工貓',
+    title: '今晚冬至早走先！',
+    tag: '有聲版即時下載',
     emojis: '😴 🛏️ 📱',
-    webp: '/stickers/winter/Pack/1/Tofu-03.webp',
+    ready: true,
+    assetId: '03',
+    spokenLine: '就到㗎喇！爭起身咋嘛！',
+    image: '/stickers/winter/PNG/Tofu-03.png',
     audio: '/stickers/winter/Audio/Tofu-03.m4a',
     mp4: '/stickers/winter/Clips/Tofu-03.mp4',
     png: '/stickers/winter/PNG/Tofu-03.png',
   },
+
+  // 方向 2：【暖笠笠吃貨：冬至湯圓 × 聖誕大餐】
   {
-    id: '04',
-    quote: '親情還親情，隻髀我㗎！',
-    tag: '做冬飯枱金句',
+    num: 5,
+    category: 'food',
+    categoryLabel: '暖笠笠吃貨',
+    title: '冬至食湯圓！圓過豆腐',
+    tag: '有聲版即時下載',
+    emojis: '🥣 ❤️ 😻',
+    ready: true,
+    assetId: '06',
+    spokenLine: '冬至快樂！祝你份糧厚過我啲毛！',
+    image: '/stickers/winter/PNG/Tofu-06.png',
+    audio: '/stickers/winter/Audio/Tofu-06.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-06.mp4',
+    png: '/stickers/winter/PNG/Tofu-06.png',
+  },
+  {
+    num: 6,
+    category: 'food',
+    categoryLabel: '暖笠笠吃貨',
+    title: '凍到變豆腐',
+    tag: '🎄 聖誕第 2 彈預告',
+    emojis: '🥶 🧣 ☕',
+    ready: false,
+    image: '/images/tofu-sheet.jpg',
+  },
+  {
+    num: 7,
+    category: 'food',
+    categoryLabel: '暖笠笠吃貨',
+    title: 'Merry Christ-Meow!',
+    tag: '🎄 聖誕第 2 彈預告',
+    emojis: '🎅 🐾 🎁',
+    ready: false,
+    image: '/images/hero-family.jpg',
+  },
+  {
+    num: 8,
+    category: 'food',
+    categoryLabel: '暖笠笠吃貨',
+    title: '肚腩一齊團圓',
+    tag: '有聲版即時下載',
+    emojis: '😹 😋 🥣',
+    ready: true,
+    assetId: '05',
+    spokenLine: '我唔係肥！係團圓個圓呀！',
+    image: '/stickers/winter/PNG/Tofu-05.png',
+    audio: '/stickers/winter/Audio/Tofu-05.m4a',
+    mp4: '/stickers/winter/Clips/Tofu-05.mp4',
+    png: '/stickers/winter/PNG/Tofu-05.png',
+  },
+
+  // 方向 3：【搞怪 AI 豆腐貓：玩梗表情包】
+  {
+    num: 9,
+    category: 'meme',
+    categoryLabel: '搞怪 AI 豆腐貓',
+    title: '唔返屋企食飯？大膽！',
+    tag: '有聲版即時下載',
     emojis: '🍗 😾 😋',
-    webp: '/stickers/winter/Pack/1/Tofu-04.webp',
+    ready: true,
+    assetId: '04',
+    spokenLine: '親情還親情，隻髀我㗎！',
+    image: '/stickers/winter/PNG/Tofu-04.png',
     audio: '/stickers/winter/Audio/Tofu-04.m4a',
     mp4: '/stickers/winter/Clips/Tofu-04.mp4',
     png: '/stickers/winter/PNG/Tofu-04.png',
   },
   {
-    id: '05',
-    quote: '我唔係肥！係團圓個圓呀！',
-    tag: '食多碗湯圓',
-    emojis: '😹 😋 🥣',
-    webp: '/stickers/winter/Pack/1/Tofu-05.webp',
-    audio: '/stickers/winter/Audio/Tofu-05.m4a',
-    mp4: '/stickers/winter/Clips/Tofu-05.mp4',
-    png: '/stickers/winter/PNG/Tofu-05.png',
+    num: 10,
+    category: 'meme',
+    categoryLabel: '搞怪 AI 豆腐貓',
+    title: '偷我圖？自己上 tofu.olmamahk.com 拎！',
+    tag: '🎄 聖誕第 2 彈預告',
+    emojis: '👀 💻 😼',
+    ready: false,
+    image: '/images/tofu-sheet.jpg',
   },
   {
-    id: '06',
-    quote: '冬至快樂！祝你份糧厚過我啲毛！',
-    tag: '拜冬祝福',
-    emojis: '🥣 ❤️ 😻',
-    webp: '/stickers/winter/Pack/1/Tofu-06.webp',
-    audio: '/stickers/winter/Audio/Tofu-06.m4a',
-    mp4: '/stickers/winter/Clips/Tofu-06.mp4',
-    png: '/stickers/winter/PNG/Tofu-06.png',
+    num: 11,
+    category: 'meme',
+    categoryLabel: '搞怪 AI 豆腐貓',
+    title: '聖誕送你一隻豆腐',
+    tag: '🎄 聖誕第 2 彈預告',
+    emojis: '🎁 🐱 🎀',
+    ready: false,
+    image: '/images/hero-family.jpg',
+  },
+  {
+    num: 12,
+    category: 'meme',
+    categoryLabel: '搞怪 AI 豆腐貓',
+    title: '冬至大過年，食咗先算！',
+    tag: '🎄 聖誕第 2 彈預告',
+    emojis: '🍲 🥢 😋',
+    ready: false,
+    image: '/images/tofu-sheet.jpg',
+  },
+];
+
+const META_MUSE_PROMPT = `【Step 1｜生成貼圖主角圖】
+Create a cute chibi-style illustrated WhatsApp sticker of [主角，例如：一隻肥嘟嘟銀漸層長毛貓 / 一位著米色毛衣嘅香港返工媽媽], wearing [節日配件，例如：紅色聖誕帽 / 拎住一碗湯圓], expressing [表情動作，例如：急住執袋準時放工、笑得好鬼馬], thick clean white sticker border, pure white background, crisp bold Traditional Chinese Hong Kong text "[貼圖短句，例如：老細！今日做冬，唔做嘢！]" in playful rounded font.
+
+【Step 2｜生成 3 秒循環動態】
+Animate this sticker into a cute 3-second seamless loop: the character bounces happily, blinks, and waves playfully while the text gently pops. Keep the clean light pastel background steady for WhatsApp sticker use.
+
+【Step 3｜配上廣東話原聲對白】
+Add a cheerful, warm Hong Kong Cantonese voiceover saying: "[廣東話對白，例如：老細！今日做冬，唔做嘢！]" with a light cozy sound effect. Natural Hong Kong spoken tone, clear and upbeat, 3 seconds total.`;
+
+const GEMINI_STYLES = [
+  {
+    name: 'Q 版可愛風',
+    code: 'cute chibi-style illustrated sticker character',
+  },
+  {
+    name: '3D 盲盒公仔風',
+    code: 'cute 3D blind-box vinyl toy character, smooth matte clay texture, soft studio lighting',
+  },
+  {
+    name: '溫柔水彩繪本風',
+    code: "warm hand-painted watercolor children's storybook illustration, soft pastel brush strokes, cozy and gentle feel",
+  },
+  {
+    name: '日系簡約手繪風',
+    code: 'cute Japanese minimalist hand-drawn doodle sticker, clean thick brown ink outlines, flat soft pastel colors, simple expressive face',
+  },
+];
+
+const GEMINI_BASE_PROMPT = `請幫我畫一個 WhatsApp 貼圖主角：
+風格：cute chibi-style illustrated sticker character
+主角：【例如：一隻銀漸層長毛貓／一位 5 歲齊蔭短髮香港小女孩（免上載真人相，用文字形容最安全）】
+動作與造型：【例如：捧住一碗熱辣辣湯圓笑得好開心／戴住紅色聖誕帽揮手】
+文字：喺下方加上清晰粗圓體香港繁體字「【貼上你揀嘅廣東話短句，例：冬至快樂！】」
+要求：純白色乾淨背景、清晰白色貼圖邊框、正方形 1:1 構圖、表情生動可愛。`;
+
+const PHRASE_GROUPS = [
+  {
+    title: '🥟 冬至篇',
+    phrases: ['冬至快樂！', '今日早收呀！', '返屋企做冬！', '食湯圓未？', '人月兩團圓', '唔係肥，係圓！'],
+  },
+  {
+    title: '🎄 聖誕篇',
+    phrases: ['聖誕快樂！', '放假 Mode！', '禮物呢？', '唔好搵我！', '準備開 Party！', '媽媽都要放假！'],
+  },
+  {
+    title: '🎆 2027 新年篇',
+    phrases: ['新年快樂！', '身體健康！', '人工加多啲！', '準時收工！', '小朋友聽話！', '2027 順順利利！'],
+  },
+  {
+    title: '💼 職場求生篇',
+    phrases: ['靈魂出竅中', '唔關我事呀！', '收到，想喊！', '老細行緊埋嚟', '我係為咗份糧', '準時，唔該！'],
+  },
+  {
+    title: '🏠 湊仔日常篇',
+    phrases: ['做完功課未？', '搵你老豆啦！', '媽媽無電喇！', '邊個整亂嘅？', '今晚食外賣！', '唔好再叫媽咪！'],
   },
 ];
 
 const SHARE_TEXT =
-  '🐾 全港打工仔必備！《豆腐陪你做冬》6 款廣東話有聲 WhatsApp Sticker 免費下載（「老細！今日做冬，唔做嘢！」😂）免註冊即時試聽＋拎圖：https://tofu.olmamahk.com/stickers/';
+  '🐾 全港打工仔同返工媽媽必備！《豆腐陪你過冬至 × 聖誕》免費廣東話有聲 WhatsApp Sticker ＋ 每日抽「老細幾點放人」盲盒 ＋ YouTube DIY 咒語專區：https://tofu.olmamahk.com/stickers/';
 const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
 const FB_REQUEST_URL = SITE.facebookMessengerUrl;
 const WA_REQUEST_URL = SITE.whatsappUrl
-  ? `${SITE.whatsappUrl}?text=${encodeURIComponent('我想免費領取《豆腐陪你做冬》6款有聲 WhatsApp 貼圖包🐾')}`
+  ? `${SITE.whatsappUrl}?text=${encodeURIComponent('我想免費領取《豆腐陪你做冬 × 聖誕》有聲 WhatsApp 貼圖包🐾')}`
   : '';
 ---
 
 <BaseLayout
-  title={`🐾 豆腐陪你做冬 · 免費 6 款廣東話有聲 WhatsApp Sticker | ${SITE.brandZh}`}
-  description="全港打工仔同返工媽媽必備！免費試聽及下載 6 款巨型貓「豆腐」廣東話有聲冬至 WhatsApp 貼圖。免註冊、免填 Email、即刻用得！"
+  title={`🐾 豆腐冬至 × 聖誕有聲 WhatsApp Sticker ＋ DIY 咒語專區 | ${SITE.brandZh}`}
+  description="免費玩「今日老細幾點放人？」豆腐盲盒抽籤、下載 12 款冬至 × 聖誕廣東話貼圖，仲有 OLmama HK YouTube 觀眾專用一鍵複製 Meta Muse / Gemini 咒語同 30 句香港廣東話金句！"
   currentPath="/stickers/"
 >
-  <section class="section-block">
+  <section class="section-block" style="padding-top: 28px;">
     <div class="wrap">
-      <!-- Hero Banner -->
-      <div class="card card-sage sticker-hero">
-        <div class="sticker-hero-copy">
+      <!-- 1. Interactive Top Widget: 「今日老細幾點放人？」豆腐盲盒抽籤掣 -->
+      <div class="card fortune-widget" id="fortune-box">
+        <div class="fortune-left">
           <div class="badge-row">
-            <span class="pill pill-live">● 冬至限定 · 完全免費</span>
-            <span class="pill pill-white">免註冊 · 免填 Email · 免裝 App</span>
+            <span class="pill pill-blush">🎁 每日一抽 · 打工媽媽解壓盲盒</span>
+            <span class="pill pill-white">免註冊 · 即玩即截圖</span>
           </div>
-          <h1 class="section-title" style="margin-bottom: 10px;">
-            🐾 豆腐陪你做冬<br />6 款廣東話有聲 WhatsApp Sticker
-          </h1>
-          <p class="hero-sub">
-            全港打工仔同返工媽媽必備！每張都可以即場 <strong>🔊 撳掣試聽豆腐金句</strong>，免費下載有聲短片直接喺 WhatsApp 建立有聲貼圖，或者一鍵分享畀同事同朋友笑吓！
+          <h1 class="fortune-title">🎁 每日一抽：今日老細幾點放人？</h1>
+          <p class="fortune-desc">
+            撳一下抽你今日嘅「豆腐放工運程」同專屬貼圖，睇吓今晚準時收工定要直接嗌外賣！
           </p>
-          <div class="hero-cta-row">
-            <a class="btn" href="#sticker-grid">🔊 立即試聽＋免費下載</a>
-            <a class="btn btn-outline" href={WA_SHARE_URL} target="_blank" rel="noopener" id="top-share-wa">
-              📤 WhatsApp 分享畀朋友
+
+          <div class="fortune-btn-row">
+            <button type="button" class="btn fortune-draw-btn" id="draw-fortune-btn">
+              🎲 即刻抽豆腐運程！
+            </button>
+            <a class="btn btn-outline btn-sm" href="#sticker-showcase">
+              直接睇 12 款貼圖 ↓
+            </a>
+            <a class="btn btn-outline btn-sm" href="#diy-zone">
+              YouTube DIY 咒語 ↓
             </a>
           </div>
-          <p class="live-counter" id="sticker-live-counter">
-            ✨ 聖誕節第二彈《豆腐聖誕有聲貼圖》將於 12 月下旬接力免費推出，記得收藏呢頁！
-          </p>
         </div>
 
-        <div class="sticker-hero-preview">
-          <img
-            src="/stickers/winter/PNG/Tofu-01.png"
-            alt="豆腐陪你做冬貼圖：老細！今日做冬，唔做嘢！"
-            width="240"
-            height="240"
-            loading="eager"
-          />
-          <button type="button" class="btn btn-sm hero-play-btn" data-play-id="01" data-audio="/stickers/winter/Audio/Tofu-01.m4a">
-            🔊 試聽：「老細！今日做冬，唔做嘢！」
-          </button>
-        </div>
-      </div>
+        <div class="fortune-stage" id="fortune-stage">
+          <div class="fortune-idle" id="fortune-idle">
+            <img
+              src="/stickers/winter/PNG/Tofu-01.png"
+              alt="豆腐盲盒待抽"
+              width="150"
+              height="150"
+              loading="eager"
+            />
+            <span>撳左邊掣，開你今日嘅豆腐盲盒 🐾</span>
+          </div>
 
-      <!-- 6 Interactive Sound Stickers Grid -->
-      <div id="sticker-grid" class="grid-3 stickers-grid">
-        {WINTER_STICKERS.map((s) => (
-          <article class="card sticker-card" data-sticker-card={s.id}>
-            <div class="sticker-top">
-              <span class="pill pill-sage">#{s.id} · {s.tag}</span>
-              <span class="sticker-emojis" aria-hidden="true">{s.emojis}</span>
-            </div>
-
-            <div class="sticker-stage">
-              <img src={s.png} alt={`豆腐冬至貼圖 ${s.id}：${s.quote}`} width="240" height="240" loading="eager" />
-            </div>
-
-            <h2 class="sticker-quote">「{s.quote}」</h2>
-
-            <div class="sticker-actions">
-              <button
-                type="button"
-                class="btn btn-outline btn-full play-sound-btn"
-                data-play-id={s.id}
-                data-audio={s.audio}
-                data-mp4={s.mp4}
-              >
-                🔊 試聽豆腐金句
-              </button>
-              <button
-                type="button"
-                class="btn btn-full save-media-btn"
-                data-save-id={s.id}
-                data-file-url={s.mp4}
-                data-file-name={`Tofu-${s.id}-冬至有聲貼圖.mp4`}
-                data-file-type="video/mp4"
-                data-file-title={`豆腐陪你做冬：${s.quote}`}
-              >
-                📲 存入相簿 / 傳去 WhatsApp
-              </button>
-              <div class="sub-dl-row">
-                <button
-                  type="button"
-                  class="png-sublink save-media-btn"
-                  data-save-id={s.id}
-                  data-file-url={s.png}
-                  data-file-name={`Tofu-${s.id}-透明靜態貼圖.png`}
-                  data-file-type="image/png"
-                  data-file-title={`豆腐陪你做冬 PNG：${s.quote}`}
-                >
-                  存入透明圖 (PNG)
-                </button>
-                <span aria-hidden="true">·</span>
-                <a
-                  class="png-sublink"
-                  href={s.mp4}
-                  download={`Tofu-${s.id}-冬至有聲貼圖.mp4`}
-                  data-dl-id={s.id}
-                >
-                  直接下載 MP4
-                </a>
+          <div class="fortune-result" id="fortune-result" hidden>
+            <div class="fortune-result-inner">
+              <img id="fortune-img" src="/stickers/winter/PNG/Tofu-01.png" alt="抽中嘅豆腐貼圖" width="136" height="136" />
+              <div class="fortune-copy">
+                <span class="pill pill-sage" id="fortune-tag">今日運程</span>
+                <p class="fortune-text" id="fortune-text"></p>
+                <div class="fortune-result-actions">
+                  <button type="button" class="btn btn-sm" id="fortune-redraw-btn">🔄 再抽一次</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="fortune-play-btn">🔊 聽豆腐讀金句</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="fortune-copy-btn">📋 複製運程</button>
+                </div>
+                <p class="fortune-share-hint">
+                  截圖 Share 去 IG Story / Threads 標記 <strong>@olmama.hk</strong> 啦！
+                </p>
               </div>
             </div>
-          </article>
-        ))}
+          </div>
+        </div>
       </div>
 
-      <!-- Pack Action Bar (All 6 at once + Share) -->
-      <div class="card card-blush pack-bar">
-        <div>
-          <span class="pill pill-white">想一次過攞晒 6 款？</span>
-          <h2>一鍵領取整套《豆腐陪你做冬》素材包</h2>
-          <p>
-            包含全部 6 款有聲 MP4、透明 PNG、獨立廣東話 M4A 聲軌同 WhatsApp WebP 檔（3.7 MB），免登入即時下載。
-          </p>
-        </div>
-        <div class="pack-bar-actions">
-          <a
-            class="btn"
-            href="/stickers/Tofu-Winter-Stickers.zip"
-            download="Tofu-Winter-Stickers.zip"
-            data-dl-id="pack"
-          >
-            📦 免費下載整套 ZIP (6款)
+      <!-- 2. Full 12-Sticker Showcase (3 Categories) -->
+      <div id="sticker-showcase" class="section-spacer">
+        <div class="showcase-head">
+          <div>
+            <p class="eyebrow">冬至 × 聖誕全系列 · 12 款香港打工貓貼圖</p>
+            <h2 class="section-title">🐾 豆腐陪你過冬至 × 聖誕貼圖庫</h2>
+            <p class="section-lede">
+              首批 <strong>6 款有聲貼圖</strong>已經可以即場 <strong>🔊 試聽廣東話金句</strong> 同 <strong>📲 一鍵存入手機相簿</strong>；其餘 6 款聖誕第 2 彈即將解鎖（可先一鍵複製金句跟下面教學自製！）。
+            </p>
+          </div>
+          <a class="btn btn-outline btn-sm" href={WA_SHARE_URL} target="_blank" rel="noopener" id="top-share-wa">
+            📤 WhatsApp 分享畀朋友
           </a>
-          {WA_REQUEST_URL ? (
-            <a class="btn btn-outline" href={WA_REQUEST_URL} target="_blank" rel="noopener">
-              🟢 WhatsApp 領取已製好貼圖包
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="cat-tabs" role="tablist" aria-label="貼圖主題分類">
+          {STICKER_CATEGORIES.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['cat-tab-btn', { active: idx === 0 }]}
+              data-sticker-cat={cat.id}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- 3 Direction Headers / Filtered Grid -->
+        <div class="grid-3 stickers-grid" id="stickers-grid">
+          {TWELVE_STICKERS.map((s) => (
+            <article class:list={['card sticker-card', { 'is-upcoming': !s.ready }]} data-cat={s.category}>
+              <div class="sticker-top">
+                <span class:list={['pill', s.ready ? 'pill-live' : 'pill-blush']}>
+                  #{String(s.num).padStart(2, '0')} · {s.categoryLabel}
+                </span>
+                <span class="sticker-emojis" aria-hidden="true">{s.emojis}</span>
+              </div>
+
+              <div class="sticker-stage">
+                <img
+                  src={s.image}
+                  alt={`豆腐貼圖 #${s.num}：${s.title}`}
+                  class:list={[{ 'is-preview-sheet': !s.ready }]}
+                  width="220"
+                  height="220"
+                  loading={s.num <= 6 ? 'eager' : 'lazy'}
+                />
+                {!s.ready && <span class="upcoming-ribbon">🎄 第 2 彈預告</span>}
+              </div>
+
+              <div class="sticker-titles">
+                <h3 class="sticker-quote">「{s.title}」</h3>
+                {s.spokenLine && (
+                  <p class="spoken-sub">🔊 語音對白：「{s.spokenLine}」</p>
+                )}
+              </div>
+
+              {s.ready && s.assetId && s.audio && s.mp4 && s.png ? (
+                <div class="sticker-actions">
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-full play-sound-btn"
+                    data-play-id={s.assetId}
+                    data-audio={s.audio}
+                    data-mp4={s.mp4}
+                  >
+                    🔊 試聽豆腐金句
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-full save-media-btn"
+                    data-save-id={s.assetId}
+                    data-file-url={s.mp4}
+                    data-file-name={`Tofu-${s.assetId}-冬至有聲貼圖.mp4`}
+                    data-file-type="video/mp4"
+                    data-file-title={`豆腐貼圖：${s.title}`}
+                  >
+                    📲 存入相簿 / 傳去 WhatsApp
+                  </button>
+                  <div class="sub-dl-row">
+                    <button
+                      type="button"
+                      class="png-sublink save-media-btn"
+                      data-save-id={s.assetId}
+                      data-file-url={s.png}
+                      data-file-name={`Tofu-${s.assetId}-透明靜態貼圖.png`}
+                      data-file-type="image/png"
+                      data-file-title={`豆腐貼圖 PNG：${s.title}`}
+                    >
+                      存入透明圖 (PNG)
+                    </button>
+                    <span aria-hidden="true">·</span>
+                    <a
+                      class="png-sublink"
+                      href={s.mp4}
+                      download={`Tofu-${s.assetId}-冬至有聲貼圖.mp4`}
+                      data-dl-id={s.assetId}
+                    >
+                      直接下載 MP4
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <div class="sticker-actions">
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-full copy-text-btn"
+                    data-copy-text={s.title}
+                    data-copy-msg={`已複製「${s.title}」！去下面 DIY 專區貼上就整到`}
+                  >
+                    📋 複製呢句去自己 DIY
+                  </button>
+                  <a class="png-sublink" href="#diy-zone" style="padding-top: 4px;">
+                    睇 YouTube DIY 教學咒語 ↓
+                  </a>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <!-- Full Pack Action Bar -->
+        <div class="card card-blush pack-bar">
+          <div>
+            <span class="pill pill-white">想一次過攞晒首批 6 款有聲貼圖？</span>
+            <h3>一鍵領取整套《豆腐陪你做冬》素材包</h3>
+            <p>
+              包含全部 6 款有聲 MP4、透明 PNG、獨立廣東話 M4A 聲軌同 WhatsApp WebP 檔（3.7 MB），免登入即時下載。
+            </p>
+          </div>
+          <div class="pack-bar-actions">
+            <a
+              class="btn"
+              href="/stickers/Tofu-Winter-Stickers.zip"
+              download="Tofu-Winter-Stickers.zip"
+              data-dl-id="pack"
+            >
+              📦 免費下載整套 ZIP (6款)
             </a>
-          ) : (
-            <a class="btn btn-outline" href={FB_REQUEST_URL} target="_blank" rel="noopener">
-              💬 FB 私訊索取已製好貼圖包
-            </a>
-          )}
-          <button type="button" class="btn btn-outline" id="copy-share-btn">
-            📤 複製分享連結畀朋友
-          </button>
+            {WA_REQUEST_URL ? (
+              <a class="btn btn-outline" href={WA_REQUEST_URL} target="_blank" rel="noopener">
+                🟢 WhatsApp 領取貼圖包
+              </a>
+            ) : (
+              <a class="btn btn-outline" href={FB_REQUEST_URL} target="_blank" rel="noopener">
+                💬 FB 私訊索取貼圖包
+              </a>
+            )}
+            <button type="button" class="btn btn-outline" id="copy-share-btn">
+              📤 複製分享連結
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- 3-Step Visual Tutorial: How to make WhatsApp Sound Stickers -->
-      <div class="card howto-card">
+      <!-- 3. NEW SECTION: YouTube 觀眾專用「一鍵複製 DIY 咒語＋30 句金句專區」 -->
+      <section id="diy-zone" class="section-spacer">
+        <div class="card diy-shell">
+          <div class="diy-header">
+            <span class="pill pill-sage">🎬 OLmama HK YouTube 觀眾專用</span>
+            <h2 class="section-title" style="margin-top: 8px;">
+              一鍵複製 DIY 咒語 ＋ 30 句廣東話金句專區
+            </h2>
+            <p class="section-lede" style="margin-bottom: 18px;">
+              睇完 YouTube 教學想即刻幫自己、小朋友或者屋企隻貓整一套專屬有聲貼圖？下面全部咒語同金句都可以<strong>手機一撳即複製</strong>！
+            </p>
+          </div>
+
+          <!-- 3 Interactive Tabs -->
+          <div class="diy-tabs" role="tablist" aria-label="DIY 咒語分頁">
+            <button type="button" class="diy-tab-btn active" data-diy-tab="muse" role="tab" aria-selected="true">
+              🎬 Meta Muse 動態有聲咒語
+            </button>
+            <button type="button" class="diy-tab-btn" data-diy-tab="gemini" role="tab" aria-selected="false">
+              ✨ 免費版 Gemini 靜態咒語＋4 風格
+            </button>
+            <button type="button" class="diy-tab-btn" data-diy-tab="phrases" role="tab" aria-selected="false">
+              💬 30 句廣東話短句（撳即複製）
+            </button>
+          </div>
+
+          <!-- Tab 1: Meta Muse -->
+          <div class="diy-panel" id="diy-panel-muse" role="tabpanel">
+            <div class="code-card">
+              <div class="code-card-head">
+                <strong>Meta Muse 三步動態有聲貼圖萬能咒語（圖像＋3 秒動畫＋廣東話配音）</strong>
+                <button
+                  type="button"
+                  class="btn btn-sm copy-from-el-btn"
+                  data-source-id="muse-prompt-code"
+                  data-copy-msg="已複製 Meta Muse 萬能咒語！去貼上就用得 ✨"
+                >
+                  📋 一鍵複製
+                </button>
+              </div>
+              <pre class="prompt-code-box" id="muse-prompt-code">{META_MUSE_PROMPT}</pre>
+            </div>
+
+            <div class="muse-referral-banner">
+              <div>
+                <strong>想跟住教學用 Meta Muse 一步整動態有聲貼圖？</strong>
+                <span>登記時輸入 OLmama 推薦碼：<code>28HI0C</code></span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm copy-text-btn"
+                data-copy-text="28HI0C"
+                data-copy-msg="已複製推薦碼 28HI0C！"
+              >
+                📋 複製 28HI0C
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Free Gemini + 4 Styles -->
+          <div class="diy-panel" id="diy-panel-gemini" role="tabpanel" hidden>
+            <div class="styles-block">
+              <p class="styles-label">
+                <strong>先揀一款畫風（點擊即時複製英文風格字，並自動幫你套入下面咒語！）：</strong>
+              </p>
+              <div class="style-chips-grid">
+                {GEMINI_STYLES.map((st, idx) => (
+                  <button
+                    type="button"
+                    class:list={['style-chip', { active: idx === 0 }]}
+                    data-style-name={st.name}
+                    data-style-code={st.code}
+                  >
+                    <strong>{idx + 1}. {st.name}</strong>
+                    <code>{st.code}</code>
+                    <span class="chip-action">點擊套用＋複製</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="code-card">
+              <div class="code-card-head">
+                <strong>免費版 Gemini 靜態貼圖萬能咒語（已套用：<span id="active-style-label">Q 版可愛風</span>）</strong>
+                <button
+                  type="button"
+                  class="btn btn-sm copy-from-el-btn"
+                  data-source-id="gemini-prompt-code"
+                  data-copy-msg="已複製免費版 Gemini 貼圖咒語！✨"
+                >
+                  📋 一鍵複製
+                </button>
+              </div>
+              <pre class="prompt-code-box" id="gemini-prompt-code">{GEMINI_BASE_PROMPT}</pre>
+              <p class="privacy-mini-note">
+                🛡️ <strong>私隱貼士：</strong>想保護小朋友私隱，唔使上載小朋友真人相！用文字形容髮型同衫，或者用屋企隻毛孩做主角一樣咁得意。
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 3: 30 Cantonese Phrases -->
+          <div class="diy-panel" id="diy-panel-phrases" role="tabpanel" hidden>
+            <p class="phrases-intro">
+              點擊任何一句廣東話金句即可<strong>一鍵複製</strong>，直接貼入上面 Meta Muse 或 Gemini 咒語嘅【貼圖短句】位置！
+            </p>
+            <div class="phrase-groups">
+              {PHRASE_GROUPS.map((group) => (
+                <div class="phrase-group-card">
+                  <h3>{group.title}</h3>
+                  <div class="phrase-pills">
+                    {group.phrases.map((phrase) => (
+                      <button
+                        type="button"
+                        class="phrase-pill copy-text-btn"
+                        data-copy-text={phrase}
+                        data-copy-msg={`已複製「${phrase}」！`}
+                      >
+                        {phrase}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Step Native WhatsApp Sound Sticker Tutorial -->
+      <div class="card howto-card section-spacer">
         <p class="eyebrow">30 秒教學 · WHATSAPP 原生功能</p>
         <h2 class="section-title" style="font-size: 24px;">點樣將 MP4 變成 WhatsApp 有聲 Sticker？</h2>
         <p class="section-lede" style="margin-bottom: 20px;">
@@ -245,29 +628,35 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         </p>
       </div>
 
-      <!-- Christmas Round 2 Teaser + Funnel to Core Tools -->
-      <div class="grid-2 bottom-funnel">
-        <div class="card card-sage teaser-card">
-          <span class="pill pill-blush">🎄 下一彈預告 · 聖誕節</span>
-          <h3>《豆腐聖誕有聲貼圖》即將登場！</h3>
+      <!-- Clean Footer CTA Bar: YouTube (OLmama HK) + Threads (@olmama.hk) + Tools -->
+      <div class="card card-sage social-footer-cta">
+        <div>
+          <span class="pill pill-white">🔔 追蹤更多返工媽媽 AI 慳時間教學</span>
+          <h3>睇完貼圖，記得返嚟睇最新教學同免費工具！</h3>
           <p>
-            做完冬緊接住就係聖誕！追蹤我哋 Facebook（<code>@mama.tofu.family</code>）或者收藏 <code>tofu.olmamahk.com</code>，第二套免費聖誕貼圖一出即刻話你知。
+            YouTube 睇手把手 AI 實測教學，Threads 每日睇香港返工媽媽搞笑日常同最新豆腐動態。
           </p>
-          <a class="btn" href={SITE.facebookUrl} target="_blank" rel="noopener">
-            追蹤 @mama.tofu.family 唔好錯過
-          </a>
         </div>
-
-        <div class="card teaser-card">
-          <span class="pill pill-sage">返工媽媽免費工具</span>
-          <h3>除咗得意貼圖，豆腐仲幫你每日慳 1 個鐘</h3>
-          <p>
-            試埋我哋零廣告、免登入嘅《返工媽媽超市格價雷達》、《升中校網速查》，同埋今晚就用得嘅 3 條廣東話 Gemini 指令！
-          </p>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a class="btn" href="/tools/">睇免費生活工具 →</a>
-            <a class="btn btn-outline" href="/#free">睇 3 條即用指令</a>
-          </div>
+        <div class="social-cta-btns">
+          <a
+            class="btn"
+            href="https://www.youtube.com/@olmama.hk"
+            target="_blank"
+            rel="noopener"
+          >
+            ▶️ 訂閱 YouTube (OLmama HK)
+          </a>
+          <a
+            class="btn btn-outline"
+            href="https://www.threads.net/@olmama.hk"
+            target="_blank"
+            rel="noopener"
+          >
+            🧵 追蹤 Threads (@olmama.hk)
+          </a>
+          <a class="btn btn-outline" href="/tools/">
+            🛠️ 免費超市格價／校網工具
+          </a>
         </div>
       </div>
 
@@ -280,12 +669,243 @@ const WA_REQUEST_URL = SITE.whatsappUrl
   <script>
     import { supabase } from '../lib/supabase';
 
+    // =========================================================================
+    // 1. Bulletproof Copy Helper (iOS Safari + Android Chrome + Desktop)
+    // =========================================================================
+    async function copyReliable(text: string, toastMsg = '已複製！'): Promise<boolean> {
+      const value = String(text || '');
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          ta.style.fontSize = '16px'; // prevents iOS Safari zoom
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, value.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {
+          copied = false;
+        }
+      }
+
+      (window as any).showToast?.(copied ? toastMsg : '複製失敗，請長按文字手動複製');
+      return copied;
+    }
+
+    function flashBtn(btn: HTMLElement, tempLabel = '已複製 ✓') {
+      const orig = btn.dataset.origCopyLabel || btn.textContent || '';
+      btn.dataset.origCopyLabel = orig;
+      btn.textContent = tempLabel;
+      btn.classList.add('just-copied');
+      clearTimeout((btn as any).__copyTimer);
+      (btn as any).__copyTimer = setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('just-copied');
+      }, 1500);
+    }
+
+    // =========================================================================
+    // 2. Anonymous Analytics Helper (PDPO-safe Supabase sticker_events)
+    // =========================================================================
+    function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
+      const validIds = ['01', '02', '03', '04', '05', '06', 'pack'];
+      const safeId = validIds.includes(stickerId) ? stickerId : 'pack';
+      supabase.from('sticker_events').insert({ sticker_id: safeId, action }).then(() => {});
+    }
+
+    // =========================================================================
+    // 3. Interactive Blind-Box Fortune Drawer: 「今日老細幾點放人？」
+    // =========================================================================
+    const FORTUNES = [
+      {
+        tag: '大吉 · 準時收工 88%',
+        text: '今日準時收工機會率：88%！記得 5:55pm 執定袋，6:00 準時同豆腐揮手走人！',
+        img: '/stickers/winter/PNG/Tofu-01.png',
+        audio: '/stickers/winter/Audio/Tofu-01.m4a',
+        assetId: '01',
+      },
+      {
+        tag: '上吉 · 食湯圓大過天',
+        text: '今日適合食湯圓唔做嘢，老細搵你都當睇唔到，有事叫佢問 AI！',
+        img: '/stickers/winter/PNG/Tofu-02.png',
+        audio: '/stickers/winter/Audio/Tofu-02.m4a',
+        assetId: '02',
+      },
+      {
+        tag: '媽媽救星 · 免煮之日',
+        text: '媽媽能量偏低，今晚建議直接嗌外賣！留返個半鐘返屋企攬仔攬貓最實際！',
+        img: '/stickers/winter/PNG/Tofu-05.png',
+        audio: '/stickers/winter/Audio/Tofu-05.m4a',
+        assetId: '05',
+      },
+      {
+        tag: '超吉 · 提早放人 95%',
+        text: '老細今日心情靚到爆！有機會 4:30pm 已經放人做冬，記得即刻衝去買湯圓！',
+        img: '/stickers/winter/PNG/Tofu-06.png',
+        audio: '/stickers/winter/Audio/Tofu-06.m4a',
+        assetId: '06',
+      },
+      {
+        tag: '鬼馬籤 · 靈魂放假 Mode',
+        text: '身體雖然喺 Office，靈魂已經喺屋企張梳化。今日宜飲杯熱奶茶，切忌主動加班！',
+        img: '/stickers/winter/PNG/Tofu-03.png',
+        audio: '/stickers/winter/Audio/Tofu-03.m4a',
+        assetId: '03',
+      },
+      {
+        tag: '吃貨吉籤 · 搶雞髀必勝',
+        text: '今晚做冬飯枱運勢極旺！親情還親情，隻雞髀你搶硬，食飽唔會肥只係團圓！',
+        img: '/stickers/winter/PNG/Tofu-04.png',
+        audio: '/stickers/winter/Audio/Tofu-04.m4a',
+        assetId: '04',
+      },
+      {
+        tag: '順風籤 · Email 一秒清晒',
+        text: '今日貴人係免費版 Gemini！交啲難寫嘅週報同 Email 俾 AI 起稿，5:45pm 已經可以補妝走人！',
+        img: '/stickers/winter/PNG/Tofu-02.png',
+        audio: '/stickers/winter/Audio/Tofu-02.m4a',
+        assetId: '02',
+      },
+      {
+        tag: '荷包厚籤 · 加薪預兆',
+        text: '豆腐賜福：祝你來年人工厚過豆腐啲毛！今日放工獎勵自己食多粒芝麻湯圓！',
+        img: '/stickers/winter/PNG/Tofu-06.png',
+        audio: '/stickers/winter/Audio/Tofu-06.m4a',
+        assetId: '06',
+      },
+    ];
+
+    const drawBtn = document.getElementById('draw-fortune-btn') as HTMLButtonElement | null;
+    const redrawBtn = document.getElementById('fortune-redraw-btn') as HTMLButtonElement | null;
+    const fortuneIdle = document.getElementById('fortune-idle');
+    const fortuneResult = document.getElementById('fortune-result');
+    const fortuneImg = document.getElementById('fortune-img') as HTMLImageElement | null;
+    const fortuneTag = document.getElementById('fortune-tag');
+    const fortuneText = document.getElementById('fortune-text');
+    const fortunePlayBtn = document.getElementById('fortune-play-btn') as HTMLButtonElement | null;
+    const fortuneCopyBtn = document.getElementById('fortune-copy-btn') as HTMLButtonElement | null;
+
+    let lastFortuneIdx = -1;
+    let activeFortune = FORTUNES[0];
+
+    function runBlindBoxDraw() {
+      if (!fortuneIdle || !fortuneResult || !fortuneImg || !fortuneTag || !fortuneText) return;
+      fortuneIdle.hidden = true;
+      fortuneResult.hidden = false;
+      fortuneResult.classList.remove('pop-in');
+      fortuneResult.classList.add('is-shuffling');
+
+      let ticks = 0;
+      const shuffleTimer = setInterval(() => {
+        const temp = FORTUNES[ticks % FORTUNES.length];
+        fortuneImg.src = temp.img;
+        fortuneTag.textContent = '抽籤中… 🐾';
+        fortuneText.textContent = '豆腐幫你占卜緊老細幾點放人…';
+        ticks++;
+        if (ticks >= 7) {
+          clearInterval(shuffleTimer);
+          let nextIdx = Math.floor(Math.random() * FORTUNES.length);
+          if (nextIdx === lastFortuneIdx) nextIdx = (nextIdx + 1) % FORTUNES.length;
+          lastFortuneIdx = nextIdx;
+          activeFortune = FORTUNES[nextIdx];
+
+          fortuneResult.classList.remove('is-shuffling');
+          fortuneResult.classList.add('pop-in');
+          fortuneImg.src = activeFortune.img;
+          fortuneTag.textContent = activeFortune.tag;
+          fortuneText.textContent = activeFortune.text;
+          logEvent(activeFortune.assetId, 'play');
+        }
+      }, 85);
+    }
+
+    drawBtn?.addEventListener('click', runBlindBoxDraw);
+    redrawBtn?.addEventListener('click', runBlindBoxDraw);
+
+    fortunePlayBtn?.addEventListener('click', () => {
+      playAudioExclusive(activeFortune.audio, fortunePlayBtn, activeFortune.assetId, '🔊 聽豆腐讀金句');
+    });
+
+    fortuneCopyBtn?.addEventListener('click', async () => {
+      const shareStr = `🎁 我今日抽中嘅豆腐放工運程【${activeFortune.tag}】：\n${activeFortune.text}\n👉 試吓你今日老細幾點放人：https://tofu.olmamahk.com/stickers/ @olmama.hk`;
+      const ok = await copyReliable(shareStr, '已複製運程！快啲貼去 IG Story / Threads 啦 🐾');
+      if (ok && fortuneCopyBtn) flashBtn(fortuneCopyBtn, '已複製 ✓');
+      logEvent('pack', 'share');
+    });
+
+    // =========================================================================
+    // 4. Category Tabs for the 12-Sticker Showcase
+    // =========================================================================
+    const stickerCatBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sticker-cat]'));
+    const stickerCards = Array.from(document.querySelectorAll<HTMLElement>('.sticker-card'));
+
+    stickerCatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stickerCatBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const chosen = btn.dataset.stickerCat || 'all';
+        stickerCards.forEach((card) => {
+          card.hidden = chosen !== 'all' && card.dataset.cat !== chosen;
+        });
+      });
+    });
+
+    // =========================================================================
+    // 5. Audio Preview + 1-Tap Mobile Save-to-Photos Share Sheet
+    // =========================================================================
     let currentAudio: HTMLAudioElement | null = null;
-    let currentBtn: HTMLButtonElement | null = null;
+    let currentPlayBtn: HTMLButtonElement | null = null;
     const fileCache = new Map<string, File>();
 
-    function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
-      supabase.from('sticker_events').insert({ sticker_id: stickerId, action }).then(() => {});
+    function resetPlayBtn() {
+      if (currentPlayBtn) {
+        currentPlayBtn.textContent = currentPlayBtn.dataset.origLabel || '🔊 試聽豆腐金句';
+        currentPlayBtn.classList.remove('is-playing');
+        currentPlayBtn = null;
+      }
+    }
+
+    function playAudioExclusive(src: string, btn: HTMLButtonElement, assetId: string, defaultLabel: string) {
+      btn.dataset.origLabel = btn.dataset.origLabel || defaultLabel;
+      if (currentPlayBtn === btn && currentAudio && !currentAudio.paused) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        resetPlayBtn();
+        return;
+      }
+      if (currentAudio) {
+        currentAudio.pause();
+        resetPlayBtn();
+      }
+      const audio = new Audio(src);
+      currentAudio = audio;
+      currentPlayBtn = btn;
+      btn.textContent = '⏹️ 播放中…（再撳停止）';
+      btn.classList.add('is-playing');
+
+      audio.play().catch(() => {
+        (window as any).showToast?.('未能播放音訊，請檢查手機靜音鍵');
+        resetPlayBtn();
+      });
+      audio.addEventListener('ended', resetPlayBtn);
+      logEvent(assetId, 'play');
     }
 
     async function preloadFile(url: string, name: string, type: string): Promise<File | null> {
@@ -313,65 +933,19 @@ const WA_REQUEST_URL = SITE.whatsappUrl
       document.body.removeChild(a);
     }
 
-    // Gently pre-warm the 6 tiny MP4s (~1.1 MB total) so mobile Share Sheet opens in 0ms inside user tap
     window.addEventListener('load', () => {
       document.querySelectorAll<HTMLButtonElement>('.save-media-btn[data-file-type="video/mp4"]').forEach((btn) => {
-        const url = btn.dataset.fileUrl || '';
-        const name = btn.dataset.fileName || 'tofu-sticker.mp4';
-        const type = btn.dataset.fileType || 'video/mp4';
-        preloadFile(url, name, type);
+        preloadFile(btn.dataset.fileUrl || '', btn.dataset.fileName || 'tofu.mp4', 'video/mp4');
       });
     });
 
-    function resetCurrentBtn() {
-      if (currentBtn) {
-        const orig = currentBtn.dataset.origLabel || '🔊 試聽豆腐金句';
-        currentBtn.textContent = orig;
-        currentBtn.classList.remove('is-playing');
-        currentBtn = null;
-      }
-    }
-
     document.querySelectorAll<HTMLButtonElement>('[data-play-id]').forEach((btn) => {
-      btn.dataset.origLabel = btn.textContent?.trim() || '🔊 試聽豆腐金句';
       btn.addEventListener('click', () => {
         const id = btn.dataset.playId || '01';
         const src = btn.dataset.audio || '';
-        if (!src) return;
-
-        // Warm up the matching MP4 while user listens
         const mp4Url = btn.dataset.mp4;
         if (mp4Url) preloadFile(mp4Url, `Tofu-${id}-冬至有聲貼圖.mp4`, 'video/mp4');
-
-        // If clicking the currently playing button, stop it
-        if (currentBtn === btn && currentAudio && !currentAudio.paused) {
-          currentAudio.pause();
-          currentAudio.currentTime = 0;
-          resetCurrentBtn();
-          return;
-        }
-
-        if (currentAudio) {
-          currentAudio.pause();
-          resetCurrentBtn();
-        }
-
-        const audio = new Audio(src);
-        currentAudio = audio;
-        currentBtn = btn;
-        btn.textContent = '⏹️ 播放中…（再撳停止）';
-        btn.classList.add('is-playing');
-
-        audio.play().catch(() => {
-          (window as any).showToast?.('未能播放音訊，請檢查手機靜音鍵');
-          resetCurrentBtn();
-        });
-
-        audio.addEventListener('ended', () => {
-          resetCurrentBtn();
-        });
-
-        logEvent(id, 'play');
+        if (src) playAudioExclusive(src, btn, id, '🔊 試聽豆腐金句');
       });
     });
 
@@ -395,20 +969,14 @@ const WA_REQUEST_URL = SITE.whatsappUrl
 
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({
-              files: [file],
-              title,
-            });
+            await navigator.share({ files: [file], title });
             (window as any).showToast?.('已開啟分享選單！揀「儲存影片／影像」即可直接入相簿 🐾');
             return;
           } catch (err: any) {
-            if (err && err.name === 'AbortError') {
-              return; // User closed the share sheet normally
-            }
+            if (err && err.name === 'AbortError') return;
           }
         }
 
-        // Desktop or browsers without file-share support: fallback to direct download
         triggerFallbackDownload(url, name);
         (window as any).showToast?.('已開始下載檔案 🐾');
       });
@@ -416,93 +984,275 @@ const WA_REQUEST_URL = SITE.whatsappUrl
 
     document.querySelectorAll<HTMLAnchorElement>('[data-dl-id]').forEach((link) => {
       link.addEventListener('click', () => {
-        const id = link.dataset.dlId || 'pack';
-        logEvent(id, 'download');
+        logEvent(link.dataset.dlId || 'pack', 'download');
         (window as any).showToast?.('開始下載！儲存後可去 WhatsApp 建立有聲貼圖 🐾');
       });
     });
 
-    const waShare = document.getElementById('top-share-wa');
-    waShare?.addEventListener('click', () => logEvent('pack', 'share'));
+    document.getElementById('top-share-wa')?.addEventListener('click', () => logEvent('pack', 'share'));
 
-    const copyShareBtn = document.getElementById('copy-share-btn');
-    copyShareBtn?.addEventListener('click', async () => {
+    document.getElementById('copy-share-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLElement;
       const text =
-        '🐾 全港打工仔必備！《豆腐陪你做冬》6 款廣東話有聲 WhatsApp Sticker 免費下載（「老細！今日做冬，唔做嘢！」😂）免註冊即時試聽＋拎圖：https://tofu.olmamahk.com/stickers/';
-      await (window as any).copyToClipboard?.(text, '已複製分享訊息！快啲貼去 WhatsApp 群組笑吓');
+        '🐾 全港打工仔同返工媽媽必備！《豆腐陪你過冬至 × 聖誕》免費廣東話有聲 WhatsApp Sticker ＋ 每日抽「老細幾點放人」盲盒：https://tofu.olmamahk.com/stickers/';
+      const ok = await copyReliable(text, '已複製分享訊息！快啲貼去 WhatsApp 群組笑吓');
+      if (ok) flashBtn(btn, '已複製連結 ✓');
       logEvent('pack', 'share');
+    });
+
+    // =========================================================================
+    // 6. YouTube DIY Zone: 3 Tabs + Style Switcher + 30 Phrase Copy Pills
+    // =========================================================================
+    const diyTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-diy-tab]'));
+    diyTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.diyTab || 'muse';
+        diyTabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle('active', isActive);
+          t.setAttribute('aria-selected', String(isActive));
+        });
+        document.getElementById('diy-panel-muse')!.hidden = key !== 'muse';
+        document.getElementById('diy-panel-gemini')!.hidden = key !== 'gemini';
+        document.getElementById('diy-panel-phrases')!.hidden = key !== 'phrases';
+      });
+    });
+
+    // Dynamic Gemini style selector + instant style copy
+    const styleChips = Array.from(document.querySelectorAll<HTMLButtonElement>('.style-chip'));
+    const geminiCodeEl = document.getElementById('gemini-prompt-code');
+    const activeStyleLabel = document.getElementById('active-style-label');
+
+    styleChips.forEach((chip) => {
+      chip.addEventListener('click', async () => {
+        const styleName = chip.dataset.styleName || 'Q 版可愛風';
+        const styleCode = chip.dataset.styleCode || '';
+        styleChips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        if (activeStyleLabel) activeStyleLabel.textContent = styleName;
+        if (geminiCodeEl) {
+          geminiCodeEl.textContent = (geminiCodeEl.textContent || '').replace(
+            /^風格：.*$/m,
+            `風格：${styleCode}`
+          );
+        }
+
+        await copyReliable(styleCode, `已套用「${styleName}」並複製風格字！`);
+      });
+    });
+
+    // Generic copy-from-element buttons (Meta Muse & Gemini prompt boxes)
+    document.querySelectorAll<HTMLButtonElement>('.copy-from-el-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const srcId = btn.dataset.sourceId || '';
+        const el = document.getElementById(srcId);
+        if (!el) return;
+        const ok = await copyReliable(el.textContent || '', btn.dataset.copyMsg || '已複製！');
+        if (ok) flashBtn(btn, '已複製 ✓');
+      });
+    });
+
+    // Generic copy-text buttons (30 Cantonese phrases, referral code 28HI0C, upcoming sticker phrases)
+    document.querySelectorAll<HTMLButtonElement>('.copy-text-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const txt = btn.dataset.copyText || '';
+        const ok = await copyReliable(txt, btn.dataset.copyMsg || '已複製！');
+        if (ok) flashBtn(btn, '已複製 ✓');
+      });
     });
   </script>
 </BaseLayout>
 
 <style>
-  .sticker-hero {
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 28px;
-    align-items: center;
-    padding: 32px;
-    margin-bottom: 34px;
+  .section-spacer {
+    margin-top: 40px;
   }
 
   .badge-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
-  .hero-sub {
-    margin: 0 0 20px;
-    font-size: 15.5px;
+  /* 1. Fortune Blind-Box Widget */
+  .fortune-widget {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 28px;
+    background: linear-gradient(135deg, #FFFDF9 0%, #FBF0EB 58%, #EEF4EC 100%);
+    border-color: #ECD8CE;
+  }
+
+  .fortune-title {
+    margin: 0 0 8px;
+    font-size: clamp(23px, 3.6vw, 32px);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .fortune-desc {
+    margin: 0 0 18px;
+    font-size: 15px;
     color: var(--ink-body);
   }
 
-  .hero-cta-row {
+  .fortune-btn-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 10px;
+    align-items: center;
   }
 
-  .live-counter {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
+  .fortune-draw-btn {
+    padding: 0 26px;
+    min-height: 48px;
+    font-size: 16px;
+    box-shadow: 0 6px 18px rgba(110, 133, 107, 0.25);
   }
 
-  .sticker-hero-preview {
+  .fortune-stage {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1.5px dashed #DFC9BD;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    min-height: 216px;
+    display: grid;
+    place-items: center;
+  }
+
+  .fortune-idle {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid var(--line-sage);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-  }
-
-  .sticker-hero-preview img {
-    width: 190px;
-    height: 190px;
-    object-fit: contain;
-    filter: drop-shadow(0 8px 14px rgba(70, 53, 41, 0.12));
-  }
-
-  .hero-play-btn {
-    width: 100%;
+    gap: 10px;
     text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .fortune-idle img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(70, 53, 41, 0.1));
+  }
+
+  .fortune-result {
+    width: 100%;
+  }
+
+  .fortune-result.is-shuffling img {
+    animation: tofuShuffle 0.16s infinite alternate ease-in-out;
+  }
+
+  .fortune-result.pop-in {
+    animation: tofuPop 0.35s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+
+  @keyframes tofuShuffle {
+    from { transform: rotate(-6deg) scale(0.95); }
+    to { transform: rotate(6deg) scale(1.04); }
+  }
+
+  @keyframes tofuPop {
+    0% { opacity: 0.4; transform: scale(0.92) translateY(6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .fortune-result-inner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .fortune-result-inner img {
+    width: 124px;
+    height: 124px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 6px 10px rgba(70, 53, 41, 0.12));
+  }
+
+  .fortune-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fortune-text {
+    margin: 8px 0 12px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .fortune-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .fortune-share-hint {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--blush-ink);
+  }
+
+  /* 2. 12-Sticker Showcase */
+  .showcase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .cat-tab-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-body);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cat-tab-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+    font-weight: 600;
   }
 
   .stickers-grid {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .sticker-card {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 20px;
+    gap: 10px;
+    padding: 18px;
+  }
+
+  .sticker-card.is-upcoming {
+    background: #FFFDFB;
+    border-style: dashed;
   }
 
   .sticker-top {
@@ -513,50 +1263,81 @@ const WA_REQUEST_URL = SITE.whatsappUrl
   }
 
   .sticker-emojis {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .sticker-stage {
+    position: relative;
     background: var(--surface-warm);
     border-radius: var(--radius-md);
-    padding: 18px;
+    padding: 14px;
     display: grid;
     place-items: center;
-    min-height: 210px;
+    min-height: 190px;
+    overflow: hidden;
   }
 
   .sticker-stage img {
-    width: 176px;
-    height: 176px;
+    width: 166px;
+    height: 166px;
     object-fit: contain;
     transition: transform 0.2s ease;
     filter: drop-shadow(0 6px 12px rgba(70, 53, 41, 0.1));
   }
 
-  .sticker-card:hover .sticker-stage img {
+  .sticker-stage img.is-preview-sheet {
+    width: 100%;
+    height: 166px;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: 12px;
+    opacity: 0.86;
+    filter: none;
+  }
+
+  .upcoming-ribbon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--blush-ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #ECD3D0;
+  }
+
+  .sticker-card:hover .sticker-stage img:not(.is-preview-sheet) {
     transform: scale(1.05);
   }
 
-  .sticker-quote {
-    margin: 2px 0;
-    font-size: 17.5px;
-    line-height: 1.38;
-    color: var(--ink);
+  .sticker-titles {
     text-align: center;
-    min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  }
+
+  .sticker-quote {
+    margin: 2px 0 4px;
+    font-size: 17px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .spoken-sub {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--sage);
+    font-weight: 500;
   }
 
   .sticker-actions {
     display: grid;
     gap: 8px;
     margin-top: auto;
+    padding-top: 4px;
   }
 
-  .play-sound-btn.is-playing,
-  .hero-play-btn.is-playing {
+  .play-sound-btn.is-playing {
     background: var(--surface-blush);
     border-color: var(--blush-ink);
     color: var(--blush-ink);
@@ -595,20 +1376,19 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
-    padding: 28px;
-    margin-bottom: 32px;
+    padding: 24px 28px;
   }
 
-  .pack-bar h2 {
+  .pack-bar h3 {
     margin: 8px 0 6px;
-    font-size: 22px;
+    font-size: 20px;
     color: var(--ink);
   }
 
   .pack-bar p {
     margin: 0;
-    font-size: 14.5px;
-    max-width: 560px;
+    font-size: 14px;
+    max-width: 540px;
   }
 
   .pack-bar-actions {
@@ -617,9 +1397,224 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     gap: 10px;
   }
 
+  /* 3. YouTube DIY Prompt + 30 Phrases Hub */
+  .diy-shell {
+    padding: clamp(20px, 3.5vw, 32px);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F5 100%);
+  }
+
+  .diy-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+
+  .diy-tab-btn {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-body);
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .diy-tab-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+
+  .code-card {
+    background: var(--surface-warm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+
+  .code-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+
+  .prompt-code-box {
+    margin: 0;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-body);
+  }
+
+  .muse-referral-banner {
+    margin-top: 16px;
+    padding: 16px 20px;
+    background: var(--surface-blush);
+    border: 1px solid #ECD3D0;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .muse-referral-banner strong {
+    display: block;
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .muse-referral-banner span {
+    font-size: 14px;
+    color: var(--ink-body);
+  }
+
+  .muse-referral-banner code {
+    background: var(--surface);
+    color: var(--blush-ink);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+
+  .styles-block {
+    margin-bottom: 18px;
+  }
+
+  .styles-label {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .style-chips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .style-chip {
+    text-align: left;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .style-chip:hover,
+  .style-chip.active {
+    border-color: var(--sage);
+    background: var(--surface-sage);
+  }
+
+  .style-chip strong {
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+
+  .style-chip code {
+    font-size: 12px;
+    color: var(--muted);
+    word-break: break-word;
+  }
+
+  .chip-action {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sage);
+    margin-top: 2px;
+  }
+
+  .privacy-mini-note {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--blush-ink);
+  }
+
+  .phrases-intro {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--ink-body);
+  }
+
+  .phrase-groups {
+    display: grid;
+    gap: 14px;
+  }
+
+  .phrase-group-card {
+    background: var(--surface-warm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+  }
+
+  .phrase-group-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .phrase-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .phrase-pill {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .phrase-pill:hover {
+    border-color: var(--sage);
+    background: var(--surface-sage);
+    transform: translateY(-1px);
+  }
+
+  .just-copied {
+    background: var(--sage) !important;
+    border-color: var(--sage) !important;
+    color: #fff !important;
+  }
+
+  /* Tutorial & Footer CTA */
   .howto-card {
     padding: 28px;
-    margin-bottom: 32px;
   }
 
   .howto-step {
@@ -658,26 +1653,33 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     color: var(--muted);
   }
 
-  .bottom-funnel {
-    margin-bottom: 24px;
-  }
-
-  .teaser-card {
+  .social-footer-cta {
+    margin-top: 32px;
+    margin-bottom: 20px;
+    padding: 26px 28px;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
   }
 
-  .teaser-card h3 {
-    margin: 2px 0 0;
+  .social-footer-cta h3 {
+    margin: 8px 0 6px;
     font-size: 20px;
     color: var(--ink);
   }
 
-  .teaser-card p {
-    margin: 0 0 8px;
-    font-size: 14.5px;
-    flex: 1;
+  .social-footer-cta p {
+    margin: 0;
+    font-size: 14px;
+    max-width: 520px;
+  }
+
+  .social-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .ai-disclosure {
@@ -686,10 +1688,25 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     color: var(--muted);
   }
 
-  @media (max-width: 820px) {
-    .sticker-hero {
+  @media (max-width: 860px) {
+    .fortune-widget {
       grid-template-columns: 1fr;
-      padding: 22px;
+      padding: 20px;
+    }
+
+    .style-chips-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fortune-result-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .fortune-result-actions {
+      justify-content: center;
     }
   }
 </style>
