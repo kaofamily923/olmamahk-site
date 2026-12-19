@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
 """
-Builds transparent PNGs, Hong Kong Cantonese neural M4A voiceovers (Microsoft zh-HK-HiuMaanNeural),
+Builds transparent 512x512 PNGs, native Hong Kong Cantonese M4A voiceovers (macOS Sinji zh_HK),
 3-second square WhatsApp talking MP4 clips, and a refreshed 12-sticker ZIP pack for Tofu-07..12.
 """
-import asyncio
-import os
 import subprocess
 import zipfile
 from collections import deque
 from pathlib import Path
 from PIL import Image
-import edge_tts
 
 BASE = Path("public/stickers/winter")
 RAW_DIR = BASE / "Raw"
@@ -28,7 +25,16 @@ STICKERS = [
     ("12", "冬至大過年，唔理咁多，食咗先算！"),
 ]
 
-VOICE = "zh-HK-HiuMaanNeural"
+
+def detect_cantonese_voice() -> str:
+    """Find Apple's native Hong Kong Cantonese voice (Sinji / zh_HK) on macOS."""
+    res = subprocess.run(["say", "-v", "?"], capture_output=True, text=True, check=True)
+    for line in res.stdout.splitlines():
+        if "zh_HK" in line or "Sinji" in line:
+            voice_name = line.split()[0].strip()
+            print(f"[tts] Selected macOS Hong Kong Cantonese voice: {voice_name} ({line.strip()})")
+            return voice_name
+    raise RuntimeError("No zh_HK Cantonese voice found in `say -v ?`")
 
 
 def make_transparent_png(src_jpg: Path, dst_png: Path):
@@ -42,17 +48,16 @@ def make_transparent_png(src_jpg: Path, dst_png: Path):
     def is_bg_white(r, g, b):
         return r >= 242 and g >= 242 and b >= 242
 
-    # Seed from all 4 border edges so inner white fur & white die-cut border stay 100% intact
     for x in range(w):
         for y in (0, h - 1):
-            r, g, b, a = px[x, y]
+            r, g, b, _ = px[x, y]
             if is_bg_white(r, g, b):
                 visited[x][y] = True
                 q.append((x, y))
     for y in range(h):
         for x in (0, w - 1):
             if not visited[x][y]:
-                r, g, b, a = px[x, y]
+                r, g, b, _ = px[x, y]
                 if is_bg_white(r, g, b):
                     visited[x][y] = True
                     q.append((x, y))
@@ -62,7 +67,7 @@ def make_transparent_png(src_jpg: Path, dst_png: Path):
         px[cx, cy] = (255, 255, 255, 0)
         for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
             if 0 <= nx < w and 0 <= ny < h and not visited[nx][ny]:
-                r, g, b, a = px[nx, ny]
+                r, g, b, _ = px[nx, ny]
                 if is_bg_white(r, g, b):
                     visited[nx][ny] = True
                     q.append((nx, ny))
@@ -70,28 +75,30 @@ def make_transparent_png(src_jpg: Path, dst_png: Path):
     img.save(dst_png, "PNG", optimize=True)
 
 
-async def generate_cantonese_audio(sid: str, spoken_text: str):
-    tmp_mp3 = AUDIO_DIR / f"Tofu-{sid}.tmp.mp3"
+def generate_cantonese_audio(voice: str, sid: str, spoken_text: str) -> Path:
+    tmp_aiff = AUDIO_DIR / f"Tofu-{sid}.tmp.aiff"
     out_m4a = AUDIO_DIR / f"Tofu-{sid}.m4a"
-    comm = edge_tts.Communicate(spoken_text, voice=VOICE, rate="+6%", pitch="+6Hz")
-    await comm.save(str(tmp_mp3))
-
+    subprocess.run(
+        ["say", "-v", voice, "-r", "190", "-o", str(tmp_aiff), spoken_text],
+        check=True,
+    )
+    # Encode clean AAC M4A with gentle cheerful normalization
     subprocess.run(
         [
             "ffmpeg", "-y",
-            "-i", str(tmp_mp3),
+            "-i", str(tmp_aiff),
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             "-c:a", "aac", "-b:a", "96k", "-ar", "44100", "-ac", "1",
             str(out_m4a),
         ],
         check=True,
     )
-    tmp_mp3.unlink(missing_ok=True)
+    tmp_aiff.unlink(missing_ok=True)
     return out_m4a
 
 
 def create_talking_mp4(png_path: Path, m4a_path: Path, out_mp4: Path):
     """Compose a WhatsApp-friendly 512x512 warm-cream talking sticker MP4 with gentle playful bounce."""
-    # Probe audio duration and pad slightly (minimum 2.6s, max 5.0s)
     probe = subprocess.run(
         [
             "ffprobe", "-v", "error",
@@ -105,7 +112,6 @@ def create_talking_mp4(png_path: Path, m4a_path: Path, out_mp4: Path):
     )
     dur = max(2.6, min(5.0, float(probe.stdout.strip()) + 0.45))
 
-    # Composite transparent sticker on warm cream (#FAF8F4) with gentle vertical bounce
     filter_complex = (
         f"color=c=0xFAF8F4:s=512x512:r=24:d={dur:.2f}[bg];"
         "[1:v]scale=456:456:force_original_aspect_ratio=decrease[fg];"
@@ -143,10 +149,12 @@ def rebuild_zip():
             zf.write(readme, "README.txt")
 
 
-async def main():
+def main():
     PNG_DIR.mkdir(parents=True, exist_ok=True)
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     CLIPS_DIR.mkdir(parents=True, exist_ok=True)
+
+    voice = detect_cantonese_voice()
 
     for sid, line in STICKERS:
         raw_jpg = RAW_DIR / f"Tofu-{sid}.jpg"
@@ -154,13 +162,16 @@ async def main():
         dst_mp4 = CLIPS_DIR / f"Tofu-{sid}.mp4"
         print(f"[build] Processing Tofu-{sid}: {line}")
         make_transparent_png(raw_jpg, dst_png)
-        m4a_path = await generate_cantonese_audio(sid, line)
+        m4a_path = generate_cantonese_audio(voice, sid, line)
         create_talking_mp4(dst_png, m4a_path, dst_mp4)
-        print(f"[build] Done Tofu-{sid} -> {dst_png.stat().st_size}B PNG, {m4a_path.stat().st_size}B M4A, {dst_mp4.stat().st_size}B MP4")
+        print(
+            f"[build] Done Tofu-{sid} -> "
+            f"{dst_png.stat().st_size}B PNG, {m4a_path.stat().st_size}B M4A, {dst_mp4.stat().st_size}B MP4"
+        )
 
     rebuild_zip()
     print(f"[build] Rebuilt 12-sticker ZIP: {ZIP_PATH} ({ZIP_PATH.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

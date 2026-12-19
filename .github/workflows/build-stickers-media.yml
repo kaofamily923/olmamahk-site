@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build-stickers:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,10 +18,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install edge-tts and Pillow
-        run: pip install --no-cache-dir edge-tts pillow
+      - name: Install Pillow and ffmpeg
+        run: |
+          pip install --no-cache-dir pillow
+          command -v ffmpeg || brew install ffmpeg
 
-      - name: Generate transparent PNGs, Cantonese M4A voiceovers, MP4 clips, and 12-pack ZIP
+      - name: Generate transparent PNGs, macOS zh_HK Cantonese M4As, MP4 clips, and 12-pack ZIP
         run: python3 scripts/build-stickers-media.py
 
       - name: Commit generated sticker media to main (triggers Cloudflare deploy)
