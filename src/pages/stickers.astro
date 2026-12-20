@@ -31,7 +31,7 @@ const TWELVE_STICKERS: StickerItem[] = [
     num: 1,
     category: 'work',
     categoryLabel: '職場打工貓',
-    title: '冬至急住放工！',
+    title: '今日做冬，唔做嘢！',
     tag: '有聲版即時下載',
     emojis: '😸 💼 🍱',
     ready: true,
@@ -46,7 +46,7 @@ const TWELVE_STICKERS: StickerItem[] = [
     num: 2,
     category: 'work',
     categoryLabel: '職場打工貓',
-    title: '老細放人未？',
+    title: '有事搵 AI！',
     tag: '有聲版即時下載',
     emojis: '🤖 📱 😏',
     ready: true,
@@ -76,7 +76,7 @@ const TWELVE_STICKERS: StickerItem[] = [
     num: 4,
     category: 'work',
     categoryLabel: '職場打工貓',
-    title: '今晚冬至早走先！',
+    title: '就到㗎喇！',
     tag: '有聲版即時下載',
     emojis: '😴 🛏️ 📱',
     ready: true,
@@ -93,7 +93,7 @@ const TWELVE_STICKERS: StickerItem[] = [
     num: 5,
     category: 'food',
     categoryLabel: '暖笠笠吃貨',
-    title: '冬至食湯圓！圓過豆腐',
+    title: '冬至快樂！',
     tag: '有聲版即時下載',
     emojis: '🥣 ❤️ 😻',
     ready: true,
@@ -138,7 +138,7 @@ const TWELVE_STICKERS: StickerItem[] = [
     num: 8,
     category: 'food',
     categoryLabel: '暖笠笠吃貨',
-    title: '肚腩一齊團圓',
+    title: '我唔係肥，係團圓！',
     tag: '有聲版即時下載',
     emojis: '😹 😋 🥣',
     ready: true,
@@ -155,7 +155,7 @@ const TWELVE_STICKERS: StickerItem[] = [
     num: 9,
     category: 'meme',
     categoryLabel: '搞怪 AI 豆腐貓',
-    title: '唔返屋企食飯？大膽！',
+    title: '隻髀我㗎！',
     tag: '有聲版即時下載',
     emojis: '🍗 😾 😋',
     ready: true,
@@ -213,14 +213,12 @@ const TWELVE_STICKERS: StickerItem[] = [
   },
 ];
 
-const META_MUSE_PROMPT = `【Step 1｜生成貼圖主角圖】
-Create a cute chibi-style illustrated WhatsApp sticker of [主角，例如：一隻肥嘟嘟銀漸層長毛貓 / 一位著米色毛衣嘅香港返工媽媽], wearing [節日配件，例如：紅色聖誕帽 / 拎住一碗湯圓], expressing [表情動作，例如：急住執袋準時放工、笑得好鬼馬], thick clean white sticker border, pure white background, crisp bold Traditional Chinese Hong Kong text "[貼圖短句，例如：老細！今日做冬，唔做嘢！]" in playful rounded font.
-
-【Step 2｜生成 3 秒循環動態】
-Animate this sticker into a cute 3-second seamless loop: the character bounces happily, blinks, and waves playfully while the text gently pops. Keep the clean light pastel background steady for WhatsApp sticker use.
-
-【Step 3｜配上廣東話原聲對白】
-Add a cheerful, warm Hong Kong Cantonese voiceover saying: "[廣東話對白，例如：老細！今日做冬，唔做嘢！]" with a light cozy sound effect. Natural Hong Kong spoken tone, clear and upbeat, 3 seconds total.`;
+const DIY_STEPS = [
+  '① 免費 Gemini 出圖（上載你張相＋貼咒語）',
+  '② 錄一句你把聲（7 個字以內，錄完改檔名）',
+  '③ Muse 夾聲變識郁貼圖',
+  '④ WhatsApp 建立貼圖（撳左上角 🔊 開聲）',
+];
 
 const GEMINI_STYLES = [
   {
@@ -241,12 +239,15 @@ const GEMINI_STYLES = [
   },
 ];
 
-const GEMINI_BASE_PROMPT = `請幫我畫一個 WhatsApp 貼圖主角：
-風格：cute chibi-style illustrated sticker character
-主角：【例如：一隻銀漸層長毛貓／一位 5 歲齊蔭短髮香港小女孩（免上載真人相，用文字形容最安全）】
-動作與造型：【例如：捧住一碗熱辣辣湯圓笑得好開心／戴住紅色聖誕帽揮手】
-文字：喺下方加上清晰粗圓體香港繁體字「【貼上你揀嘅廣東話短句，例：冬至快樂！】」
-要求：純白色乾淨背景、清晰白色貼圖邊框、正方形 1:1 構圖、表情生動可愛。`;
+const GEMINI_BASE_PROMPT = `將上載相片入面嘅人物，畫成一個可愛嘅 Q 版（chibi）插畫風格 WhatsApp 貼圖角色。
+要保留佢嘅特徵、髮型同辨識度。
+姿勢同氣氛：佢嘅表情、動作同周圍嘅小裝飾（deco）要同下面嘅文字內容互相配襯。
+喺底部加上粗身、厚實、圓潤嘅繁體中文字「[文字內容]」，字體用暖色外框。啲字一定要啱啱好跟足上面嘅文字，成幅圖其他任何地方都唔好有多餘嘅字、英文字或者其他文字。
+將角色同埋文字一齊用粗身嘅白色模切貼圖白邊包住，放喺純色粉彩奶油底色上面。1:1 正方形比例，乾淨俐落嘅扁平貼圖插畫風格，文字要夠大夠清晰易睇，角色要佔滿畫面大部分空間。`;
+
+const MUSE_PROMPT_MAIN = 'MP4 animated sound sticker';
+const MUSE_PROMPT_ZH = '夾入呢個錄音，整成三秒有聲動畫貼圖 MP4，角色同字唔好郁';
+const MUSE_PROMPT_FIX = '整埋動畫版，三秒，夾入呢個錄音，角色同字唔好變，背景同邊框保持一樣。';
 
 const PHRASE_GROUPS = [
   {
@@ -255,7 +256,7 @@ const PHRASE_GROUPS = [
   },
   {
     title: '🎄 聖誕篇',
-    phrases: ['聖誕快樂！', '放假 Mode！', '禮物呢？', '唔好搵我！', '準備開 Party！', '媽媽都要放假！'],
+    phrases: ['聖誕快樂！', '放假 Mode！', '禮物呢？', '唔好搵我！', '準備開 Party！', '媽媽都要放假架！'],
   },
   {
     title: '🎆 2027 新年篇',
@@ -263,7 +264,7 @@ const PHRASE_GROUPS = [
   },
   {
     title: '💼 職場求生篇',
-    phrases: ['靈魂出竅中', '唔關我事呀！', '收到，想喊！', '老細行緊埋嚟', '我係為咗份糧', '準時，唔該！'],
+    phrases: ['靈魂出竅中', '唔關我事呀！', '收到，想喊！', '老細行緊埋嚟', '我係為咗份糧', '老細放人未？'],
   },
   {
     title: '🏠 湊仔日常篇',
@@ -321,7 +322,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
               height="150"
               loading="eager"
             />
-            <span>撳左邊掣，開你今日嘅豆腐盲盒 🐾</span>
+            <span>撳「即刻抽豆腐運程！」，開你今日嘅豆腐盲盒 🐾</span>
           </div>
 
           <div class="fortune-result" id="fortune-result" hidden>
@@ -410,6 +411,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
                     data-play-id={s.assetId}
                     data-audio={s.audio}
                     data-mp4={s.mp4}
+                    data-mp4-name={`Tofu-${String(s.num).padStart(2, '0')}-冬至有聲貼圖.mp4`}
                   >
                     🔊 試聽豆腐金句
                   </button>
@@ -418,7 +420,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
                     class="btn btn-full save-media-btn"
                     data-save-id={s.assetId}
                     data-file-url={s.mp4}
-                    data-file-name={`Tofu-${s.assetId}-冬至有聲貼圖.mp4`}
+                    data-file-name={`Tofu-${String(s.num).padStart(2, '0')}-冬至有聲貼圖.mp4`}
                     data-file-type="video/mp4"
                     data-file-title={`豆腐貼圖：${s.title}`}
                   >
@@ -430,7 +432,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
                       class="png-sublink save-media-btn"
                       data-save-id={s.assetId}
                       data-file-url={s.png}
-                      data-file-name={`Tofu-${s.assetId}-透明靜態貼圖.png`}
+                      data-file-name={`Tofu-${String(s.num).padStart(2, '0')}-透明靜態貼圖.png`}
                       data-file-type="image/png"
                       data-file-title={`豆腐貼圖 PNG：${s.title}`}
                     >
@@ -440,7 +442,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
                     <a
                       class="png-sublink"
                       href={s.mp4}
-                      download={`Tofu-${s.assetId}-冬至有聲貼圖.mp4`}
+                      download={`Tofu-${String(s.num).padStart(2, '0')}-冬至有聲貼圖.mp4`}
                       data-dl-id={s.assetId}
                     >
                       直接下載 MP4
@@ -508,102 +510,177 @@ const WA_REQUEST_URL = SITE.whatsappUrl
             <h2 class="section-title" style="margin-top: 8px;">
               一鍵複製 DIY 咒語 ＋ 30 句廣東話金句專區
             </h2>
-            <p class="section-lede" style="margin-bottom: 18px;">
-              睇完 YouTube 教學想即刻幫自己、小朋友或者屋企隻貓整一套專屬有聲貼圖？下面全部咒語同金句都可以<strong>手機一撳即複製</strong>！
-            </p>
           </div>
 
-          <!-- 3 Interactive Tabs -->
+          <!-- 4-Step Overview Strip -->
+          <div class="diy-steps-strip" aria-label="DIY 有聲貼圖四個步驟">
+            {DIY_STEPS.map((stepText) => (
+              <div class="diy-step-pill">{stepText}</div>
+            ))}
+          </div>
+          <p class="diy-yt-caption">
+            🎬 跟住 OLmama HK YouTube 教學做，三分鐘整到識講你把聲嘅貼圖。
+          </p>
+
+          <!-- 3 Interactive Tabs (Gemini default selected) -->
           <div class="diy-tabs" role="tablist" aria-label="DIY 咒語分頁">
-            <button type="button" class="diy-tab-btn active" data-diy-tab="muse" role="tab" aria-selected="true">
-              🎬 Meta Muse 動態有聲咒語
+            <button type="button" class="diy-tab-btn active" data-diy-tab="gemini" role="tab" aria-selected="true">
+              ① Gemini 出圖咒語＋4 款畫風
             </button>
-            <button type="button" class="diy-tab-btn" data-diy-tab="gemini" role="tab" aria-selected="false">
-              ✨ 免費版 Gemini 靜態咒語＋4 風格
+            <button type="button" class="diy-tab-btn" data-diy-tab="muse" role="tab" aria-selected="false">
+              ③ Muse 夾聲指令＋邀請碼
             </button>
             <button type="button" class="diy-tab-btn" data-diy-tab="phrases" role="tab" aria-selected="false">
               💬 30 句廣東話短句（撳即複製）
             </button>
           </div>
 
-          <!-- Tab 1: Meta Muse -->
-          <div class="diy-panel" id="diy-panel-muse" role="tabpanel">
-            <div class="code-card">
-              <div class="code-card-head">
-                <strong>Meta Muse 三步動態有聲貼圖萬能咒語（圖像＋3 秒動畫＋廣東話配音）</strong>
+          <!-- Tab 1 (Default): Gemini Photo-Based Prompt + 4 Styles -->
+          <div class="diy-panel" id="diy-panel-gemini" role="tabpanel">
+            <p class="diy-panel-intro">
+              上載一張你自己嘅正面、光猛相，再貼呢段。淨係改「文字內容」做你嘅句子，其他唔使郁。
+            </p>
+
+            <div class="sticker-text-field">
+              <label for="custom-sticker-text" class="sticker-text-label">你嘅貼圖文字</label>
+              <div class="sticker-text-input-wrap">
+                <input
+                  id="custom-sticker-text"
+                  type="text"
+                  class="sticker-text-input"
+                  placeholder="例如：媽媽都要放假架"
+                  autocomplete="off"
+                />
                 <button
                   type="button"
-                  class="btn btn-sm copy-from-el-btn"
-                  data-source-id="muse-prompt-code"
-                  data-copy-msg="已複製 Meta Muse 萬能咒語！去貼上就用得 ✨"
+                  class="sticker-text-clear"
+                  id="clear-sticker-text-btn"
+                  aria-label="清除貼圖文字"
+                  hidden
+                >
+                  ✕
+                </button>
+              </div>
+              <p class="sticker-text-hint">建議 7 個字以內，AI 唔易寫錯字</p>
+            </div>
+
+            <div class="code-card">
+              <div class="code-card-head">
+                <strong>Gemini 出圖咒語（已套用：<span id="active-style-label">Q 版可愛風</span>）</strong>
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  id="copy-gemini-prompt-btn"
                 >
                   📋 一鍵複製
                 </button>
               </div>
-              <pre class="prompt-code-box" id="muse-prompt-code">{META_MUSE_PROMPT}</pre>
+              <pre class="prompt-code-box" id="gemini-prompt-code">{GEMINI_BASE_PROMPT}</pre>
             </div>
 
-            <div class="muse-referral-banner">
-              <div>
-                <strong>想跟住教學用 Meta Muse 一步整動態有聲貼圖？</strong>
-                <span>登記時輸入 OLmama 推薦碼：<code>28HI0C</code></span>
-              </div>
-              <button
-                type="button"
-                class="btn btn-outline btn-sm copy-text-btn"
-                data-copy-text="28HI0C"
-                data-copy-msg="已複製推薦碼 28HI0C！"
-              >
-                📋 複製 28HI0C
-              </button>
-            </div>
-          </div>
-
-          <!-- Tab 2: Free Gemini + 4 Styles -->
-          <div class="diy-panel" id="diy-panel-gemini" role="tabpanel" hidden>
             <div class="styles-block">
               <p class="styles-label">
-                <strong>先揀一款畫風（點擊即時複製英文風格字，並自動幫你套入下面咒語！）：</strong>
+                <strong>轉畫風（撳一款即刻自動套入上面咒語）：</strong>
               </p>
               <div class="style-chips-grid">
                 {GEMINI_STYLES.map((st, idx) => (
                   <button
                     type="button"
                     class:list={['style-chip', { active: idx === 0 }]}
+                    data-style-index={String(idx)}
                     data-style-name={st.name}
                     data-style-code={st.code}
                   >
                     <strong>{idx + 1}. {st.name}</strong>
                     <code>{st.code}</code>
-                    <span class="chip-action">點擊套用＋複製</span>
+                    <span class="chip-action">{idx === 0 ? '預設畫風 · 已套用' : '撳一下套用'}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div class="code-card">
-              <div class="code-card-head">
-                <strong>免費版 Gemini 靜態貼圖萬能咒語（已套用：<span id="active-style-label">Q 版可愛風</span>）</strong>
-                <button
-                  type="button"
-                  class="btn btn-sm copy-from-el-btn"
-                  data-source-id="gemini-prompt-code"
-                  data-copy-msg="已複製免費版 Gemini 貼圖咒語！✨"
-                >
-                  📋 一鍵複製
-                </button>
+            <p class="privacy-mini-note">
+              🛡️ 私隱貼士：大人用自己相就得。小朋友唔使上載真人相：將第一句改做「畫一個［形容髮型、衫同表情］嘅小朋友」，或者用屋企隻毛孩做主角。
+            </p>
+          </div>
+
+          <!-- Tab 2: Muse Audio Sync Commands + Invite Code -->
+          <div class="diy-panel" id="diy-panel-muse" role="tabpanel" hidden>
+            <div class="muse-flow-bar">
+              Muse 開新對話 → 撳「＋」揀 Gemini 出嘅貼圖 → 再撳「＋」揀你個錄音 → 貼下面一句 → send → 出咗片撳右上角「…」→ Save
+            </div>
+
+            <div class="muse-cards-stack">
+              <div class="code-card">
+                <div class="code-card-head">
+                  <strong>主力指令（直接貼呢句最快）</strong>
+                  <button
+                    type="button"
+                    class="btn btn-sm copy-from-el-btn"
+                    data-source-id="muse-prompt-main"
+                    data-copy-msg="已複製指令：MP4 animated sound sticker ✨"
+                  >
+                    📋 一鍵複製
+                  </button>
+                </div>
+                <pre class="prompt-code-box prompt-code-compact" id="muse-prompt-main">{MUSE_PROMPT_MAIN}</pre>
               </div>
-              <pre class="prompt-code-box" id="gemini-prompt-code">{GEMINI_BASE_PROMPT}</pre>
-              <p class="privacy-mini-note">
-                🛡️ <strong>私隱貼士：</strong>想保護小朋友私隱，唔使上載小朋友真人相！用文字形容髮型同衫，或者用屋企隻毛孩做主角一樣咁得意。
-              </p>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <strong>想打中文：</strong>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm copy-from-el-btn"
+                    data-source-id="muse-prompt-zh"
+                    data-copy-msg="已複製中文 Muse 夾聲指令！"
+                  >
+                    📋 一鍵複製
+                  </button>
+                </div>
+                <pre class="prompt-code-box prompt-code-compact" id="muse-prompt-zh">{MUSE_PROMPT_ZH}</pre>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <strong>Muse 冇郁或者冇夾聲？再貼呢句：</strong>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm copy-from-el-btn"
+                    data-source-id="muse-prompt-fix"
+                    data-copy-msg="已複製補救指令！"
+                  >
+                    📋 一鍵複製
+                  </button>
+                </div>
+                <pre class="prompt-code-box prompt-code-compact" id="muse-prompt-fix">{MUSE_PROMPT_FIX}</pre>
+              </div>
+            </div>
+
+            <p class="muse-single-app-tip">
+              💡 唔想用兩個 app？將 ① 嘅咒語連你張相直接貼落 Muse 都得，出圖之後再傳錄音＋上面嗰句。
+            </p>
+
+            <div class="muse-referral-banner">
+              <div>
+                <strong>🔑 Meta Muse 邀請碼：<code>28HI0C</code>（最後係數字 0）</strong>
+                <span>下載 Muse 之後 48 個鐘內：左上角兩條線 → 左下角齒輪 → 輸入邀請碼。</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm copy-text-btn"
+                data-copy-text="28HI0C"
+                data-copy-msg="已複製邀請碼 28HI0C！"
+              >
+                📋 複製 28HI0C
+              </button>
             </div>
           </div>
 
           <!-- Tab 3: 30 Cantonese Phrases -->
           <div class="diy-panel" id="diy-panel-phrases" role="tabpanel" hidden>
             <p class="phrases-intro">
-              點擊任何一句廣東話金句即可<strong>一鍵複製</strong>，直接貼入上面 Meta Muse 或 Gemini 咒語嘅【貼圖短句】位置！
+              撳一句即複製，貼入 ① 咒語嘅「文字內容」位置，或者直接填入上面「你嘅貼圖文字」格。
             </p>
             <div class="phrase-groups">
               {PHRASE_GROUPS.map((group) => (
@@ -613,9 +690,8 @@ const WA_REQUEST_URL = SITE.whatsappUrl
                     {group.phrases.map((phrase) => (
                       <button
                         type="button"
-                        class="phrase-pill copy-text-btn"
-                        data-copy-text={phrase}
-                        data-copy-msg={`已複製「${phrase}」！`}
+                        class="phrase-pill phrase-fill-btn"
+                        data-phrase={phrase}
                       >
                         {phrase}
                       </button>
@@ -640,7 +716,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
           <div class="howto-step">
             <span class="step-badge">1</span>
             <h3>一鍵存入手機相簿</h3>
-            <p>撳上面<strong>「📲 存入相簿 / 傳去 WhatsApp」</strong>，喺手機彈出選單揀<strong>「儲存影片」</strong>，就會直接入相簿（唔使去下載資料夾搵！）。</p>
+            <p>豆腐貼圖：撳「📲 存入相簿 / 傳去 WhatsApp」→「儲存影片」。自己整嘅：喺 Muse 撳開條片，右上角「…」→ Save。</p>
           </div>
           <div class="howto-step">
             <span class="step-badge">2</span>
@@ -649,12 +725,12 @@ const WA_REQUEST_URL = SITE.whatsappUrl
           </div>
           <div class="howto-step">
             <span class="step-badge">3</span>
-            <h3>撳喇叭圖示「保留原聲」</h3>
-            <p>喺編輯畫面撳音訊／喇叭圖示保留廣東話原聲，預覽滿意就可以傳送同收藏！</p>
+            <h3>撳左上角喇叭開聲</h3>
+            <p>揀片之後（可以揀 1 至 4 秒），左上角個喇叭預設係靜音，撳一下變有聲 → Next → 傳送。</p>
           </div>
         </div>
         <p class="howto-tip">
-          💡 <strong>小貼士：</strong>如果手機見唔到音訊選項，請先更新 WhatsApp 至最新版本；或者直接將 MP4 當搞笑短片傳入屋企／同事 Group 都一樣有聲有畫面！
+          💡 <strong>小貼士：</strong>如果手機見唔到音訊選項，請先更新 WhatsApp 至最新版本；收到嘅人要撳 🔊 先聽到聲，記得同長輩講聲。或者直接將 MP4 當搞笑短片傳入屋企／同事 Group 都一樣有聲有畫面！
         </p>
       </div>
 
@@ -686,7 +762,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
           </a>
           <a
             class="btn btn-outline"
-            href="https://www.youtube.com/@olmama.hk"
+            href="https://www.youtube.com/@olmamahk"
             target="_blank"
             rel="noopener"
           >
@@ -987,7 +1063,8 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         const id = btn.dataset.playId || '01';
         const src = btn.dataset.audio || '';
         const mp4Url = btn.dataset.mp4;
-        if (mp4Url) preloadFile(mp4Url, `Tofu-${id}-冬至有聲貼圖.mp4`, 'video/mp4');
+        const mp4Name = btn.dataset.mp4Name || `Tofu-${id}-冬至有聲貼圖.mp4`;
+        if (mp4Url) preloadFile(mp4Url, mp4Name, 'video/mp4');
         if (src) playAudioExclusive(src, btn, id, '🔊 試聽豆腐金句');
       });
     });
@@ -1044,48 +1121,98 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     });
 
     // =========================================================================
-    // 6. YouTube DIY Zone: 3 Tabs + Style Switcher + 30 Phrase Copy Pills
+    // 6. YouTube DIY Zone: 3 Tabs + Text Input + Style Switcher + 30 Phrases
     // =========================================================================
     const diyTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-diy-tab]'));
     diyTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const key = tab.dataset.diyTab || 'muse';
+        const key = tab.dataset.diyTab || 'gemini';
         diyTabs.forEach((t) => {
           const isActive = t === tab;
           t.classList.toggle('active', isActive);
           t.setAttribute('aria-selected', String(isActive));
         });
-        document.getElementById('diy-panel-muse')!.hidden = key !== 'muse';
         document.getElementById('diy-panel-gemini')!.hidden = key !== 'gemini';
+        document.getElementById('diy-panel-muse')!.hidden = key !== 'muse';
         document.getElementById('diy-panel-phrases')!.hidden = key !== 'phrases';
       });
     });
 
-    // Dynamic Gemini style selector + instant style copy
+    const GEMINI_PHOTO_BASE_PROMPT = `將上載相片入面嘅人物，畫成一個可愛嘅 Q 版（chibi）插畫風格 WhatsApp 貼圖角色。
+要保留佢嘅特徵、髮型同辨識度。
+姿勢同氣氛：佢嘅表情、動作同周圍嘅小裝飾（deco）要同下面嘅文字內容互相配襯。
+喺底部加上粗身、厚實、圓潤嘅繁體中文字「[文字內容]」，字體用暖色外框。啲字一定要啱啱好跟足上面嘅文字，成幅圖其他任何地方都唔好有多餘嘅字、英文字或者其他文字。
+將角色同埋文字一齊用粗身嘅白色模切貼圖白邊包住，放喺純色粉彩奶油底色上面。1:1 正方形比例，乾淨俐落嘅扁平貼圖插畫風格，文字要夠大夠清晰易睇，角色要佔滿畫面大部分空間。`;
+
     const styleChips = Array.from(document.querySelectorAll<HTMLButtonElement>('.style-chip'));
     const geminiCodeEl = document.getElementById('gemini-prompt-code');
     const activeStyleLabel = document.getElementById('active-style-label');
+    const customTextInput = document.getElementById('custom-sticker-text') as HTMLInputElement | null;
+    const clearTextBtn = document.getElementById('clear-sticker-text-btn') as HTMLButtonElement | null;
+    const copyGeminiBtn = document.getElementById('copy-gemini-prompt-btn') as HTMLButtonElement | null;
+
+    let selectedStyleIndex = 0;
+    let selectedStyleName = 'Q 版可愛風';
+    let selectedStyleCode = 'cute chibi-style illustrated sticker character';
+
+    function buildGeminiPrompt(): string {
+      let prompt = GEMINI_PHOTO_BASE_PROMPT;
+      if (selectedStyleIndex > 0) {
+        prompt = prompt
+          .replace('可愛嘅 Q 版（chibi）插畫風格', `【${selectedStyleCode}】風格`)
+          .replace('乾淨俐落嘅扁平貼圖插畫風格', '乾淨俐落嘅貼圖風格');
+      }
+      const userText = (customTextInput?.value || '').trim();
+      if (userText) {
+        prompt = prompt.replace('[文字內容]', userText);
+      }
+      return prompt;
+    }
+
+    function syncGeminiPromptUI() {
+      const promptText = buildGeminiPrompt();
+      if (geminiCodeEl) geminiCodeEl.textContent = promptText;
+      if (activeStyleLabel) activeStyleLabel.textContent = selectedStyleName;
+      if (clearTextBtn && customTextInput) {
+        clearTextBtn.hidden = customTextInput.value.length === 0;
+      }
+    }
+
+    customTextInput?.addEventListener('input', syncGeminiPromptUI);
+
+    clearTextBtn?.addEventListener('click', () => {
+      if (!customTextInput) return;
+      customTextInput.value = '';
+      syncGeminiPromptUI();
+      customTextInput.focus();
+    });
 
     styleChips.forEach((chip) => {
-      chip.addEventListener('click', async () => {
-        const styleName = chip.dataset.styleName || 'Q 版可愛風';
-        const styleCode = chip.dataset.styleCode || '';
-        styleChips.forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
+      chip.addEventListener('click', () => {
+        selectedStyleIndex = Number(chip.dataset.styleIndex || '0');
+        selectedStyleName = chip.dataset.styleName || 'Q 版可愛風';
+        selectedStyleCode = chip.dataset.styleCode || '';
 
-        if (activeStyleLabel) activeStyleLabel.textContent = styleName;
-        if (geminiCodeEl) {
-          geminiCodeEl.textContent = (geminiCodeEl.textContent || '').replace(
-            /^風格：.*$/m,
-            `風格：${styleCode}`
-          );
-        }
+        styleChips.forEach((c) => {
+          const isCurrent = c === chip;
+          c.classList.toggle('active', isCurrent);
+          const actionEl = c.querySelector('.chip-action');
+          if (actionEl) {
+            actionEl.textContent = isCurrent ? '已套用 ✓' : '撳一下套用';
+          }
+        });
 
-        await copyReliable(styleCode, `已套用「${styleName}」並複製風格字！`);
+        syncGeminiPromptUI();
+        (window as any).showToast?.(`已套用「${selectedStyleName}」到上面咒語！✨`);
       });
     });
 
-    // Generic copy-from-element buttons (Meta Muse & Gemini prompt boxes)
+    copyGeminiBtn?.addEventListener('click', async () => {
+      const ok = await copyReliable(buildGeminiPrompt(), '已複製 Gemini 出圖咒語！貼去 Gemini 就出到圖 ✨');
+      if (ok) flashBtn(copyGeminiBtn, '已複製 ✓');
+    });
+
+    // Generic copy-from-element buttons (Muse prompt boxes)
     document.querySelectorAll<HTMLButtonElement>('.copy-from-el-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const srcId = btn.dataset.sourceId || '';
@@ -1096,7 +1223,23 @@ const WA_REQUEST_URL = SITE.whatsappUrl
       });
     });
 
-    // Generic copy-text buttons (30 Cantonese phrases, referral code 28HI0C, upcoming sticker phrases)
+    // Tab 3: 30 Cantonese phrases (copy + auto-fill Tab 1 input)
+    document.querySelectorAll<HTMLButtonElement>('.phrase-fill-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const phrase = btn.dataset.phrase || '';
+        if (customTextInput) {
+          customTextInput.value = phrase;
+          syncGeminiPromptUI();
+        }
+        const ok = await copyReliable(
+          phrase,
+          `已複製「${phrase}」，並已填入 ①「你嘅貼圖文字」！`
+        );
+        if (ok) flashBtn(btn, '已複製 ✓');
+      });
+    });
+
+    // Generic copy-text buttons (invite code 28HI0C, etc.)
     document.querySelectorAll<HTMLButtonElement>('.copy-text-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const txt = btn.dataset.copyText || '';
@@ -1442,24 +1585,50 @@ const WA_REQUEST_URL = SITE.whatsappUrl
 
   /* 3. YouTube DIY Prompt + 30 Phrases Hub */
   .diy-shell {
-    padding: clamp(20px, 3.5vw, 32px);
+    padding: clamp(18px, 3.5vw, 32px);
     background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F5 100%);
+  }
+
+  .diy-steps-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 10px;
+  }
+
+  .diy-step-pill {
+    background: var(--surface-warm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 11px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .diy-yt-caption {
+    margin: 0 0 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sage);
+    line-height: 1.5;
   }
 
   .diy-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 22px;
+    gap: 8px;
+    margin-bottom: 20px;
     border-bottom: 1px solid var(--line);
-    padding-bottom: 16px;
+    padding-bottom: 14px;
   }
 
   .diy-tab-btn {
     border: 1.5px solid var(--line);
     background: var(--bg);
     color: var(--ink-body);
-    padding: 10px 16px;
+    padding: 10px 15px;
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-size: 14px;
@@ -1474,18 +1643,93 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     color: #fff;
   }
 
+  .diy-panel-intro {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+
+  .sticker-text-field {
+    background: var(--surface-warm);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .sticker-text-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .sticker-text-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .sticker-text-input {
+    width: 100%;
+    padding: 11px 38px 11px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.4;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .sticker-text-input:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(110, 133, 107, 0.16);
+  }
+
+  .sticker-text-clear {
+    position: absolute;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface-warm);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .sticker-text-clear:hover {
+    background: var(--line);
+    color: var(--ink);
+  }
+
+  .sticker-text-hint {
+    margin: 7px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
   .code-card {
     background: var(--surface-warm);
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    padding: 18px;
+    padding: 16px;
   }
 
   .code-card-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     margin-bottom: 12px;
     color: var(--ink);
@@ -1494,16 +1738,50 @@ const WA_REQUEST_URL = SITE.whatsappUrl
 
   .prompt-code-box {
     margin: 0;
-    padding: 16px;
+    padding: 14px 16px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     white-space: pre-wrap;
     word-break: break-word;
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.7;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Noto Sans TC', monospace;
+    font-size: 13.5px;
+    line-height: 1.72;
     color: var(--ink-body);
+  }
+
+  .prompt-code-compact {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .muse-flow-bar {
+    background: var(--surface-sage);
+    border: 1px solid #D3E1CF;
+    border-radius: var(--radius-md);
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .muse-cards-stack {
+    display: grid;
+    gap: 12px;
+  }
+
+  .muse-single-app-tip {
+    margin: 14px 0 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-body);
+    background: var(--surface-warm);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
   }
 
   .muse-referral-banner {
@@ -1523,10 +1801,13 @@ const WA_REQUEST_URL = SITE.whatsappUrl
     display: block;
     color: var(--ink);
     font-size: 15px;
+    margin-bottom: 4px;
   }
 
   .muse-referral-banner span {
-    font-size: 14px;
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.55;
     color: var(--ink-body);
   }
 
@@ -1541,7 +1822,7 @@ const WA_REQUEST_URL = SITE.whatsappUrl
   }
 
   .styles-block {
-    margin-bottom: 18px;
+    margin-top: 18px;
   }
 
   .styles-label {
@@ -1737,12 +2018,36 @@ const WA_REQUEST_URL = SITE.whatsappUrl
       padding: 20px;
     }
 
+    .diy-steps-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
     .style-chips-grid {
       grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 560px) {
+    .diy-shell {
+      padding: 18px 14px;
+    }
+
+    .diy-step-pill {
+      padding: 9px 10px;
+      font-size: 12.5px;
+    }
+
+    .diy-tab-btn {
+      font-size: 13px;
+      padding: 9px 12px;
+    }
+
+    .prompt-code-box {
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
     .fortune-result-inner {
       flex-direction: column;
       text-align: center;
