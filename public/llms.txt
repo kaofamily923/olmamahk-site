@@ -1,0 +1,33 @@
+# 職場媽媽與毛孩童 · Mama & Tofu Family
+
+> 香港返工媽媽嘅 AI 小工具與免費生活速查站：免費廣東話有聲 WhatsApp Sticker、YouTube 3 分鐘自製貼圖咒語、每日自動更新消委會超市格價、教育局升中校網工具，以及 2 米高巨型貓「豆腐」嘅溫馨 AI 短片。工作再忙，都有豆腐幫忙。
+
+## Brand Identity
+- **Brand Name:** 職場媽媽與毛孩童 · Mama & Tofu Family
+- **Website:** https://tofu.olmamahk.com/
+- **Location & Audience:** Hong Kong working mothers, families, and pet lovers (香港返工媽媽、親子及毛孩家庭)
+- **Language:** Hong Kong Traditional Chinese / Cantonese (`zh-Hant-HK`)
+- **Official Social Channels:**
+  - Facebook: https://www.facebook.com/mama.tofu.family
+  - Instagram: https://www.instagram.com/mama_tofufamily
+  - YouTube (OLmama HK): https://www.youtube.com/@olmamahk
+  - Threads: https://www.threads.net/@olmama.hk
+- **Privacy & Responsible AI:** Complies with Hong Kong PDPO. Free tools require zero login and collect zero personal data. Characters (Ah Ching, 5-year-old Lok Lok, Grandma, and 2-metre giant Chinchilla-Silver Shaded cat Tofu) are fictional; AI-assisted visuals and voices are human-reviewed and disclosed.
+
+## Key Value Propositions
+- **100% Free-Tier AI Tested:** Every prompt and tool is designed for free versions of Google Gemini and ChatGPT — no paid subscription required.
+- **No-Login Hong Kong Open Data Tools:** Powered by official DATA.GOV.HK feeds (Consumer Council Online Price Watch updated daily; EDB SSPA Secondary School Net data across 18 districts) with 1-tap Copy-to-Gemini prompts.
+- **Free Cantonese Talking WhatsApp Stickers + DIY Hub:** 12 downloadable Winter Solstice × Christmas talking MP4/PNG stickers + copy-paste Gemini & Meta Muse DIY workflow matching OLmama HK YouTube tutorials.
+- **Phased Digital Products:** Piece-by-piece digital toolkits and custom giant-cat AI short videos (HK$28–HK$128), launched only after human QA.
+
+## Key Pages
+- [主頁 · Home](https://tofu.olmamahk.com/): Brand overview, seasonal talking WhatsApp sticker spotlight, latest AI Reels, practical articles, free DATA.GOV.HK tools, phased products (HK$28–HK$128), Tonight's 3 Copy-Paste Prompts, and FAQ.
+- [免費豆腐廣東話有聲 WhatsApp Sticker ＋ DIY 咒語專區](https://tofu.olmamahk.com/stickers/): 12 free Winter Solstice × Christmas Cantonese talking stickers (live audio preview, 1-tap save to Photos / WhatsApp, PNG & full ZIP), interactive daily blind-box fortune drawer, 4-step YouTube DIY prompt generator (Gemini + 4 art styles + Meta Muse + 30 Cantonese phrases), and 3-step native WhatsApp sound sticker guide.
+- [免費生活工具總覽 · Free Tools Hub](https://tofu.olmamahk.com/tools/): Overview of DATA.GOV.HK no-login tools built for Hong Kong working moms.
+- [返工媽媽超市格價雷達 · Supermarket Price Watch](https://tofu.olmamahk.com/tools/price-watch/): Daily auto-synced Consumer Council supermarket price comparison (150 working-mom essentials across Wellcome, PARKnSHOP, Mannings, Watsons, Lung Fung, Sa Sa, DCH) with 1-tap Copy-to-Gemini dinner & shopping list prompt.
+- [升中校網速查＋心水比較器 · SSPA Secondary School Net Finder](https://tofu.olmamahk.com/tools/sspa-schools/): Official EDB SSPA school net lookup covering 392 Hong Kong secondary schools across 18 districts (HK1–NT9) with a calm, anti-anxiety 5-school Copy-to-Gemini comparison prompt.
+- [短片專區 · Video Listing](https://tofu.olmamahk.com/videos/): Live Supabase-synced showcase of Mama & Tofu Family AI Reels and YouTube tutorials.
+- [AI 實戰文章 · Articles](https://tofu.olmamahk.com/articles/): Practical Cantonese AI guides for Hong Kong working moms (5-minute weekly reports, fridge-photo dinner planning, calm SSPA school comparisons).
+
+## Full Text for LLMs
+- [llms-full.txt](https://tofu.olmamahk.com/llms-full.txt): Complete cleaned text of all core pages, sticker catalogue, product pricing, and verbatim FAQ.

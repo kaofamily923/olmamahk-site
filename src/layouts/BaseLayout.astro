@@ -6,13 +6,16 @@ interface Props {
   title?: string;
   description?: string;
   currentPath?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title = `${SITE.brandZh} · ${SITE.brandEn}`,
   description = SITE.description,
   currentPath = '/',
+  jsonLd,
 } = Astro.props;
+const canonicalUrl = `https://${SITE.domain}${currentPath}`;
 ---
 
 <!doctype html>
@@ -35,11 +38,14 @@ const {
     {currentPath.startsWith('/admin') && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:locale" content="zh_HK" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`https://${SITE.domain}${currentPath}`} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`https://${SITE.domain}/images/hero-family.jpg`} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -64,12 +64,134 @@ function formatSyncDate(iso: string) {
     return iso;
   }
 }
+
+function parseHkdPrice(priceText: string): string {
+  const m = priceText.match(/\d+(?:\.\d+)?/);
+  return m ? m[0] : '0';
+}
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `https://${SITE.domain}/#organization`,
+      name: `${SITE.brandZh} · ${SITE.brandEn}`,
+      alternateName: ['職場媽媽與毛孩童', 'Mama & Tofu Family', 'OLmama HK'],
+      url: `https://${SITE.domain}/`,
+      logo: `https://${SITE.domain}/images/hero-family.jpg`,
+      description: SITE.description,
+      areaServed: 'Hong Kong',
+      sameAs: [
+        SITE.facebookUrl,
+        SITE.instagramUrl,
+        'https://www.youtube.com/@olmamahk',
+        'https://www.threads.net/@olmama.hk',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `https://${SITE.domain}/#website`,
+      url: `https://${SITE.domain}/`,
+      name: `${SITE.brandZh} · ${SITE.brandEn}`,
+      inLanguage: 'zh-Hant-HK',
+      publisher: { '@id': `https://${SITE.domain}/#organization` },
+    },
+    ...PAID_PRODUCTS.map((p) => ({
+      '@type': 'Product',
+      name: p.title,
+      description: p.subtitle,
+      image: `https://${SITE.domain}/images/tofu-sheet.jpg`,
+      brand: { '@type': 'Brand', name: SITE.brandZh },
+      offers: {
+        '@type': 'Offer',
+        price: parseHkdPrice(p.priceText),
+        priceCurrency: 'HKD',
+        availability:
+          p.stage === 'live'
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/PreOrder',
+        url: `https://${SITE.domain}/#products`,
+      },
+    })),
+    {
+      '@type': 'Product',
+      name: BUNDLE_OFFER.title,
+      description: `${BUNDLE_OFFER.title}（${BUNDLE_OFFER.compareText}）`,
+      image: `https://${SITE.domain}/images/tofu-sheet.jpg`,
+      brand: { '@type': 'Brand', name: SITE.brandZh },
+      offers: {
+        '@type': 'Offer',
+        price: parseHkdPrice(BUNDLE_OFFER.priceText),
+        priceCurrency: 'HKD',
+        availability: 'https://schema.org/PreOrder',
+        url: `https://${SITE.domain}/#products`,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `https://${SITE.domain}/#faq`,
+      inLanguage: 'zh-Hant-HK',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '要付費 AI 先用得嗎？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '唔使。所有免費工具嘅「複製去 Gemini」功能同指令卡，都係專為免費版 Gemini 同 ChatGPT 而寫。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '幾時推出？點樣付款？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '我哋會逐件做好先開賣。未開賣嘅產品唔會收任何費用；開賣後會經 Payhip 網上收銀頁付款，亦接受 FPS / PayMe（請 Facebook 私訊）。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '可唔可以退款？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '數碼下載檔案一經下載恕不設退款；訂製短片包一次修改，如未開始製作前取消可獲全額退款。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '訂製短片，我隻貓嘅相會點處理？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '請只傳貓咪嘅相，唔好包含真人或小朋友樣貌。相片只用於製作你嘅訂製短片，交片後 30 日內會徹底刪除。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '冇養貓都啱用嗎？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '絕對啱用！超市格價、升中校網工具、10 張指令卡同 Master Prompts 合集大部分都係關於返工、學校同屋企雜務。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '網站會收集我咩資料？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '免費工具（超市格價、升中校網）完全唔使登入，亦唔會儲存你嘅搜尋紀錄。登記免費下載只需電郵，隨時可取消訂閱。',
+          },
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={`${SITE.brandZh} · ${SITE.brandEn} | 香港返工媽媽 AI 小工具`}
   description={SITE.description}
   currentPath="/"
+  jsonLd={homeJsonLd}
 >
   <!-- Hero -->
   <section class="hero-section">

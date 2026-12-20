@@ -279,12 +279,69 @@ const FB_REQUEST_URL = SITE.facebookMessengerUrl;
 const WA_REQUEST_URL = SITE.whatsappUrl
   ? `${SITE.whatsappUrl}?text=${encodeURIComponent('我想免費領取《豆腐陪你做冬 × 聖誕》有聲 WhatsApp 貼圖包🐾')}`
   : '';
+
+const stickersJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork',
+      '@id': `https://${SITE.domain}/stickers/#pack`,
+      name: '《豆腐陪你過冬至 × 聖誕》12 款廣東話有聲 WhatsApp Sticker ＋ 3 分鐘 DIY 咒語專區',
+      description:
+        '全港打工仔同返工媽媽必備！免註冊試聽及下載 12 款廣東話有聲 WhatsApp 貼圖，連同每日「今日老細幾點放人？」豆腐盲盒抽籤及 OLmama HK YouTube 3 分鐘自製有聲貼圖咒語。',
+      url: `https://${SITE.domain}/stickers/`,
+      inLanguage: 'zh-Hant-HK',
+      isAccessibleForFree: true,
+      image: `https://${SITE.domain}/stickers/winter/PNG/Tofu-01.png`,
+      creator: {
+        '@type': 'Organization',
+        name: `${SITE.brandZh} · ${SITE.brandEn}`,
+        url: `https://${SITE.domain}/`,
+      },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'HKD',
+        availability: 'https://schema.org/InStock',
+        url: `https://${SITE.domain}/stickers/`,
+      },
+    },
+    {
+      '@type': 'HowTo',
+      '@id': `https://${SITE.domain}/stickers/#howto`,
+      name: '點樣將 MP4 變成 WhatsApp 有聲 Sticker？',
+      description: 'WhatsApp 最新版本已原生支援自製有聲貼圖，唔使另外裝第三方 App。',
+      inLanguage: 'zh-Hant-HK',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: '一鍵存入手機相簿',
+          text: '豆腐貼圖：撳「📲 存入相簿 / 傳去 WhatsApp」→「儲存影片」。自己整嘅：喺 Muse 撳開條片，右上角「…」→ Save。',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: '打開 WhatsApp 建立貼圖',
+          text: '進入任何 WhatsApp 對話 → 撳貼圖圖示 → 撳「建立」/「建立貼圖」 → 揀返啱啱條短片。',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: '撳左上角喇叭開聲',
+          text: '揀片之後（可以揀 1 至 4 秒），左上角個喇叭預設係靜音，撳一下變有聲 → Next → 傳送。',
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={`🐾 豆腐冬至 × 聖誕有聲 WhatsApp Sticker ＋ DIY 咒語專區 | ${SITE.brandZh}`}
   description="免費玩「今日老細幾點放人？」豆腐盲盒抽籤、下載 12 款冬至 × 聖誕廣東話貼圖，仲有 OLmama HK YouTube 觀眾專用一鍵複製 Meta Muse / Gemini 咒語同 30 句香港廣東話金句！"
   currentPath="/stickers/"
+  jsonLd={stickersJsonLd}
 >
   <section class="section-block" style="padding-top: 28px;">
     <div class="wrap">

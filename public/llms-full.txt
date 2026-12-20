@@ -1,0 +1,117 @@
+# 職場媽媽與毛孩童 · Mama & Tofu Family — Full Content Bundle
+
+> Note: `llms.txt` provides the lightweight index and summaries; this file (`llms-full.txt`) contains the full cleaned body text, exact HKD prices, sticker catalogue, DIY workflow, and verbatim FAQ of https://tofu.olmamahk.com/ as of 2026-12-20.
+
+---
+
+## Brand Overview
+- **Brand:** 職場媽媽與毛孩童 · Mama & Tofu Family
+- **Tagline:** 工作再忙，都有豆腐幫忙。
+- **Promise:** 準時放工，返屋企攬仔攬貓。
+- **Website:** https://tofu.olmamahk.com/
+- **Region & Language:** Hong Kong · Traditional Chinese / Cantonese (`zh-Hant-HK`)
+- **Channels:**
+  - Facebook: https://www.facebook.com/mama.tofu.family
+  - Instagram: https://www.instagram.com/mama_tofufamily
+  - YouTube: https://www.youtube.com/@olmamahk (OLmama HK)
+  - Threads: https://www.threads.net/@olmama.hk
+- **Fictional Family Cast:** 職場媽媽阿晴（善用 AI 處理工作）、5 歲女兒樂樂、外婆、以及 2 米高長毛金吉拉混銀漸層巨型貓「豆腐」（Tofu）。所有角色均為虛構，AI 協助生成之插圖、短片及語音均經人手覆核並標示「AI 內容」。
+
+---
+
+## Page 1: 主頁 (https://tofu.olmamahk.com/)
+
+### Hero
+工作再忙，都有豆腐幫忙。
+香港返工媽媽嘅 AI 小工具與免費生活站：12 款廣東話有聲 WhatsApp Sticker、YouTube 3 分鐘自製貼圖咒語、每日超市格價同升中校網，免費版 Gemini 已經用得。
+試業中：免費工具同免費指令卡即時可用；付費產品按階段陸續推出，付款連結開咗先會收費。
+
+### 認識豆腐一家
+巨型貓咪豆腐登場！職場媽媽阿晴善用 AI 處理工作，帶 5 歲女兒樂樂趣味學習。豆腐係一隻 2 米高嘅長毛金吉拉混銀漸層貓，溫柔又黏人；豆腐做到嘅，你用 AI 都做到。放心，外婆一直喺門後面睇住。
+
+### 免費生活工具（DATA.GOV.HK 開放數據）
+唔使註冊、零廣告、唔收集你屋企資料。直接過濾香港政府開放數據，一鍵複製去 Gemini 幫你諗晚餐或者比較校網。
+1. **返工媽媽超市格價雷達** (https://tofu.olmamahk.com/tools/price-watch/): 每日自動更新消委會網上價格一覽通數據，覆蓋 150 項精選貨品（快手晚餐食材、米麵油鹽、小朋友奶類零食、家居日用品），一鍵複製去 Gemini 生成買餸清單同 20 分鐘晚餐建議。
+2. **升中校網速查＋心水比較器** (https://tofu.olmamahk.com/tools/sspa-schools/): 官方教育局 SSPA 校網數據，涵蓋全港 18 區（HK1–NT9）392 間中學，可揀最多 5 間心水中學一鍵生成平和、唔製造焦慮嘅 Gemini 比較指令。
+
+### 豆腐嘅小工具（按階段陸續推出 · 逐件做好先賣）
+1. **「你隻貓變巨貓」訂製短片** — **HK$128**（每條片）｜Phase 1 · 1月中限量試業 · 每批 10 個名額
+   - 傳 3 至 5 張你隻貓嘅相，我哋用 AI 整一條 10 秒短片：佢變成 2 米高，喺屋企幫手煮飯、溫書、等門。
+   - 10 秒直度短片（9:16），啱 IG 同 WhatsApp；3 日內交片，包一次修改；新年版加埋你屋企嘅拜年字句；只傳貓嘅相，唔好有人；交片 30 日後刪除相片。
+2. **巨貓短片指令包** — **HK$48**｜Phase 1 · 1月中首推 · 最易上手
+   - 想自己整？將你隻貓變成巨型貓幫手，整一條好似豆腐咁嘅 AI 短片。
+   - 包含角色設定指令、6 個場景分鏡（煮飯、溫書、等門等）、圖片變影片步驟及出錯修正、AI 標示同私隱提醒。PDF＋可複製文字版，適用即夢、Kling、Gemini 等工具。
+3. **媽媽 Master Prompts 合集** — **HK$68**｜Phase 2 · 1月中預購 · 2月中交付
+   - 由放工前到瞓覺前，6 個場景、50 條即用廣東話指令（返工週報與 Email、學校通告與溫習時間表、雪櫃剩餸晚餐與家務分工、睡前故事、貓保姆交帶與睇獸醫問題清單）。PDF＋可複製文字版，每條附「用前檢查」。
+4. **豆腐家務獎勵表** — **HK$28**｜Phase 3 · 之後推出
+   - 同 4 至 8 歲小朋友一齊用：每週獎勵表 A4 PDF、24 款豆腐貼紙、按年齡分嘅家務建議。
+5. **2027 豆腐月曆** — **HK$28**（桌布免費）｜Phase 3 · 之後推出
+   - 12 張手機桌布（先送 1 張免費試用）、A5 座枱月曆 PDF、每月一句返工媽媽打氣說話。
+6. **套裝：巨貓短片指令包＋Master Prompts** — **HK$98**（分開買 HK$116）｜Phase 2 · 2月推出
+
+### 常見問題（FAQ — Verbatim）
+- **Q: 要付費 AI 先用得嗎？**
+  A: 唔使。所有免費工具嘅「複製去 Gemini」功能同指令卡，都係專為免費版 Gemini 同 ChatGPT 而寫。
+- **Q: 幾時推出？點樣付款？**
+  A: 我哋會逐件做好先開賣。未開賣嘅產品唔會收任何費用；開賣後會經 Payhip 網上收銀頁付款，亦接受 FPS / PayMe（請 Facebook 私訊）。
+- **Q: 可唔可以退款？**
+  A: 數碼下載檔案一經下載恕不設退款；訂製短片包一次修改，如未開始製作前取消可獲全額退款。
+- **Q: 訂製短片，我隻貓嘅相會點處理？**
+  A: 請只傳貓咪嘅相，唔好包含真人或小朋友樣貌。相片只用於製作你嘅訂製短片，交片後 30 日內會徹底刪除。
+- **Q: 冇養貓都啱用嗎？**
+  A: 絕對啱用！超市格價、升中校網工具、10 張指令卡同 Master Prompts 合集大部分都係關於返工、學校同屋企雜務。
+- **Q: 網站會收集我咩資料？**
+  A: 免費工具（超市格價、升中校網）完全唔使登入，亦唔會儲存你嘅搜尋紀錄。登記免費下載只需電郵，隨時可取消訂閱。
+
+### 私隱政策及免責聲明
+本網站（tofu.olmamahk.com）遵守香港《個人資料（私隱）條例》（PDPO）。除你主動填寫早鳥或免費下載表格所提供嘅電郵地址外，本網站唔會收集任何個人識別資料，亦唔會向第三方出售或分享你嘅資料。政府開放數據來自 DATA.GOV.HK（消費者委員會及教育局），實際價格、貨存及收生安排請以相關商戶及官方最新公布為準。所有寵物或兒童相關內容均唔構成醫療、獸醫或專業教育建議。
+
+---
+
+## Page 2: 免費豆腐有聲 WhatsApp Sticker ＋ DIY 咒語專區 (https://tofu.olmamahk.com/stickers/)
+
+### 每日一抽：「今日老細幾點放人？」豆腐盲盒抽籤
+互動抽籤小遊戲，共有 8 款職場媽媽冬至與聖誕運程籤，配搭豆腐廣東話語音試聽，可複製結果分享至 IG Story 或 Threads（@olmama.hk）。
+
+### 全套 12 款《豆腐陪你過冬至 × 聖誕》免費廣東話有聲貼圖（免註冊）
+提供即場試聽、一鍵存入相簿 / 傳去 WhatsApp（MP4）、透明背景 PNG 及全套 12 款完整素材包 ZIP 下載：
+- **職場打工貓：**
+  - #01 「今日做冬，唔做嘢！」
+  - #02 「有事搵 AI！」
+  - #03 「聖誕放假！唔好搵我」
+  - #04 「就到㗎喇！」
+- **暖笠笠吃貨：**
+  - #05 「冬至快樂！」
+  - #06 「凍到變豆腐」
+  - #07 「Merry Christ-Meow!」
+  - #08 「我唔係肥，係團圓！」
+- **搞怪 AI 豆腐貓：**
+  - #09 「隻髀我㗎！」
+  - #10 「偷我圖？自己上 tofu.olmamahk.com 拎！」
+  - #11 「聖誕送你一隻豆腐」
+  - #12 「冬至大過年，食咗先算！」
+
+### YouTube 觀眾專用：3 分鐘自製有聲貼圖 DIY 專區（配合 OLmama HK 教學）
+四步流程：
+1. 免費 Gemini 出圖（上載你張相＋貼咒語，支援自訂貼圖文字及 4 款畫風切換：Q 版可愛風、3D 盲盒公仔風、溫柔水彩繪本風、日系簡約手繪風）
+2. 錄一句你把聲（7 個字以內，錄完改檔名）
+3. Meta Muse 夾聲變識郁貼圖（主力指令 `MP4 animated sound sticker`；附中文及補救指令；Meta Muse 邀請碼：`28HI0C`）
+4. WhatsApp 建立貼圖（撳左上角 🔊 開聲）
+另有 30 句香港廣東話貼圖短句靈感（涵蓋冬至、聖誕、2027 新年、職場求生及湊仔日常），點擊即複製並自動填入 Gemini 咒語。
+
+### 點樣將 MP4 變成 WhatsApp 有聲 Sticker？（30 秒原生功能教學）
+1. **一鍵存入手機相簿：** 豆腐貼圖撳「📲 存入相簿 / 傳去 WhatsApp」→「儲存影片」；自己整嘅喺 Muse 撳開條片，右上角「…」→ Save。
+2. **打開 WhatsApp 建立貼圖：** 進入任何 WhatsApp 對話 → 撳貼圖圖示 → 撳「建立」/「建立貼圖」 → 揀返啱啱條短片。
+3. **撳左上角喇叭開聲：** 揀片之後（可以揀 1 至 4 秒），左上角個喇叭預設係靜音，撳一下變有聲 → Next → 傳送。收到嘅人要撳 🔊 先聽到聲。
+
+---
+
+## Page 3: 免費生活工具 (https://tofu.olmamahk.com/tools/)
+- **超市格價雷達** (https://tofu.olmamahk.com/tools/price-watch/): 每日 07:30 HKT 自動同步消委會網上價格一覽通，涵蓋 150 項日常超市貨品，支援分類篩選、搜尋及一鍵複製去 Gemini 諗今晚晚餐。
+- **升中校網速查＋心水比較器** (https://tofu.olmamahk.com/tools/sspa-schools/): 同步教育局官方 SSPA 校網資料，涵蓋 392 間香港中學，支援按 18 區校網及跨網篩選，一鍵複製去 Gemini 客觀比較車程及校風。
+
+---
+
+## Page 4: 短片與文章 (https://tofu.olmamahk.com/videos/ & https://tofu.olmamahk.com/articles/)
+- **短片專區：** 即時連線後台 CMS，收錄豆腐唱兒歌、阿晴媽媽小學堂、豆腐小廚房等 YouTube 及 Facebook 短片。
+- **AI 實戰文章：** 兩層目錄結構（目錄 → 內文），收錄《放工前 5 分鐘搞掂週報》、《影張雪櫃相＋睇超市格價：20 分鐘搞掂今晚親子晚餐》、《零焦慮做升中校網功課》等附 Copy-to-Gemini 指令文章。
