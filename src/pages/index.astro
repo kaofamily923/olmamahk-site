@@ -799,6 +799,10 @@ function formatSyncDate(iso: string) {
         });
         audio.addEventListener('ended', resetHomePlayBtn);
         supabase.from('sticker_events').insert({ sticker_id: sid, action: 'play' }).then(() => {});
+        (window as any).trackEvent?.('sticker_play', {
+          sticker_id: sid,
+          button_location: 'home_spotlight',
+        });
       });
     });
   </script>
@@ -811,6 +815,10 @@ function formatSyncDate(iso: string) {
         if (!el) return;
         const ok = await window.copyToClipboard(el.textContent || '', '已複製指令！去 Gemini 貼上就用得');
         if (ok) {
+          window.trackEvent && window.trackEvent('diy_prompt_copy', {
+            item_label: targetId || 'home_prompt',
+            button_location: 'home_tonight_prompts',
+          });
           const orig = btn.textContent;
           btn.textContent = '已複製 ✓';
           setTimeout(() => {

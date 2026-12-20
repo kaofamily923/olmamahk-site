@@ -954,6 +954,11 @@ const WA_REQUEST_URL = SITE.whatsappUrl
           fortuneTag.textContent = activeFortune.tag;
           fortuneText.textContent = activeFortune.text;
           logEvent(activeFortune.assetId, 'play');
+          (window as any).trackEvent?.('blindbox_draw', {
+            sticker_id: activeFortune.assetId,
+            item_label: activeFortune.tag,
+            button_location: 'stickers_blindbox',
+          });
         }
       }, 85);
     }
@@ -1028,6 +1033,10 @@ const WA_REQUEST_URL = SITE.whatsappUrl
       });
       audio.addEventListener('ended', resetPlayBtn);
       logEvent(assetId, 'play');
+      (window as any).trackEvent?.('sticker_play', {
+        sticker_id: assetId,
+        button_location: btn.id === 'fortune-play-btn' ? 'stickers_blindbox' : 'stickers_card',
+      });
     }
 
     async function preloadFile(url: string, name: string, type: string): Promise<File | null> {
@@ -1089,6 +1098,11 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         }
 
         logEvent(id, 'download');
+        (window as any).trackEvent?.('sticker_download', {
+          sticker_id: id,
+          file_type: type.includes('png') ? 'png' : 'mp4',
+          button_location: 'stickers_save_share',
+        });
 
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
@@ -1107,7 +1121,13 @@ const WA_REQUEST_URL = SITE.whatsappUrl
 
     document.querySelectorAll<HTMLAnchorElement>('[data-dl-id]').forEach((link) => {
       link.addEventListener('click', () => {
-        logEvent(link.dataset.dlId || 'pack', 'download');
+        const dlId = link.dataset.dlId || 'pack';
+        logEvent(dlId, 'download');
+        (window as any).trackEvent?.('sticker_download', {
+          sticker_id: dlId,
+          file_type: dlId === 'pack' ? 'zip' : 'mp4',
+          button_location: dlId === 'pack' ? 'stickers_pack_zip' : 'stickers_direct_mp4',
+        });
         (window as any).showToast?.('開始下載！儲存後可去 WhatsApp 建立有聲貼圖 🐾');
       });
     });
@@ -1212,7 +1232,13 @@ const WA_REQUEST_URL = SITE.whatsappUrl
 
     copyGeminiBtn?.addEventListener('click', async () => {
       const ok = await copyReliable(buildGeminiPrompt(), '已複製 Gemini 出圖咒語！貼去 Gemini 就出到圖 ✨');
-      if (ok) flashBtn(copyGeminiBtn, '已複製 ✓');
+      if (ok) {
+        flashBtn(copyGeminiBtn, '已複製 ✓');
+        (window as any).trackEvent?.('diy_prompt_copy', {
+          item_label: `gemini_${selectedStyleName}`,
+          button_location: 'diy_tab_gemini',
+        });
+      }
     });
 
     // Generic copy-from-element buttons (Muse prompt boxes)
@@ -1222,7 +1248,13 @@ const WA_REQUEST_URL = SITE.whatsappUrl
         const el = document.getElementById(srcId);
         if (!el) return;
         const ok = await copyReliable(el.textContent || '', btn.dataset.copyMsg || '已複製！');
-        if (ok) flashBtn(btn, '已複製 ✓');
+        if (ok) {
+          flashBtn(btn, '已複製 ✓');
+          (window as any).trackEvent?.('diy_prompt_copy', {
+            item_label: srcId || 'muse_prompt',
+            button_location: 'diy_tab_muse',
+          });
+        }
       });
     });
 
@@ -1238,7 +1270,13 @@ const WA_REQUEST_URL = SITE.whatsappUrl
           phrase,
           `已複製「${phrase}」，並已填入 ①「你嘅貼圖文字」！`
         );
-        if (ok) flashBtn(btn, '已複製 ✓');
+        if (ok) {
+          flashBtn(btn, '已複製 ✓');
+          (window as any).trackEvent?.('diy_phrase_copy', {
+            item_label: phrase,
+            button_location: 'diy_tab_phrases',
+          });
+        }
       });
     });
 
@@ -1247,7 +1285,13 @@ const WA_REQUEST_URL = SITE.whatsappUrl
       btn.addEventListener('click', async () => {
         const txt = btn.dataset.copyText || '';
         const ok = await copyReliable(txt, btn.dataset.copyMsg || '已複製！');
-        if (ok) flashBtn(btn, '已複製 ✓');
+        if (ok) {
+          flashBtn(btn, '已複製 ✓');
+          (window as any).trackEvent?.('muse_code_copy', {
+            item_label: txt,
+            button_location: 'diy_tab_muse',
+          });
+        }
       });
     });
   </script>

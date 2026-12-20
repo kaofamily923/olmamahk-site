@@ -18,8 +18,21 @@ const {
 <!doctype html>
 <html lang="zh-Hant-HK">
   <head>
+    {!currentPath.startsWith('/admin') && (
+      <>
+        <!-- Google Tag Manager -->
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
+        <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5RNFS7JB"></script>
+        <!-- End Google Tag Manager -->
+      </>
+    )}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {currentPath.startsWith('/admin') && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -107,6 +120,52 @@ const {
     <div id="global-toast" class="toast" role="status" aria-live="polite"></div>
 
     <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.trackEvent = function (eventName, params) {
+        if (!eventName) return;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(
+          Object.assign(
+            {
+              event: eventName,
+              page_path: window.location.pathname,
+            },
+            params || {}
+          )
+        );
+      };
+
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        var loc =
+          link.getAttribute('data-location') ||
+          (link.closest('footer') ? 'footer' : link.closest('header') ? 'header' : 'page_body');
+
+        if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+          window.trackEvent('whatsapp_click', {
+            button_location: loc,
+            item_label: (link.textContent || '').trim().slice(0, 60),
+          });
+          return;
+        }
+
+        var platform = '';
+        if (href.indexOf('youtube.com') !== -1 || href.indexOf('youtu.be') !== -1) platform = 'youtube';
+        else if (href.indexOf('instagram.com') !== -1) platform = 'instagram';
+        else if (href.indexOf('threads.net') !== -1) platform = 'threads';
+        else if (href.indexOf('facebook.com') !== -1 || href.indexOf('m.me') !== -1) platform = 'facebook';
+
+        if (platform) {
+          window.trackEvent('social_click', {
+            social_platform: platform,
+            button_location: loc,
+            item_label: (link.textContent || '').trim().slice(0, 60),
+          });
+        }
+      });
+
       window.showToast = function (msg) {
         const el = document.getElementById('global-toast');
         if (!el) return;

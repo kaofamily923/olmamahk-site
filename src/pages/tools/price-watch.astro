@@ -255,6 +255,11 @@ ${pickedList.map((item, i) => `${i + 1}. ${item}`).join('\n')}
 用香港廣東話口語、分點寫清楚就得。唔好作假嘅價錢，並提醒我留意食物敏感同生熟處理。`;
 
         window.copyToClipboard(prompt, '已複製超市清單指令！開 Gemini 貼上就用得');
+        window.trackEvent && window.trackEvent('gemini_tool_copy', {
+          item_label: 'price_watch',
+          item_count: pickedList.length,
+          button_location: 'tools_price_watch',
+        });
       });
     })();
   </script>

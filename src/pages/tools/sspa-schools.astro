@@ -246,6 +246,11 @@ ${picked.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 請用平和、唔製造焦慮嘅香港廣東話口語回答。如果你對某間學校最新資料唔肯定，請直接標明「需再核對官方《中學概覽》」，唔好估。`;
 
         window.copyToClipboard(prompt, '已複製校網比較指令！開 Gemini 貼上就用得');
+        window.trackEvent && window.trackEvent('gemini_tool_copy', {
+          item_label: 'sspa_schools',
+          item_count: picked.length,
+          button_location: 'tools_sspa_schools',
+        });
       });
     })();
   </script>
