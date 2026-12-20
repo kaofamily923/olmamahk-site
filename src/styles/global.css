@@ -82,6 +82,44 @@ a:hover {
   padding-inline: 20px;
 }
 
+/* Top Seasonal Announcement Bar */
+.promo-bar {
+  display: block;
+  background: linear-gradient(90deg, #5F775C 0%, #6E856B 55%, #7C9278 100%);
+  color: #FFFDF9;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.promo-bar:hover {
+  color: #FFFDF9;
+  filter: brightness(1.04);
+}
+
+.promo-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-block: 9px;
+  text-align: center;
+}
+
+.promo-bar-cta {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
 /* Header / Nav */
 .site-header {
   position: sticky;
