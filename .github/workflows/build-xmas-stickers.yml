@@ -1,0 +1,40 @@
+name: Build Christmas Talking Stickers (Tofu X1-X6)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-xmas-stickers:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Pillow and ffmpeg
+        run: |
+          pip install --no-cache-dir pillow
+          command -v ffmpeg || brew install ffmpeg
+
+      - name: Generate Christmas PNGs, Cantonese M4As, watermarked MP4s, and 9-pack ZIP
+        run: python3 scripts/build-xmas-stickers.py
+
+      - name: Commit generated Christmas sticker media to main
+        run: |
+          git config user.name "Tofu Media Bot"
+          git config user.email "bot@olmamahk.com"
+          git add public/stickers/christmas/PNG/ public/stickers/christmas/Audio/ public/stickers/christmas/Clips/ public/stickers/Tofu-Christmas-Stickers.zip
+          if git diff --cached --quiet; then
+            echo "No Christmas sticker media changes."
+          else
+            git commit -m "feat(stickers): build Christmas talking stickers X1-X6 and 9-pack ZIP"
+            git pull --rebase origin main
+            git push
+          fi
