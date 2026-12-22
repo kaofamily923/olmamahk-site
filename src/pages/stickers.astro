@@ -13,8 +13,8 @@ interface StickerItem {
   ready: boolean;
   isNew?: boolean;
   assetId:
-    | 'x1' | 'x2' | 'x3' | 'x4' | 'x5' | 'x6'
-    | '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12';
+    | 'x1' | 'x2' | 'x3' | 'x4' | 'x5' | 'x6' | 'x7' | 'x8'
+    | '01' | '02' | '03' | '04' | '05' | '06' | '08' | '09' | '10' | '12';
   spokenLine: string;
   teaserLine?: string;
   filePrefix: string;
@@ -25,14 +25,14 @@ interface StickerItem {
 }
 
 const STICKER_CATEGORIES = [
-  { id: 'xmas', label: '🎄 聖誕精選 (9)' },
-  { id: 'all', label: '✨ 全部 18 款' },
+  { id: 'xmas', label: '🎄 聖誕搞笑精選 (12)' },
   { id: 'work', label: '💼 職場打工貓 (6)' },
-  { id: 'winter', label: '🥣 冬至回顧 (12)' },
+  { id: 'winter', label: '🥣 冬至回顧 (10)' },
+  { id: 'all', label: '✨ 全部貼圖 (18)' },
 ];
 
 const ALL_STICKERS: StickerItem[] = [
-  // ===== 🎄 聖誕 Wave 2 新登場（6 款全新搞笑有聲貼圖）=====
+  // ===== 🎄 聖誕搞笑精選（8 款全新雙重笑點 ＋ 4 款人氣搞笑經典 ＝ 12 款）=====
   {
     num: 1,
     badgeCode: 'X1',
@@ -44,12 +44,12 @@ const ALL_STICKERS: StickerItem[] = [
     ready: true,
     isNew: true,
     assetId: 'x1',
-    spokenLine: '聖誕快樂呀！祝你有食、有瞓、有錢剩！喵～',
+    spokenLine: '聖誕快樂呀！祝你有食、有瞓、有錢剩！（附可愛貓叫聲）',
     filePrefix: 'Tofu-X1-聖誕快樂',
-    image: '/stickers/christmas/PNG/Tofu-X1.png?v=1',
-    audio: '/stickers/christmas/Audio/Tofu-X1.m4a?v=1',
-    mp4: '/stickers/christmas/Clips/Tofu-X1.mp4?v=1',
-    png: '/stickers/christmas/PNG/Tofu-X1.png?v=1',
+    image: '/stickers/christmas/PNG/Tofu-X1.png?v=2',
+    audio: '/stickers/christmas/Audio/Tofu-X1.m4a?v=2',
+    mp4: '/stickers/christmas/Clips/Tofu-X1.mp4?v=2',
+    png: '/stickers/christmas/PNG/Tofu-X1.png?v=2',
   },
   {
     num: 2,
@@ -145,10 +145,48 @@ const ALL_STICKERS: StickerItem[] = [
     mp4: '/stickers/christmas/Clips/Tofu-X6.mp4?v=1',
     png: '/stickers/christmas/PNG/Tofu-X6.png?v=1',
   },
-
-  // ===== 🎄 聖誕精選（人氣回歸 3 款：#03, #07, #11）=====
   {
     num: 7,
+    badgeCode: 'X7',
+    tags: ['xmas', 'meme'],
+    categoryLabel: '聖誕約會神反轉',
+    title: '我有約喇！',
+    tag: 'NEW · 聖誕有聲版',
+    emojis: '🛏️ 🎀 😴',
+    ready: true,
+    isNew: true,
+    assetId: 'x7',
+    spokenLine: '我有約㗎！約咗我張床囉！唔好嘈我！',
+    teaserLine: '盛裝打扮原來約咗邊個？撳試聽揭曉 🛏️',
+    filePrefix: 'Tofu-X7-我有約喇',
+    image: '/stickers/christmas/PNG/Tofu-X7.png?v=1',
+    audio: '/stickers/christmas/Audio/Tofu-X7.m4a?v=1',
+    mp4: '/stickers/christmas/Clips/Tofu-X7.mp4?v=1',
+    png: '/stickers/christmas/PNG/Tofu-X7.png?v=1',
+  },
+  {
+    num: 8,
+    badgeCode: 'X8',
+    tags: ['xmas', 'food'],
+    categoryLabel: 'Party 搞笑必備',
+    title: '我帶咗嘢嚟！',
+    tag: 'NEW · 聖誕有聲版',
+    emojis: '🎉 🍽️ 😋',
+    ready: true,
+    isNew: true,
+    assetId: 'x8',
+    spokenLine: '我帶咗嘢嚟呀！帶咗把口嚟食嘢囉！',
+    teaserLine: '兩手空空去開 Party？撳試聽笑爆 😂',
+    filePrefix: 'Tofu-X8-我帶咗嘢嚟',
+    image: '/stickers/christmas/PNG/Tofu-X8.png?v=1',
+    audio: '/stickers/christmas/Audio/Tofu-X8.m4a?v=1',
+    mp4: '/stickers/christmas/Clips/Tofu-X8.mp4?v=1',
+    png: '/stickers/christmas/PNG/Tofu-X8.png?v=1',
+  },
+
+  // ===== 人氣搞笑經典 4 款（保留喺聖誕精選：#03, #02, #04, #10）=====
+  {
+    num: 9,
     badgeCode: '03',
     tags: ['xmas', 'winter', 'work'],
     categoryLabel: '職場打工貓',
@@ -165,43 +203,60 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/winter/PNG/Tofu-03.png?v=4',
   },
   {
-    num: 8,
-    badgeCode: '07',
-    tags: ['xmas', 'winter', 'food'],
-    categoryLabel: '暖笠笠吃貨',
-    title: 'Merry Christ-Meow!',
+    num: 10,
+    badgeCode: '02',
+    tags: ['xmas', 'winter', 'work'],
+    categoryLabel: '人氣 AI 金句',
+    title: '有事搵 AI！',
     tag: '有聲版即時下載',
-    emojis: '🎅 🐾 🎁',
+    emojis: '🤖 📱 😏',
     ready: true,
-    assetId: '07',
-    spokenLine: 'Merry Christ-Meow！祝你聖誕快樂！',
-    filePrefix: 'Tofu-07-Merry-Christ-Meow',
-    image: '/stickers/winter/PNG/Tofu-07.png?v=4',
-    audio: '/stickers/winter/Audio/Tofu-07.m4a?v=4',
-    mp4: '/stickers/winter/Clips/Tofu-07.mp4?v=4',
-    png: '/stickers/winter/PNG/Tofu-07.png?v=4',
+    assetId: '02',
+    spokenLine: '有事搵 AI，冇事唔好搵我！',
+    filePrefix: 'Tofu-02-有事搵AI',
+    image: '/stickers/winter/PNG/Tofu-02.png?v=4',
+    audio: '/stickers/winter/Audio/Tofu-02.m4a?v=4',
+    mp4: '/stickers/winter/Clips/Tofu-02.mp4?v=4',
+    png: '/stickers/winter/PNG/Tofu-02.png?v=4',
   },
   {
-    num: 9,
-    badgeCode: '11',
+    num: 11,
+    badgeCode: '04',
+    tags: ['xmas', 'winter', 'work'],
+    categoryLabel: '約食飯必備',
+    title: '就到㗎喇！',
+    tag: '有聲版即時下載',
+    emojis: '😴 🛏️ 📱',
+    ready: true,
+    assetId: '04',
+    spokenLine: '就到㗎喇！爭起身咋嘛！',
+    filePrefix: 'Tofu-04-就到㗎喇',
+    image: '/stickers/winter/PNG/Tofu-04.png?v=4',
+    audio: '/stickers/winter/Audio/Tofu-04.m4a?v=4',
+    mp4: '/stickers/winter/Clips/Tofu-04.mp4?v=4',
+    png: '/stickers/winter/PNG/Tofu-04.png?v=4',
+  },
+  {
+    num: 12,
+    badgeCode: '10',
     tags: ['xmas', 'winter', 'meme'],
     categoryLabel: '搞怪 AI 豆腐貓',
-    title: '聖誕送你一隻豆腐',
+    title: '偷我圖？自己上 tofu.olmamahk.com 拎！',
     tag: '有聲版即時下載',
-    emojis: '🎁 🐱 🎀',
+    emojis: '👀 💻 😼',
     ready: true,
-    assetId: '11',
-    spokenLine: '聖誕快樂！送你一隻暖笠笠嘅豆腐！',
-    filePrefix: 'Tofu-11-聖誕送你一隻豆腐',
-    image: '/stickers/winter/PNG/Tofu-11.png?v=4',
-    audio: '/stickers/winter/Audio/Tofu-11.m4a?v=4',
-    mp4: '/stickers/winter/Clips/Tofu-11.mp4?v=4',
-    png: '/stickers/winter/PNG/Tofu-11.png?v=4',
+    assetId: '10',
+    spokenLine: '喂！偷我圖？自己上網免費拎啦！',
+    filePrefix: 'Tofu-10-偷我圖自己上網拎',
+    image: '/stickers/winter/PNG/Tofu-10.png?v=4',
+    audio: '/stickers/winter/Audio/Tofu-10.m4a?v=4',
+    mp4: '/stickers/winter/Clips/Tofu-10.mp4?v=4',
+    png: '/stickers/winter/PNG/Tofu-10.png?v=4',
   },
 
-  // ===== 🥣 冬至 × 日常人氣回顧（9 款）=====
+  // ===== 🥣 冬至人氣回顧（其餘 6 款）=====
   {
-    num: 10,
+    num: 13,
     badgeCode: '01',
     tags: ['winter', 'work'],
     categoryLabel: '職場打工貓',
@@ -218,41 +273,7 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/winter/PNG/Tofu-01.png?v=4',
   },
   {
-    num: 11,
-    badgeCode: '02',
-    tags: ['winter', 'work'],
-    categoryLabel: '職場打工貓',
-    title: '有事搵 AI！',
-    tag: '有聲版即時下載',
-    emojis: '🤖 📱 😏',
-    ready: true,
-    assetId: '02',
-    spokenLine: '有事搵 AI，冇事唔好搵我！',
-    filePrefix: 'Tofu-02-有事搵AI',
-    image: '/stickers/winter/PNG/Tofu-02.png?v=4',
-    audio: '/stickers/winter/Audio/Tofu-02.m4a?v=4',
-    mp4: '/stickers/winter/Clips/Tofu-02.mp4?v=4',
-    png: '/stickers/winter/PNG/Tofu-02.png?v=4',
-  },
-  {
-    num: 12,
-    badgeCode: '04',
-    tags: ['winter', 'work'],
-    categoryLabel: '職場打工貓',
-    title: '就到㗎喇！',
-    tag: '有聲版即時下載',
-    emojis: '😴 🛏️ 📱',
-    ready: true,
-    assetId: '04',
-    spokenLine: '就到㗎喇！爭起身咋嘛！',
-    filePrefix: 'Tofu-04-就到㗎喇',
-    image: '/stickers/winter/PNG/Tofu-04.png?v=4',
-    audio: '/stickers/winter/Audio/Tofu-04.m4a?v=4',
-    mp4: '/stickers/winter/Clips/Tofu-04.mp4?v=4',
-    png: '/stickers/winter/PNG/Tofu-04.png?v=4',
-  },
-  {
-    num: 13,
+    num: 14,
     badgeCode: '05',
     tags: ['winter', 'food'],
     categoryLabel: '暖笠笠吃貨',
@@ -269,7 +290,7 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/winter/PNG/Tofu-05.png?v=4',
   },
   {
-    num: 14,
+    num: 15,
     badgeCode: '06',
     tags: ['winter', 'food'],
     categoryLabel: '暖笠笠吃貨',
@@ -286,7 +307,7 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/winter/PNG/Tofu-06.png?v=4',
   },
   {
-    num: 15,
+    num: 16,
     badgeCode: '08',
     tags: ['winter', 'food'],
     categoryLabel: '暖笠笠吃貨',
@@ -303,7 +324,7 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/winter/PNG/Tofu-08.png?v=4',
   },
   {
-    num: 16,
+    num: 17,
     badgeCode: '09',
     tags: ['winter', 'meme'],
     categoryLabel: '搞怪 AI 豆腐貓',
@@ -318,23 +339,6 @@ const ALL_STICKERS: StickerItem[] = [
     audio: '/stickers/winter/Audio/Tofu-09.m4a?v=4',
     mp4: '/stickers/winter/Clips/Tofu-09.mp4?v=4',
     png: '/stickers/winter/PNG/Tofu-09.png?v=4',
-  },
-  {
-    num: 17,
-    badgeCode: '10',
-    tags: ['winter', 'meme'],
-    categoryLabel: '搞怪 AI 豆腐貓',
-    title: '偷我圖？自己上 tofu.olmamahk.com 拎！',
-    tag: '有聲版即時下載',
-    emojis: '👀 💻 😼',
-    ready: true,
-    assetId: '10',
-    spokenLine: '喂！偷我圖？自己上網免費拎啦！',
-    filePrefix: 'Tofu-10-偷我圖自己上網拎',
-    image: '/stickers/winter/PNG/Tofu-10.png?v=4',
-    audio: '/stickers/winter/Audio/Tofu-10.m4a?v=4',
-    mp4: '/stickers/winter/Clips/Tofu-10.mp4?v=4',
-    png: '/stickers/winter/PNG/Tofu-10.png?v=4',
   },
   {
     num: 18,
@@ -417,7 +421,7 @@ const PHRASE_GROUPS = [
 ];
 
 const SHARE_TEXT =
-  '聖誕快樂呀！記得撳貼圖上面個 🔊 聽搞笑隱藏對白 😂 免費拎 9 款《豆腐陪你過聖誕》廣東話有聲 WhatsApp Sticker（新增「叮叮噹，收工鐘！」、「又抽中杯？！」、「多謝份禮物！」），仲可以免費拆 Santa Tofu 聖誕盲盒 🎁🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=site_share_btn';
+  '聖誕快樂呀！記得撳貼圖上面個 🔊 聽搞笑隱藏對白 😂 免費拎 12 款《豆腐陪你過聖誕》廣東話有聲 WhatsApp Sticker（「叮叮噹，收工鐘！」、「我有約喇！」、「我帶咗嘢嚟！」、「又抽中杯？！」），仲可以免費拆 Santa Tofu 聖誕盲盒 🎁🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=site_share_btn';
 const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
 const FB_REQUEST_URL = SITE.facebookMessengerUrl;
 const WA_REQUEST_URL = SITE.whatsappUrl
@@ -482,19 +486,24 @@ const stickersJsonLd = {
 ---
 
 <BaseLayout
-  title={`🎄 豆腐聖誕有聲 WhatsApp Sticker（新增 6 款！）＋ 拆禮物盲盒 ＋ DIY 咒語 | ${SITE.brandZh}`}
-  description="聖誕新登場！免費拆「Santa Tofu 送咩俾你？」聖誕盲盒、下載 9 款聖誕廣東話有聲貼圖（含「叮叮噹，收工鐘！」、「聖誕老人係我呀！」、「多謝份禮物！」、「又抽中杯？！」），仲有一鍵換聖誕裝 Gemini 咒語！"
+  title={`🎄 豆腐聖誕搞笑有聲 WhatsApp Sticker（12 款！）＋ 拆禮物盲盒 ＋ DIY 咒語 | ${SITE.brandZh}`}
+  description="聖誕限定登場！免費拆「Santa Tofu 送咩俾你？」聖誕盲盒、下載 12 款聖誕搞笑廣東話有聲貼圖（「叮叮噹，收工鐘！」、「我有約喇！」、「我帶咗嘢嚟！」、「多謝份禮物！」、「又抽中杯？！」），仲有一鍵換聖誕裝 Gemini 咒語！"
   currentPath="/stickers/"
   jsonLd={stickersJsonLd}
 >
-  <section class="section-block" style="padding-top: 28px;">
+  <section class="section-block xmas-page-wrap" style="padding-top: 24px;">
     <div class="wrap">
+      <!-- Subtle Cozy Christmas Garland Ribbon -->
+      <div class="xmas-garland-bar" aria-label="聖誕限定主題">
+        <span>❄️ 🎄 <strong>聖誕特別版</strong> · 免費免註冊 · 全部附廣東話搞笑配音 🎄 ❄️</span>
+      </div>
+
       <!-- 1. Interactive Top Widget: 「拆開你嘅聖誕禮物：Santa Tofu 送咩俾你？」 -->
-      <div class="card fortune-widget" id="fortune-box">
+      <div class="card fortune-widget xmas-fortune-widget" id="fortune-box">
         <div class="fortune-left">
           <div class="badge-row">
-            <span class="pill pill-blush">🎄 聖誕限定 · 拆禮物盲盒</span>
-            <span class="pill pill-white">🎆 預告：12月29日推出 2027 打工運程</span>
+            <span class="pill pill-xmas-berry">🎄 聖誕限定 · 拆禮物盲盒</span>
+            <span class="pill pill-xmas-pine">🎆 預告：12月29日推出 2027 打工運程</span>
           </div>
           <h1 class="fortune-title">🎁 拆開你嘅聖誕禮物：Santa Tofu 送咩俾你？</h1>
           <p class="fortune-desc">
@@ -502,11 +511,11 @@ const stickersJsonLd = {
           </p>
 
           <div class="fortune-btn-row">
-            <button type="button" class="btn fortune-draw-btn" id="draw-fortune-btn">
+            <button type="button" class="btn btn-xmas-crimson fortune-draw-btn" id="draw-fortune-btn">
               🎁 即刻拆聖誕禮物！
             </button>
             <a class="btn btn-outline btn-sm" href="#sticker-showcase">
-              直接睇 9 款聖誕貼圖 ↓
+              直接睇 12 款聖誕貼圖 ↓
             </a>
             <a class="btn btn-outline btn-sm" href="#diy-zone">
               YouTube DIY 咒語 ↓
@@ -517,7 +526,7 @@ const stickersJsonLd = {
         <div class="fortune-stage" id="fortune-stage">
           <div class="fortune-idle" id="fortune-idle">
             <img
-              src="/stickers/christmas/PNG/Tofu-X1.png?v=1"
+              src="/stickers/christmas/PNG/Tofu-X1.png?v=2"
               alt="Santa Tofu 聖誕盲盒待拆"
               width="150"
               height="150"
@@ -528,12 +537,12 @@ const stickersJsonLd = {
 
           <div class="fortune-result" id="fortune-result" hidden>
             <div class="fortune-result-inner">
-              <img id="fortune-img" src="/stickers/christmas/PNG/Tofu-X1.png?v=1" alt="抽中嘅聖誕豆腐貼圖" width="136" height="136" />
+              <img id="fortune-img" src="/stickers/christmas/PNG/Tofu-X1.png?v=2" alt="抽中嘅聖誕豆腐貼圖" width="136" height="136" />
               <div class="fortune-copy">
-                <span class="pill pill-sage" id="fortune-tag">聖誕禮物</span>
+                <span class="pill pill-xmas-pine" id="fortune-tag">聖誕禮物</span>
                 <p class="fortune-text" id="fortune-text"></p>
                 <div class="fortune-result-actions">
-                  <button type="button" class="btn btn-sm" id="fortune-redraw-btn">🔄 再拆一份</button>
+                  <button type="button" class="btn btn-xmas-crimson btn-sm" id="fortune-redraw-btn">🔄 再拆一份</button>
                   <button type="button" class="btn btn-outline btn-sm" id="fortune-play-btn">🔊 聽豆腐講笑</button>
                   <button type="button" class="btn btn-outline btn-sm" id="fortune-copy-btn">📋 分享結果</button>
                 </div>
@@ -549,14 +558,14 @@ const stickersJsonLd = {
         </div>
       </div>
 
-      <!-- 2. Christmas Wave 2 + Full 18-Sticker Showcase -->
+      <!-- 2. Christmas 12-Sticker Comedy Showcase -->
       <div id="sticker-showcase" class="section-spacer">
         <div class="showcase-head">
           <div>
-            <p class="eyebrow">🎄 聖誕 Wave 2 新登場 · 全新 6 款雙重笑點有聲貼圖</p>
-            <h2 class="section-title">🐾 豆腐陪你過聖誕貼圖庫（共 18 款）</h2>
+            <p class="eyebrow xmas-eyebrow">🎄 聖誕特別版 · 精選 12 款香港爆笑有聲貼圖</p>
+            <h2 class="section-title">🎄 豆腐陪你過聖誕：12 款搞笑有聲貼圖</h2>
             <p class="section-lede">
-              新加 <strong>6 款聖誕搞笑有聲貼圖</strong>！畫面講上半句、撳 <strong>🔊 試聽</strong> 揭曉廣東話神反轉笑點！免註冊一鍵存入手機相簿即喺 WhatsApp 用得！
+              全新 <strong>8 款聖誕雙重笑點貼圖</strong>（畫面講上半句，撳 <strong>🔊 試聽</strong> 揭曉廣東話神反轉！）加上 4 款最高人氣搞笑經典，免註冊一鍵存入相簿即用！
             </p>
           </div>
           <a class="btn btn-outline btn-sm" href={WA_SHARE_URL} target="_blank" rel="noopener" id="top-share-wa">
@@ -661,30 +670,30 @@ const stickersJsonLd = {
         </div>
 
         <!-- Full Pack Action Bar -->
-        <div class="card card-blush pack-bar">
+        <div class="card card-blush pack-bar xmas-pack-bar">
           <div>
-            <span class="pill pill-white">🎄 想一次過攞晒全套聖誕有聲貼圖？</span>
-            <h3>一鍵領取《豆腐陪你過聖誕 9 款有聲素材包》</h3>
+            <span class="pill pill-white">🎄 想一次過攞晒全部 12 款聖誕搞笑貼圖？</span>
+            <h3>一鍵領取《豆腐陪你過聖誕 12 款搞笑有聲素材包》</h3>
             <p>
-              包含全部 9 款聖誕有聲 MP4（附水印）、透明 PNG 同獨立廣東話 M4A 聲軌，免登入即時下載。
+              包含全部 12 款聖誕精選有聲 MP4（附水印）、透明 PNG 同獨立廣東話 M4A 聲軌，免登入即時下載。
             </p>
           </div>
           <div class="pack-bar-actions">
             <a
-              class="btn"
-              href="/stickers/Tofu-Christmas-Stickers.zip?v=1"
-              download="Tofu-Christmas-9-Talking-Stickers.zip"
+              class="btn btn-xmas-crimson"
+              href="/stickers/Tofu-Christmas-Stickers.zip?v=2"
+              download="Tofu-Christmas-12-Comedy-Stickers.zip"
               data-dl-id="xmas_pack"
             >
-              🎄 下載聖誕 ZIP (9款)
+              🎄 下載聖誕搞笑 ZIP (12款)
             </a>
             <a
               class="btn btn-outline"
               href="/stickers/Tofu-Winter-Stickers.zip?v=4"
-              download="Tofu-12-Winter-Stickers.zip"
+              download="Tofu-Winter-Archive-Stickers.zip"
               data-dl-id="pack"
             >
-              🥣 冬至回顧 ZIP (12款)
+              🥣 冬至回顧 ZIP
             </a>
             <button type="button" class="btn btn-outline" id="copy-share-btn">
               📤 複製分享連結
@@ -1053,8 +1062,8 @@ const stickersJsonLd = {
     // =========================================================================
     function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
       const validIds = [
-        'x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'xmas_pack',
-        '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', 'pack',
+        'x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'xmas_pack',
+        '01', '02', '03', '04', '05', '06', '08', '09', '10', '12', 'pack',
       ];
       const safeId = validIds.includes(stickerId) ? stickerId : 'pack';
       supabase.from('sticker_events').insert({ sticker_id: safeId, action }).then(() => {});
@@ -1072,11 +1081,11 @@ const stickersJsonLd = {
         assetId: 'x2',
       },
       {
-        tag: '🛏️ 無限睡眠券',
-        text: '聖誕放假瞓到自然醒，老細同工作群組全部自動靜音，冇人搵到你！',
-        img: '/stickers/winter/PNG/Tofu-03.png?v=4',
-        audio: '/stickers/winter/Audio/Tofu-03.m4a?v=4',
-        assetId: '03',
+        tag: '🛏️ 無限睡眠約會券',
+        text: '今晚我有約喇……約咗我張床！聖誕放假瞓到自然醒，工作群組自動靜音！',
+        img: '/stickers/christmas/PNG/Tofu-X7.png?v=1',
+        audio: '/stickers/christmas/Audio/Tofu-X7.m4a?v=1',
+        assetId: 'x7',
       },
       {
         tag: '⏰ 提早放人鐘',
@@ -1086,6 +1095,13 @@ const stickersJsonLd = {
         assetId: 'x2',
       },
       {
+        tag: '🎉 免費開 Party 券',
+        text: '今個聖誕唔使洗碗唔使煮飯！你淨係需要帶把口去食大餐就得！',
+        img: '/stickers/christmas/PNG/Tofu-X8.png?v=1',
+        audio: '/stickers/christmas/Audio/Tofu-X8.m4a?v=1',
+        assetId: 'x8',
+      },
+      {
         tag: '🍗 任食唔肥大餐',
         text: '聖誕火雞、樹頭蛋糕任食唔計卡路里！記住豆腐名言：聽日先減肥！',
         img: '/stickers/christmas/PNG/Tofu-X6.png?v=1',
@@ -1093,15 +1109,8 @@ const stickersJsonLd = {
         assetId: 'x6',
       },
       {
-        tag: '✈️ 免費機票（條件版）',
-        text: '抽中飛去日本北海道睇雪……不過要先等老細批假同小朋友考完試！🤣',
-        img: '/stickers/christmas/PNG/Tofu-X1.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X1.m4a?v=1',
-        assetId: 'x1',
-      },
-      {
         tag: '📦 豆腐最愛空紙箱',
-        text: '份禮物你要啦，呢個極品大紙箱對豆腐嚟講已經係終極大獎！喵～',
+        text: '份禮物你要啦，呢個極品大紙箱對豆腐嚟講已經係終極大獎！',
         img: '/stickers/christmas/PNG/Tofu-X4.png?v=1',
         audio: '/stickers/christmas/Audio/Tofu-X4.m4a?v=1',
         assetId: 'x4',
@@ -1116,9 +1125,9 @@ const stickersJsonLd = {
       {
         tag: '👑 隱藏大獎：唔使做都有糧出',
         text: '萬中無一隱藏頭獎！祝你 2027 準時收工、媽媽都有假放、日日有食有瞓有錢剩！',
-        img: '/stickers/christmas/PNG/Tofu-X3.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X3.m4a?v=1',
-        assetId: 'x3',
+        img: '/stickers/christmas/PNG/Tofu-X1.png?v=2',
+        audio: '/stickers/christmas/Audio/Tofu-X1.m4a?v=2',
+        assetId: 'x1',
       },
     ];
 
@@ -1179,7 +1188,7 @@ const stickersJsonLd = {
     });
 
     fortuneCopyBtn?.addEventListener('click', async () => {
-      const shareStr = `🎁 我拆開 Santa Tofu 聖誕盲盒抽中咗【${activeFortune.tag}】！🤣\n${activeFortune.text}\n👉 Santa Tofu 送咩俾你？快啲免費拆禮物＋拎 9 款聖誕有聲貼圖：\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=blindbox_share`;
+      const shareStr = `🎁 我拆開 Santa Tofu 聖誕盲盒抽中咗【${activeFortune.tag}】！🤣\n${activeFortune.text}\n👉 Santa Tofu 送咩俾你？快啲免費拆禮物＋拎 12 款聖誕搞笑有聲貼圖：\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=blindbox_share`;
       const ok = await copyReliable(shareStr, '已複製聖誕盲盒結果！快啲貼去 WhatsApp / Threads 笑吓 🎄');
       if (ok && fortuneCopyBtn) flashBtn(fortuneCopyBtn, '已複製 ✓');
       logEvent('xmas_pack', 'share');
@@ -1346,7 +1355,7 @@ const stickersJsonLd = {
     document.getElementById('copy-share-btn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLElement;
       const text =
-        '聖誕快樂呀！記得撳貼圖上面個 🔊 聽搞笑隱藏對白 😂 免費拎 9 款《豆腐陪你過聖誕》廣東話有聲 WhatsApp Sticker（新增「叮叮噹，收工鐘！」、「又抽中杯？！」、「多謝份禮物！」），仲可以免費拆 Santa Tofu 聖誕盲盒 🎁🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=site_share_btn';
+        '聖誕快樂呀！記得撳貼圖上面個 🔊 聽搞笑隱藏對白 😂 免費拎 12 款《豆腐陪你過聖誕》廣東話有聲 WhatsApp Sticker（「叮叮噹，收工鐘！」、「我有約喇！」、「我帶咗嘢嚟！」、「又抽中杯？！」），仲可以免費拆 Santa Tofu 聖誕盲盒 🎁🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=site_share_btn';
       const ok = await copyReliable(text, '已複製聖誕分享訊息！快啲貼去 WhatsApp 群組笑吓 🎄');
       if (ok) flashBtn(btn, '已複製連結 ✓');
       logEvent('xmas_pack', 'share');
@@ -2337,20 +2346,107 @@ const stickersJsonLd = {
     }
   }
 
-  /* Christmas Wave 2 polish */
+  /* Cozy Nordic-HK Christmas Look & Feel */
+  .xmas-page-wrap {
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(200, 67, 59, 0.06) 0%, transparent 32%),
+      radial-gradient(circle at 88% 6%, rgba(47, 93, 70, 0.07) 0%, transparent 34%);
+  }
+
+  .xmas-garland-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #2D5A43 0%, #3A6F54 52%, #A63C36 100%);
+    border: 1.5px solid #E5C17B;
+    color: #FFFDF9;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(45, 90, 67, 0.14);
+  }
+
+  .xmas-fortune-widget {
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid #E7C8BE;
+    border-top: 5px solid #B83B35;
+    background:
+      radial-gradient(circle at 92% 14%, rgba(229, 193, 123, 0.18) 0%, transparent 34%),
+      linear-gradient(135deg, #FFFDF9 0%, #FDF0EC 54%, #EAF3ED 100%);
+    box-shadow: 0 10px 30px rgba(152, 59, 53, 0.08);
+  }
+
+  .xmas-fortune-widget::before {
+    content: '❄  ✦  ❄';
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: rgba(184, 59, 53, 0.28);
+    pointer-events: none;
+  }
+
+  .pill-xmas-berry {
+    background: #FCEAE7;
+    color: #A8322C;
+    border: 1px solid #F0BFB8;
+    font-weight: 700;
+  }
+
+  .pill-xmas-pine {
+    background: #E7F2EC;
+    color: #27523C;
+    border: 1px solid #C2DEC9;
+    font-weight: 600;
+  }
+
+  .btn-xmas-crimson {
+    background: linear-gradient(135deg, #C2413A 0%, #A6332D 100%);
+    border-color: #A6332D;
+    color: #FFFDF9;
+    box-shadow: 0 6px 18px rgba(184, 59, 53, 0.28);
+  }
+
+  .btn-xmas-crimson:hover {
+    background: linear-gradient(135deg, #AE3630 0%, #922B25 100%);
+    border-color: #922B25;
+    color: #FFFDF9;
+  }
+
+  .xmas-eyebrow {
+    color: #A8322C;
+  }
+
+  .cat-tab-btn.active {
+    background: #2F5D46;
+    border-color: #2F5D46;
+    color: #FFFDF9;
+  }
+
   .pill-new {
-    background: #FDECE9;
+    background: #FCEAE7;
     color: #B4372E;
-    border: 1px solid #F4C7C0;
+    border: 1px solid #F2BFB7;
     font-weight: 700;
   }
 
   .sticker-card.is-new-card {
-    border-color: #EFCFC8;
+    border-color: #EBCBC2;
+    border-top: 3px solid #D36A63;
+  }
+
+  .xmas-pack-bar {
+    border-color: #EBCBC2;
+    background: linear-gradient(135deg, #FDF1EE 0%, #F7FAF7 100%);
   }
 
   .spoken-teaser {
-    color: #9E4A3E;
+    color: #A63C36;
     font-weight: 600;
   }
 
@@ -2359,7 +2455,7 @@ const stickersJsonLd = {
     margin-top: 8px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--sage-dark, #526A4F);
+    color: #2F5D46;
     text-decoration: underline;
     text-underline-offset: 3px;
   }

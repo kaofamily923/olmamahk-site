@@ -82,10 +82,11 @@ a:hover {
   padding-inline: 20px;
 }
 
-/* Top Seasonal Announcement Bar */
+/* Top Seasonal Announcement Bar — Cozy Christmas Pine & Berry Ribbon */
 .promo-bar {
   display: block;
-  background: linear-gradient(90deg, #5F775C 0%, #6E856B 55%, #7C9278 100%);
+  background: linear-gradient(90deg, #2D5A43 0%, #376B50 58%, #983B35 100%);
+  border-bottom: 2px solid #E5C17B;
   color: #FFFDF9;
   font-size: 13.5px;
   line-height: 1.45;
