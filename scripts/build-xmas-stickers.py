@@ -28,16 +28,21 @@ ZIP_PATH = Path("public/stickers/Tofu-Christmas-Stickers.zip")
 
 # (id, spoken Cantonese line, pitch_ratio, intro_sfx, outro_sfx)
 XMAS_STICKERS = [
-    ("X1", "聖誕快樂呀！祝你有食、有瞓、有錢剩！喵！", 1.26, "xmas_jingle", "sparkle_end"),
+    ("X1", "聖誕快樂呀！祝你有食、有瞓、有錢剩！", 1.26, "xmas_jingle", "cute_meow_sparkle"),
     ("X2", "叮叮噹！叮叮噹！收工鐘響啦！平安夜早走先！", 1.25, "jingle_bell_shake", "boing_pop"),
     ("X3", "今年有冇乖呀？其實個聖誕老人，係媽媽我呀！", 1.24, "cheeky_tiptoe", "double_pop"),
     ("X4", "多謝份禮物呀！份禮物你要啦，個紙箱留俾我！", 1.25, "gift_pop", "boing_pop"),
     ("X5", "吓？聖誕交換禮物，今年又抽中隻杯？！", 1.23, "shock_slide", "wobble_boop"),
     ("X6", "我淨係食一啖咋嘛，大啖啲囉！聽日先減肥！", 1.24, "foodie_bloop", "boing_pop"),
+    ("X7", "我有約㗎！約咗我張床囉！唔好嘈我！", 1.25, "cozy_pop", "boing_pop"),
+    ("X8", "我帶咗嘢嚟呀！帶咗把口嚟食嘢囉！", 1.26, "foodie_bloop", "double_pop"),
 ]
 
-# Existing Christmas gems from Winter pack to bundle into the 9-sticker Christmas ZIP
-EXISTING_XMAS_IDS = ["03", "07", "11"]
+# Only regenerate changed/new IDs when existing files are already present (X1 refined meow + X7-X8 new)
+FORCE_REBUILD_IDS = {"X1", "X7", "X8"}
+
+# Existing comedy classics bundled into the 12-sticker Christmas Comedy ZIP (#07 & #11 dropped!)
+EXISTING_XMAS_IDS = ["02", "03", "04", "10"]
 
 SAMPLE_RATE = 44100
 
@@ -104,6 +109,46 @@ def synth_bell_chime(freq: float, dur: float, amp: float = 0.42) -> list[float]:
     return out
 
 
+def synth_kitten_meow(dur: float = 0.44, amp: float = 0.56) -> list[float]:
+    """Expressive, cute kitten 'meee-oww~' contour using vocal-style pitch glide & soft harmonics."""
+    n = int(SAMPLE_RATE * dur)
+    out = []
+    phase = 0.0
+    for i in range(n):
+        t = i / SAMPLE_RATE
+        p = i / max(1, n - 1)
+        # Pitch curve: quick sweet rise 620->1120Hz ('mee-'), peak hold, gentle fall 1120->590Hz ('-oww~')
+        if p < 0.28:
+            u = p / 0.28
+            f0 = 620.0 + (1120.0 - 620.0) * math.sin(u * math.pi * 0.5)
+        elif p < 0.52:
+            u = (p - 0.28) / 0.24
+            f0 = 1120.0 - 60.0 * u
+        else:
+            u = (p - 0.52) / 0.48
+            f0 = 1060.0 - (1060.0 - 590.0) * (u ** 1.35)
+        # Tiny natural kitten vibrato
+        f0 += 14.0 * math.sin(2.0 * math.pi * 16.0 * t)
+        phase += 2.0 * math.pi * f0 / SAMPLE_RATE
+
+        # Nasal-to-open vowel timbre shift ('m' -> 'ee' -> 'ow')
+        h2 = 0.52 * (0.4 + 0.6 * math.sin(p * math.pi))
+        h3 = 0.28 * (1.0 - 0.55 * p)
+        h4 = 0.14 * max(0.0, math.sin(p * math.pi))
+        raw = (
+            math.sin(phase)
+            + h2 * math.sin(2.0 * phase)
+            + h3 * math.sin(3.0 * phase)
+            + h4 * math.sin(4.0 * phase)
+        ) / (1.0 + h2 + h3 + h4)
+
+        attack = min(1.0, p / 0.12)
+        release = 1.0 if p < 0.72 else max(0.0, (1.0 - p) / 0.28)
+        env = attack * (release ** 1.4)
+        out.append(raw * amp * env)
+    return out
+
+
 def synth_silence(dur: float) -> list[float]:
     return [0.0] * int(SAMPLE_RATE * dur)
 
@@ -140,6 +185,12 @@ def make_sfx(kind: str, out_wav: Path):
         s = synth_note(420, 1380, 0.11, 0.48, 0.15) + synth_note(1200, 320, 0.14, 0.46, 0.12)
     elif kind == "foodie_bloop":
         s = synth_note(420, 860, 0.10, 0.48) + synth_note(880, 1220, 0.13, 0.45)
+    elif kind == "cozy_pop":
+        s = synth_note(380, 620, 0.10, 0.44) + synth_note(620, 960, 0.13, 0.45)
+    elif kind == "whoosh_toss":
+        s = synth_note(280, 1140, 0.14, 0.48, 0.14) + synth_note(980, 1480, 0.10, 0.42, 0.18)
+    elif kind == "cute_meow_sparkle":
+        s = synth_silence(0.06) + synth_kitten_meow(0.46, 0.58) + synth_silence(0.03) + synth_bell_chime(2093, 0.18, 0.34)
     elif kind == "boing_pop":
         s = (
             synth_silence(0.04)
@@ -362,15 +413,15 @@ def rebuild_christmas_zip():
                 if ep.exists():
                     zf.write(ep, f"{folder}/{ep.name}")
         readme_text = (
-            "《豆腐陪你過聖誕》9 款廣東話有聲 WhatsApp Sticker 完整素材包\n"
+            "《豆腐陪你過聖誕》12 款搞笑廣東話有聲 WhatsApp Sticker 完整素材包\n"
             "來源：https://tofu.olmamahk.com/stickers/\n\n"
             "點樣變做 WhatsApp 有聲 Sticker：\n"
             "1. 將 Clips 資料夾內嘅 MP4 儲存到手機相簿。\n"
             "2. 打開任何 WhatsApp 對話 → 貼圖 → 建立貼圖 → 揀返條 MP4。\n"
-            "3. 撳左上角喇叭圖示開聲 → 傳送！（提屋企人同同事撳 🔊 聽聲！）\n"
+            "3. 撳左上角喇叭圖示開聲 → 傳送！（提屋企人同同事撳 🔊 聽搞笑對白！）\n"
         )
         zf.writestr("README.txt", readme_text)
-    print(f"[build] Built 9-sticker Christmas ZIP: {ZIP_PATH} ({ZIP_PATH.stat().st_size} bytes)")
+    print(f"[build] Built 12-sticker Christmas ZIP: {ZIP_PATH} ({ZIP_PATH.stat().st_size} bytes)")
 
 
 def main():
@@ -389,9 +440,16 @@ def main():
             raise FileNotFoundError(f"Missing raw artwork for {sid}: {raw_jpg} or {raw_png}")
 
         dst_png = PNG_DIR / f"Tofu-{sid}.png"
+        dst_m4a = AUDIO_DIR / f"Tofu-{sid}.m4a"
         dst_mp4 = CLIPS_DIR / f"Tofu-{sid}.mp4"
+
+        if sid not in FORCE_REBUILD_IDS and dst_png.exists() and dst_m4a.exists() and dst_mp4.exists():
+            print(f"[build] Skipping unchanged Tofu-{sid}")
+            continue
+
         print(f"[build] Building Christmas Tofu-{sid}: {line} (pitch={pitch_ratio}, {intro_kind}/{outro_kind})")
-        make_transparent_png(src, dst_png)
+        if not dst_png.exists() or sid in {"X7", "X8", "X9"}:
+            make_transparent_png(src, dst_png)
         m4a_path = generate_fun_tofu_audio(voice, sid, line, pitch_ratio, intro_kind, outro_kind)
         create_watermarked_talking_mp4(dst_png, m4a_path, dst_mp4)
         print(f"[build] Done Tofu-{sid} -> {m4a_path.stat().st_size}B M4A, {dst_mp4.stat().st_size}B MP4")
