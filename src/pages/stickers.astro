@@ -273,7 +273,7 @@ const PHRASE_GROUPS = [
 ];
 
 const SHARE_TEXT =
-  '🐾 全港打工仔同返工媽媽必備！《豆腐陪你過冬至 × 聖誕》免費廣東話有聲 WhatsApp Sticker ＋ 每日抽「老細幾點放人」盲盒 ＋ YouTube DIY 咒語專區：https://tofu.olmamahk.com/stickers/';
+  '冬至快樂呀！記得撳貼圖上面個 🔊 聽聲 😂 呢套 12 款《豆腐陪你過冬至 × 聖誕》廣東話有聲 WhatsApp Sticker 免費拎㗎（免註冊），仲可以抽今日老細幾點放人盲盒＋免費拎 3 分鐘自製貼圖咒語 🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=winter_solstice_push&utm_content=site_share_btn';
 const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
 const FB_REQUEST_URL = SITE.facebookMessengerUrl;
 const WA_REQUEST_URL = SITE.whatsappUrl
@@ -1194,7 +1194,7 @@ const stickersJsonLd = {
     document.getElementById('copy-share-btn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLElement;
       const text =
-        '🐾 全港打工仔同返工媽媽必備！《豆腐陪你過冬至 × 聖誕》免費廣東話有聲 WhatsApp Sticker ＋ 每日抽「老細幾點放人」盲盒：https://tofu.olmamahk.com/stickers/';
+        '冬至快樂呀！記得撳貼圖上面個 🔊 聽聲 😂 呢套 12 款《豆腐陪你過冬至 × 聖誕》廣東話有聲 WhatsApp Sticker 免費拎㗎（免註冊），仲可以抽今日老細幾點放人盲盒＋免費拎 3 分鐘自製貼圖咒語 🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=winter_solstice_push&utm_content=site_share_btn';
       const ok = await copyReliable(text, '已複製分享訊息！快啲貼去 WhatsApp 群組笑吓');
       if (ok) flashBtn(btn, '已複製連結 ✓');
       logEvent('pack', 'share');
