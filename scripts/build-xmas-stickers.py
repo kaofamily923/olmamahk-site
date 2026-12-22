@@ -304,30 +304,61 @@ def create_watermark_overlay(width: int, height: int, label: str, out_png: Path)
     img.save(out_png, "PNG")
 
 
-def generate_fun_tofu_audio(voice: str, sid: str, spoken_text: str, pitch_ratio: float, intro_kind: str, outro_kind: str) -> Path:
-    tmp_aiff = AUDIO_DIR / f"Tofu-{sid}.raw.aiff"
+def generate_base_cantonese_tts(spoken_text: str, out_file: Path):
+    """Generate lively Hong Kong Cantonese speech via edge-tts (Ubuntu/Linux) or macOS say."""
+    import shutil
+    if shutil.which("edge-tts"):
+        for voice_id in ("zh-HK-HiuGaaiNeural", "zh-HK-HiuMaanNeural"):
+            try:
+                subprocess.run(
+                    [
+                        "edge-tts",
+                        "--voice", voice_id,
+                        "--rate=+10%",
+                        "--pitch=+12Hz",
+                        "--text", spoken_text,
+                        "--write-media", str(out_file),
+                    ],
+                    check=True,
+                )
+                print(f"[tts] Generated HK Cantonese via edge-tts ({voice_id})")
+                return
+            except subprocess.CalledProcessError:
+                continue
+        raise RuntimeError("edge-tts failed for all zh-HK voices")
+
+    voice = detect_cantonese_voice()
+    subprocess.run(
+        ["say", "-v", voice, "-r", "210", "-o", str(out_file), spoken_text],
+        check=True,
+    )
+
+
+def generate_fun_tofu_audio(sid: str, spoken_text: str, pitch_ratio: float, intro_kind: str, outro_kind: str) -> Path:
+    import shutil
+    ext = ".mp3" if shutil.which("edge-tts") else ".aiff"
+    tmp_raw = AUDIO_DIR / f"Tofu-{sid}.raw{ext}"
     tmp_voice = AUDIO_DIR / f"Tofu-{sid}.voice.wav"
     tmp_intro = AUDIO_DIR / f"Tofu-{sid}.intro.wav"
     tmp_outro = AUDIO_DIR / f"Tofu-{sid}.outro.wav"
     out_m4a = AUDIO_DIR / f"Tofu-{sid}.m4a"
 
-    subprocess.run(
-        ["say", "-v", voice, "-r", "210", "-o", str(tmp_aiff), spoken_text],
-        check=True,
-    )
+    generate_base_cantonese_tts(spoken_text, tmp_raw)
 
-    tempo_comp = round(1.0 / pitch_ratio * 1.09, 3)
+    # Slightly gentler pitch shift when using bright neural voice so it stays crisp & funny
+    eff_pitch = round(pitch_ratio * 0.93, 3) if ext == ".mp3" else pitch_ratio
+    tempo_comp = round(1.0 / eff_pitch * 1.07, 3)
     voice_filter = (
         f"aresample=44100,"
-        f"asetrate={int(44100 * pitch_ratio)},"
+        f"asetrate={int(44100 * eff_pitch)},"
         f"aresample=44100,"
         f"atempo={tempo_comp},"
-        f"equalizer=f=3200:t=q:w=1.4:g=3.5,"
+        f"equalizer=f=3200:t=q:w=1.4:g=3.0,"
         f"silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_duration=0.10:stop_threshold=-40dB,"
         f"loudnorm=I=-15:TP=-1.5:LRA=9"
     )
     subprocess.run(
-        ["ffmpeg", "-y", "-i", str(tmp_aiff), "-af", voice_filter, "-ar", "44100", "-ac", "1", str(tmp_voice)],
+        ["ffmpeg", "-y", "-i", str(tmp_raw), "-af", voice_filter, "-ar", "44100", "-ac", "1", str(tmp_voice)],
         check=True,
     )
 
@@ -348,7 +379,7 @@ def generate_fun_tofu_audio(voice: str, sid: str, spoken_text: str, pitch_ratio:
         check=True,
     )
 
-    for f in (tmp_aiff, tmp_voice, tmp_intro, tmp_outro):
+    for f in (tmp_raw, tmp_voice, tmp_intro, tmp_outro):
         f.unlink(missing_ok=True)
     return out_m4a
 
@@ -429,8 +460,6 @@ def main():
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     CLIPS_DIR.mkdir(parents=True, exist_ok=True)
 
-    voice = detect_cantonese_voice()
-
     for sid, line, pitch_ratio, intro_kind, outro_kind in XMAS_STICKERS:
         # Support either .jpg or .png raw artwork
         raw_jpg = RAW_DIR / f"Tofu-{sid}.jpg"
@@ -448,9 +477,9 @@ def main():
             continue
 
         print(f"[build] Building Christmas Tofu-{sid}: {line} (pitch={pitch_ratio}, {intro_kind}/{outro_kind})")
-        if not dst_png.exists() or sid in {"X7", "X8", "X9"}:
+        if not dst_png.exists() or sid in {"X7", "X8"}:
             make_transparent_png(src, dst_png)
-        m4a_path = generate_fun_tofu_audio(voice, sid, line, pitch_ratio, intro_kind, outro_kind)
+        m4a_path = generate_fun_tofu_audio(sid, line, pitch_ratio, intro_kind, outro_kind)
         create_watermarked_talking_mp4(dst_png, m4a_path, dst_mp4)
         print(f"[build] Done Tofu-{sid} -> {m4a_path.stat().st_size}B M4A, {dst_mp4.stat().st_size}B MP4")
 
