@@ -1,7 +1,7 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2026-12-22T04:03:42.643Z",
+  "lastSyncedAt": "2026-12-23T03:30:13.114Z",
   "isSampleData": false,
   "totalMatched": 2131,
   "items": [
@@ -66,12 +66,19 @@
           "price": 197.1
         },
         {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 219
+        },
+        {
           "code": "SASA",
           "store": "莎莎",
           "price": 219
         }
       ],
-      "offers": []
+      "offers": [
+        "萬寧：精選護膚產品9折"
+      ]
     },
     {
       "code": "P000005118",
@@ -4319,6 +4326,47 @@
       "offers": []
     },
     {
+      "code": "P000005040",
+      "brand": "唯潔雅",
+      "name": "極致綿柔4層衛生紙 10卷",
+      "category": "家居清潔",
+      "minPrice": 31,
+      "maxPrice": 41,
+      "spread": 10,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 31
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 40.9
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 40.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 41
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 41
+        }
+      ],
+      "offers": [
+        "惠康：買2件$58.00",
+        "百佳：買2件慳$23.80"
+      ]
+    },
+    {
       "code": "P000002889",
       "brand": "潔珊",
       "name": "強力凝聚貓沙 9公升",
@@ -4653,6 +4701,29 @@
       "offers": []
     },
     {
+      "code": "P000004345",
+      "brand": "Meadows",
+      "name": "荷蘭有枝車厘茄 250 GM",
+      "category": "米麵油鹽",
+      "minPrice": 27,
+      "maxPrice": 36,
+      "spread": 9,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 27
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 36
+        }
+      ],
+      "offers": []
+    },
+    {
       "code": "P000005315",
       "brand": "寶絲",
       "name": "低敏洗衣液 1公升",
@@ -4704,34 +4775,6 @@
           "code": "DCHFOOD",
           "store": "大昌食品",
           "price": 34.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000002902",
-      "brand": "殺牠死",
-      "name": "速效殺蟲噴霧 450毫升",
-      "category": "家居清潔",
-      "minPrice": 50.4,
-      "maxPrice": 59,
-      "spread": 8.6,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 50.4
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 57
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 59
         }
       ],
       "offers": []
@@ -4809,34 +4852,6 @@
           "code": "JASONS",
           "store": "Market Place",
           "price": 137
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000000096",
-      "brand": "獅球嘜",
-      "name": "初搾橄欖葵花籽油 3公升",
-      "category": "米麵油鹽",
-      "minPrice": 132.9,
-      "maxPrice": 140,
-      "spread": 7.1,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 132.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 132.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 140
         }
       ],
       "offers": []
