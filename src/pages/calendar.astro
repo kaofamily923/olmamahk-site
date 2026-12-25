@@ -10,6 +10,7 @@ interface CalendarPage {
   quote: string;
   holidays: string;
   leaveHack: string;
+  labourNote: string;
 }
 
 const CALENDAR_PAGES: CalendarPage[] = [
@@ -17,119 +18,152 @@ const CALENDAR_PAGES: CalendarPage[] = [
     idx: 0,
     label: '封面',
     title: '丁未羊年 · 2027 豆腐 Tofu 手繪香港假期月曆',
-    img: '/calendar/previews/page-01.jpg',
-    quote: '丁未羊年 · 豆腐陪你笑住過！全套 13 頁 A4 橫版手繪水彩插畫，印出嚟或放落 iPad GoodNotes 都超靚。',
-    holidays: '農曆及節氣據香港天文台 · 公眾假期據香港政府憲報',
+    img: '/calendar/previews/page-01.jpg?v=2',
+    quote: '丁未羊年 · 豆腐陪你笑住過！全套 13 頁 A4 橫版手繪水彩插畫，特別附註 2027 勞工假（工人姐姐法定假日 15 日）提示！',
+    holidays: '公眾假期（銀行假）17 日 · 據香港政府憲報',
     leaveHack: '全年共有 8 大自製長假攻略（最高「請 4 放 11」！）',
+    labourNote: '勞工假（工人姐姐法定假日）共 15 日 · 據香港勞工處',
   },
   {
     idx: 1,
     label: '1月',
     title: '01 一月 · JANUARY',
-    img: '/calendar/previews/page-02.jpg',
+    img: '/calendar/previews/page-02.jpg?v=2',
     quote: '「新年許願唔好太多，例如『減肥』同『準時返工』，上天見到都會笑住幫你取消。」',
     holidays: '1日 元旦',
     leaveHack: '免請假：1月1日（五）元旦，連放 3 日（1/1–1/3）。',
+    labourNote: '工人姐姐勞工假：1/1（五）元旦',
   },
   {
     idx: 2,
     label: '2月',
     title: '02 二月 · FEBRUARY',
-    img: '/calendar/previews/page-03.jpg',
+    img: '/calendar/previews/page-03.jpg?v=2',
     quote: '「拜年問我幾時嫁、人工加幾多？我係貓我都想問：你幾時派封厚啲嘅利是？」',
     holidays: '6日 農曆年初一 · 8日 農曆年初三 · 9日 農曆年初四補假',
     leaveHack: '請 3 放 9：請 2/10–12，連同初一至初四補假放 2/6–14。',
+    labourNote: '⚠️ 姐姐連放 4 日預警：2/6、2/8、2/9 皆為勞工假（連 2/7 週日共放 4 日！）',
   },
   {
     idx: 3,
     label: '3月',
     title: '03 三月 · MARCH',
-    img: '/calendar/previews/page-04.jpg',
+    img: '/calendar/previews/page-04.jpg?v=2',
     quote: '「春眠不覺曉，返工永遠未瞓飽；櫻花會謝，但你個 Deadline 永遠盛開。」',
     holidays: '26日 耶穌受難節 · 27日 受難節翌日 · 29日 復活節週一',
     leaveHack: '請 4 放 11：請 3/30–4/2，串連復活節及清明放 3/26–4/5！',
+    labourNote: '⚠️ 媽媽留意：3/26、3/27 唔係勞工假；3/29 復活節星期一係勞工假（連週日放 2 日）',
   },
   {
     idx: 4,
     label: '4月',
     title: '04 四月 · APRIL',
-    img: '/calendar/previews/page-05.jpg',
+    img: '/calendar/previews/page-05.jpg?v=2',
     quote: '「四月連落雨，連件衫都噏到有性格；好在豆腐毛夠蓬鬆，濕咗都只係變圓少少。」',
     holidays: '5日 清明節',
     leaveHack: '免請假：清明（4/5 一）連放 3 日；串復活節請 4 放 11。',
+    labourNote: '工人姐姐勞工假：4/5（一）清明節（連 4/4 週日放 2 日）',
   },
   {
     idx: 5,
     label: '5月',
     title: '05 五月 · MAY',
-    img: '/calendar/previews/page-06.jpg',
+    img: '/calendar/previews/page-06.jpg?v=2',
     quote: '「勞動節放假係俾你休息，唔係俾你喺屋企勞動；今日宜躺平，忌睇工作群組。」',
     holidays: '1日 勞動節 · 13日 佛誕（9日 母親節）',
     leaveHack: '請 1 放 4：佛誕（5/13 四）請 5/14（五），連放 5/13–16。',
+    labourNote: '工人姐姐勞工假：5/1（六，連週日放 2 日）、5/13（四）佛誕',
   },
   {
     idx: 6,
     label: '6月',
     title: '06 六月 · JUNE',
-    img: '/calendar/previews/page-07.jpg',
+    img: '/calendar/previews/page-07.jpg?v=2',
     quote: '「端午節食隻糭，熱氣到似龍舟噴火；記得唔好問隻糭幾多卡路里，問就輸咗！」',
     holidays: '9日 端午節（20日 父親節）',
     leaveHack: '請 2 放 5：端午（6/9 三）請 6/10–11，連放 6/9–13。',
+    labourNote: '工人姐姐勞工假：6/9（三）端午節',
   },
   {
     idx: 7,
     label: '7月',
     title: '07 七月 · JULY',
-    img: '/calendar/previews/page-08.jpg',
+    img: '/calendar/previews/page-08.jpg?v=2',
     quote: '「香港七月出門五分鐘，化妝兩小時融晒；豆腐已經放棄扮靚，決定開冷氣融成一攤貓餅。」',
     holidays: '1日 特區紀念日',
     leaveHack: '請 1 放 4：回歸（7/1 四）請 7/2（五），連放 7/1–4。',
+    labourNote: '工人姐姐勞工假：7/1（四）香港特別行政區成立紀念日',
   },
   {
     idx: 8,
     label: '8月',
     title: '08 八月 · AUGUST',
-    img: '/calendar/previews/page-09.jpg',
+    img: '/calendar/previews/page-09.jpg?v=2',
     quote: '「暑假唔關打工仔事，但係八月風球可以關你事；八號風球？我個貓抓板已經準備好！」',
     holidays: '本月無額外公眾假期（逢星期日休息）',
     leaveHack: '靜候八號風球＋準備小朋友開學用品 🎒',
+    labourNote: '工人姐姐勞工假：本月無額外法定假日',
   },
   {
     idx: 9,
     label: '9月',
     title: '09 九月 · SEPTEMBER',
-    img: '/calendar/previews/page-10.jpg',
+    img: '/calendar/previews/page-10.jpg?v=2',
     quote: '「中秋節月餅食得多，人比月亮圓得多；唔緊要，只要企喺燈籠後面就睇唔出！」',
     holidays: '16日 中秋節翌日（15日 中秋節）',
     leaveHack: '請 1 放 4：中秋翌日（9/16 四）請 9/17，連放 9/16–19。',
+    labourNote: '工人姐姐勞工假：9/16（四）中秋節翌日',
   },
   {
     idx: 10,
     label: '10月',
     title: '10 十月 · OCTOBER',
-    img: '/calendar/previews/page-11.jpg',
+    img: '/calendar/previews/page-11.jpg?v=2',
     quote: '「十月秋高氣爽，重陽登高睇風景；爬到一半就想落山食叉燒飯，係香港人最真嘅堅持。」',
     holidays: '1日 國慶日 · 8日 重陽節（31日 萬聖節）',
     leaveHack: '請 4 放 10：請 10/4–7，串連國慶及重陽放 10/1–10！',
+    labourNote: '工人姐姐勞工假：10/1（五）國慶日、10/8（五）重陽節',
   },
   {
     idx: 11,
     label: '11月',
     title: '11 十一月 · NOVEMBER',
-    img: '/calendar/previews/page-12.jpg',
+    img: '/calendar/previews/page-12.jpg?v=2',
     quote: '「氣溫跌兩度，全香港已經拎晒羽絨出嚟；豆腐自帶毛皮大衣，行路都自帶暖氣。」',
     holidays: '本月無額外公眾假期（逢星期日休息）',
     leaveHack: '留定年假衝 12 月聖誕跨年 9 日長假！',
+    labourNote: '工人姐姐勞工假：本月無額外法定假日',
   },
   {
     idx: 12,
     label: '12月',
     title: '12 十二月 · DECEMBER',
-    img: '/calendar/previews/page-13.jpg',
+    img: '/calendar/previews/page-13.jpg?v=2',
     quote: '「年頭定嘅目標，年尾終於完成咗一項——就係成功平安活到十二月！聖誕快樂，繼續食！」',
     holidays: '25日 聖誕節 · 27日 聖誕後週一',
     leaveHack: '請 4 放 9：請 12/28–31，連聖誕及元旦放 12/25–2028/1/2！',
+    labourNote: '⚠️ 僱主二選一：12/22 冬節 或 12/25 聖誕節 ＋ 12/27 聖誕後週一（揀聖誕即連週日放 3 日！）',
   },
+];
+
+const LABOUR_HOLIDAYS_2027 = [
+  { date: '1月1日（五）', name: '元旦', isLabour: true, tip: '✅ 勞工假 · 媽媽多數同日放假' },
+  { date: '2月6日（六）', name: '農曆年初一', isLabour: true, tip: '⚠️ 連 2/7 週日＋2/8＋2/9，姐姐連放 4 日！提早備餸' },
+  { date: '2月8日（一）', name: '農曆年初三', isLabour: true, tip: '⚠️ 連放第 3 日（初二 2/7 撞週日）' },
+  { date: '2月9日（二）', name: '農曆年初四（補假）', isLabour: true, tip: '⚠️ 連放第 4 日 · 記得提早夾定開工時間' },
+  { date: '3月26日（五）', name: '耶穌受難節', isLabour: false, tip: '❌ 非勞工假（只屬銀行假，姐姐照常返工；2028年起先變勞工假）' },
+  { date: '3月27日（六）', name: '耶穌受難節翌日', isLabour: false, tip: '❌ 非勞工假（只屬銀行假，姐姐照常返工）' },
+  { date: '3月29日（一）', name: '復活節星期一', isLabour: true, tip: '⚠️ 係勞工假！連 3/28 週日姐姐連放 2 日' },
+  { date: '4月5日（一）', name: '清明節', isLabour: true, tip: '✅ 勞工假 · 連 4/4 週日姐姐連放 2 日' },
+  { date: '5月1日（六）', name: '勞動節', isLabour: true, tip: '✅ 勞工假 · 連 5/2 週日姐姐連放 2 日' },
+  { date: '5月13日（四）', name: '佛誕', isLabour: true, tip: '✅ 勞工假 · 媽媽如返銀行工同日放假' },
+  { date: '6月9日（三）', name: '端午節', isLabour: true, tip: '✅ 勞工假 · 星期三單日放假' },
+  { date: '7月1日（四）', name: '特區成立紀念日', isLabour: true, tip: '✅ 勞工假 · 星期四單日放假' },
+  { date: '9月16日（四）', name: '中秋節翌日', isLabour: true, tip: '✅ 勞工假 · 中秋正日（9/15）姐姐照常幫手煮團圓飯' },
+  { date: '10月1日（五）', name: '國慶日', isLabour: true, tip: '✅ 勞工假 · 星期五放假' },
+  { date: '10月8日（五）', name: '重陽節', isLabour: true, tip: '✅ 勞工假 · 星期五放假' },
+  { date: '12月22日（三）或 25日（六）', name: '冬節 或 聖誕節（僱主二選一）', isLabour: true, tip: '⚠️ 僱主決定放邊日！如揀 12/25 連週日＋12/27 姐姐連放 3 日' },
+  { date: '12月27日（一）', name: '聖誕節後第一個周日', isLabour: true, tip: '✅ 勞工假 · 連 12/26 週日至少連放 2 日' },
 ];
 
 const LEAVE_HACKS = [
@@ -157,7 +191,7 @@ const GEMINI_LEAVE_PROMPT = `你係我嘅香港返工媽媽 2027 年假同親子
 
 請用香港廣東話口語加清晰表格回覆，唔好作假機票價錢。`;
 
-const PDF_URL = '/downloads/Tofu-2027-HK-Holiday-Calendar.pdf';
+const PDF_URL = '/downloads/Tofu-2027-HK-Holiday-Calendar.pdf?v=2';
 const PDF_FILENAME = '2027-豆腐Tofu手繪香港假期月曆-A4.pdf';
 const SHARE_TEXT =
   '📅 2027 仲有幾日就到！免費下載《2027 豆腐 Tofu 手繪香港假期月曆》A4 高清 PDF（13 頁免註冊）🐾\n有齊香港公眾假期、農曆廿四節氣、每日宜忌、12 句爆笑打工仔豆腐金句，仲有「請 4 放 11」全年度請假攻略！\nhttps://tofu.olmamahk.com/calendar/?utm_source=whatsapp&utm_medium=social&utm_campaign=calendar_2027_push&utm_content=site_share_btn';
@@ -213,6 +247,14 @@ const calendarJsonLd = {
         },
         {
           '@type': 'Question',
+          name: '2027 年香港法定假日（勞工假）有幾多日？工人姐姐邊日放假？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '根據香港勞工處《僱傭條例》，2027 年共有 15 日法定假日（勞工假），比 17 日銀行公眾假期少咗 3 月 26 日耶穌受難節及 3 月 27 日受難節翌日；3 月 29 日復活節星期一已屬勞工假，12 月則由僱主喺冬節（12/22）或聖誕節（12/25）之間二選一。',
+          },
+        },
+        {
+          '@type': 'Question',
           name: '月曆可以印出嚟定放落 iPad 用？',
           acceptedAnswer: {
             '@type': 'Answer',
@@ -247,8 +289,8 @@ const calendarJsonLd = {
 
           <ul class="cal-highlights">
             <li>🎨 13 頁全手繪水彩插畫（封面＋1 至 12 月每頁不同豆腐造型）</li>
+            <li>🧹 <strong>新加入 2027 勞工假（法定假日 15 日）標註</strong>，提早掌握工人姐姐連放日子（如農曆新年連放 4 日！）</li>
             <li>🗓️ 標準 A4 橫版（297×210mm），屋企彩印或匯入 iPad GoodNotes 都得</li>
-            <li>✍️ 左下角預留「備注事宜」手寫位，記低小朋友返學日同家庭行程</li>
           </ul>
 
           <div class="cal-cta-row">
@@ -341,6 +383,7 @@ const calendarJsonLd = {
             </div>
             <div class="preview-badges">
               <span class="pill pill-white" id="cal-preview-holidays">📅 {CALENDAR_PAGES[0].holidays}</span>
+              <span class="pill pill-cal-sage" id="cal-preview-labour">🧹 {CALENDAR_PAGES[0].labourNote}</span>
               <span class="pill pill-cal-red" id="cal-preview-hack">✈️ {CALENDAR_PAGES[0].leaveHack}</span>
             </div>
           </div>
@@ -369,6 +412,44 @@ const calendarJsonLd = {
             ))}
           </div>
         </div>
+      </section>
+
+      <!-- 3B. 2027 HK Labour Holidays (Statutory Holidays 15 Days — Domestic Helper Leave Alert!) -->
+      <section id="labour-holidays" class="section-spacer">
+        <p class="eyebrow">返工媽媽必備 · 香港勞工處 2027 法定假日（15 日）</p>
+        <h2 class="section-title">🧹 2027 勞工假一覽表：工人姐姐放假提早安排預警</h2>
+        <p class="section-lede">
+          外傭姐姐跟<strong>法定假日（勞工假，2027 年共 15 日）</strong>放假，同銀行公眾假期（17 日）有 <strong>2 日差別</strong>！我哋已經幫你直接標註埋喺月曆 PDF 每月左下角，方便媽媽一早預留買餸、煮飯同湊仔備案。
+        </p>
+
+        <div class="card labour-alert-banner">
+          <strong>📌 返工媽媽 2027 三大重點提醒：</strong>
+          <ul>
+            <li><strong>農曆新年姐姐連放 4 日（2/6–2/9）：</strong>年初一（六）、年初三（一）、年初四補假（二）全屬勞工假，連埋 2/7 星期日休息日一連放 4 日！</li>
+            <li><strong>復活節 3/26–27 唔係勞工假，但 3/29 係！</strong>耶穌受難節（3/26）及翌日（3/27）只屬銀行假；<strong>3/29 復活節星期一係勞工假</strong>（連星期日放 2 日）。</li>
+            <li><strong>冬節（12/22）定聖誕節（12/25）由僱主二選一：</strong>如揀聖誕節，連 12/26 週日及 12/27 聖誕後週一姐姐連放 3 日。</li>
+          </ul>
+        </div>
+
+        <div class="card leave-table-card" style="margin-top: 14px;">
+          <div class="leave-grid">
+            {LABOUR_HOLIDAYS_2027.map((item) => (
+              <div class:list={['leave-row labour-row', { 'is-bank-only': !item.isLabour }]}>
+                <div class="leave-left">
+                  <span class="labour-date">{item.date}</span>
+                  <strong>{item.name}</strong>
+                </div>
+                <span class:list={['pill leave-badge', item.isLabour ? 'pill-cal-sage' : 'pill-white']}>
+                  {item.isLabour ? '✅ 勞工假' : '🏦 只屬銀行假'}
+                </span>
+                <p class="leave-detail">{item.tip}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p class="cal-micro-note" style="margin-top: 10px;">
+          💡 <strong>勞工法例小貼士：</strong>如法定假日撞正外傭休息日，須於翌日補假；僱主不可用錢代替放假。如需改期，須於原定假日前後 60 日內安排「另定假日」並給予至少 48 小時通知。詳情請以<a href="https://www.labour.gov.hk/tc/news/latest_holidays2027.htm" target="_blank" rel="noopener">香港勞工處 2027 年法定假日公告</a>為準。
+        </p>
       </section>
 
       <!-- 4. Copy-to-Gemini Annual Leave Planner Prompt -->
@@ -450,6 +531,7 @@ const calendarJsonLd = {
     const titleEl = document.getElementById('cal-preview-title');
     const quoteEl = document.getElementById('cal-preview-quote');
     const holidaysEl = document.getElementById('cal-preview-holidays');
+    const labourEl = document.getElementById('cal-preview-labour');
     const hackEl = document.getElementById('cal-preview-hack');
     const statusEl = document.getElementById('cal-pager-status');
     const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-page-idx]'));
@@ -465,6 +547,7 @@ const calendarJsonLd = {
       if (titleEl) titleEl.textContent = p.title;
       if (quoteEl) quoteEl.textContent = p.quote;
       if (holidaysEl) holidaysEl.textContent = `📅 ${p.holidays}`;
+      if (labourEl) labourEl.textContent = `🧹 ${p.labourNote}`;
       if (hackEl) hackEl.textContent = `✈️ ${p.leaveHack}`;
       if (statusEl) statusEl.textContent = `${currentIdx + 1} / ${pages.length}`;
 
@@ -814,6 +897,40 @@ const calendarJsonLd = {
     margin: 0;
     font-size: 14.5px;
     color: var(--ink-body);
+  }
+
+  .labour-alert-banner {
+    padding: 18px 22px;
+    background: #F4F8F4;
+    border-color: #C9DFCE;
+    color: var(--ink);
+  }
+
+  .labour-alert-banner ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 5px;
+    font-size: 14.5px;
+  }
+
+  .labour-row {
+    grid-template-columns: 270px 128px 1fr;
+  }
+
+  .labour-row.is-bank-only {
+    opacity: 0.82;
+  }
+
+  .labour-date {
+    display: inline-block;
+    min-width: 112px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--surface-warm);
+    color: var(--ink);
   }
 
   /* Gemini box */

@@ -13,10 +13,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install poppler-utils
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install poppler-utils, Noto CJK font, and PyMuPDF
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils
+          sudo apt-get install -y -qq poppler-utils fonts-noto-cjk
+          pip install --no-cache-dir pymupdf
+
+      - name: Stamp 2027 HK Labour Holiday (勞工假) remarks onto calendar PDF
+        run: |
+          # Restore clean original PDF from commit b137bce before stamping so reruns never double-stamp
+          git checkout b137bce -- public/downloads/Tofu-2027-HK-Holiday-Calendar.pdf
+          python3 scripts/add-labour-holidays-pdf.py
 
       - name: Render all 13 calendar pages to web-optimized JPG previews
         run: |
@@ -26,15 +38,15 @@ jobs:
             public/calendar/previews/page
           ls -lh public/calendar/previews/
 
-      - name: Commit generated preview images to main
+      - name: Commit updated PDF and preview images to main
         run: |
           git config user.name "Tofu Media Bot"
           git config user.email "bot@olmamahk.com"
-          git add public/calendar/previews/
+          git add public/downloads/Tofu-2027-HK-Holiday-Calendar.pdf public/calendar/previews/
           if git diff --cached --quiet; then
-            echo "No preview changes."
+            echo "No calendar changes."
           else
-            git commit -m "feat(calendar): render 13 web-optimized JPG previews for 2027 Tofu calendar"
+            git commit -m "feat(calendar): add 2027 HK Labour Holiday (勞工假) remarks to PDF and previews"
             git pull --rebase origin main
             git push
           fi
