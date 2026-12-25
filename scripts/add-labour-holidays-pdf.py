@@ -69,9 +69,9 @@ def main():
         shape.finish(color=(0.76, 0.85, 0.78), fill=(0.93, 0.96, 0.93), width=0.7)
         shape.commit()
 
-        # Fit text crisply inside the pill
-        text_rect = fitz.Rect(box.x0 + 5, box.y0 + 3, box.x1 - 4, box.y1 - 2)
-        fontsize = 7.4 if len(note) <= 22 else 6.7
+        # Fit text crisply & vertically centered inside the sage pill
+        text_rect = fitz.Rect(box.x0 + 6, box.y0 + 7.5, box.x1 - 5, box.y1 - 2)
+        fontsize = 7.6 if len(note) <= 22 else 6.8
         page.insert_textbox(
             text_rect,
             note,
@@ -83,9 +83,12 @@ def main():
         )
         print(f"[pdf] Page {page_num:02d}: stamped '{note}' ({w:.0f}x{h:.0f})")
 
+    # Subset embedded CJK font to only stamped glyphs so PDF stays ~7.6 MB for fast mobile downloads
+    doc.subset_fonts()
+
     with tempfile.TemporaryDirectory() as tmpdir:
         out_tmp = Path(tmpdir) / PDF_PATH.name
-        doc.save(str(out_tmp), garbage=3, deflate=True)
+        doc.save(str(out_tmp), garbage=4, deflate=True)
         doc.close()
         shutil.move(str(out_tmp), str(PDF_PATH))
 
