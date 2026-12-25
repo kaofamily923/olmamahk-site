@@ -1,0 +1,40 @@
+name: Render 2027 Calendar Preview Images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-previews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install poppler-utils
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+
+      - name: Render all 13 calendar pages to web-optimized JPG previews
+        run: |
+          mkdir -p public/calendar/previews
+          pdftoppm -jpeg -jpegopt quality=84 -scale-to-x 1100 -scale-to-y -1 \
+            public/downloads/Tofu-2027-HK-Holiday-Calendar.pdf \
+            public/calendar/previews/page
+          ls -lh public/calendar/previews/
+
+      - name: Commit generated preview images to main
+        run: |
+          git config user.name "Tofu Media Bot"
+          git config user.email "bot@olmamahk.com"
+          git add public/calendar/previews/
+          if git diff --cached --quiet; then
+            echo "No preview changes."
+          else
+            git commit -m "feat(calendar): render 13 web-optimized JPG previews for 2027 Tofu calendar"
+            git pull --rebase origin main
+            git push
+          fi
