@@ -192,6 +192,66 @@ const GEMINI_LEAVE_PROMPT = `你係我嘅香港返工媽媽 2027 年假同親子
 請用香港廣東話口語加清晰表格回覆，唔好作假機票價錢。`;
 
 const PDF_URL = '/downloads/Tofu-2027-HK-Holiday-Calendar.pdf?v=2';
+
+const DIY_MONTH_SCENES: Record<number, string> = {
+  1: '冬日溫馨窗邊、暖色紅頸巾、小梅花瓶與熱茶',
+  2: '農曆新年賀年金桔盆栽、紅色賀年小飾物與暖色燈籠',
+  3: '春日粉紅櫻花樹下、青草地小花與飛舞蝴蝶',
+  4: '四月微雨、透明小雨傘、淡紫小花與柔和雨滴倒影',
+  5: '暖陽草地格仔野餐墊、草帽與新鮮紅士多啤梨籃',
+  6: '端午節傳統青葉糭、清茶荷花瓷碗與夏日暖木枱',
+  7: '香港夏日陽光沙灘毛巾、可愛太陽眼鏡、冰凍西瓜片與藍海',
+  8: '燦爛金黃向日葵花田、溫暖夏日陽光與小蝴蝶',
+  9: '中秋滿月溫馨露台、發光兔仔燈籠與月餅茶點',
+  10: '秋日金黃楓葉小徑、暖色針織冷帽與飄落秋葉',
+  11: '初冬厚暖針織毛氈、熱朱古力綿花糖與柔和秋葉',
+  12: '溫馨閃亮聖誕樹、紅金禮物盒與可愛紅白聖誕帽',
+};
+
+const DIY_SUBJECTS = [
+  {
+    id: 'pet',
+    label: '🐾 毛孩（貓貓／狗狗）',
+    intro: '將上載相片入面嘅毛孩（貓貓／狗狗）畫成月曆主角，保留佢嘅毛色、斑紋、五官神態同可愛特徵。',
+  },
+  {
+    id: 'family',
+    label: '👨‍👩‍👧 屋企人／親子合照',
+    intro: '將上載相片入面嘅屋企人／親子畫成溫馨月曆主角，保留佢哋嘅髮型、神韻、衣著氣質同甜蜜互動。',
+  },
+  {
+    id: 'kid',
+    label: '👶 小朋友（支援無相文字模式）',
+    intro: '畫一個溫馨可愛嘅香港小朋友角色做月曆主角（如唔想上載小朋友真人相，請將括號換成外貌描述：［例如：5歲短髮小朋友，笑得好開心，著暖米色針織冷衫］；如有上載相片，請保留髮型與神韻）。',
+  },
+];
+
+const DIY_STYLES = [
+  {
+    id: 'watercolor',
+    name: '溫柔水彩繪本風（豆腐月曆原版）',
+    shortName: '🎨 溫柔水彩繪本風',
+    code: "warm hand-painted watercolor children's storybook illustration, soft pastel brush strokes, delicate botanical accents, cozy cream watercolor paper texture",
+  },
+  {
+    id: '3d',
+    name: '3D 治癒公仔風',
+    shortName: '✨ 3D 治癒公仔風',
+    code: 'cute 3D Pixar-inspired soft matte vinyl toy illustration, warm sunlit cozy studio lighting, gentle pastel colors, soft rounded features',
+  },
+  {
+    id: 'japanese',
+    name: '日系清新插畫風',
+    shortName: '🌸 日系清新插畫風',
+    code: 'warm Japanese lifestyle magazine editorial illustration, clean gentle brown ink outlines, soft airy watercolor washes, peaceful everyday aesthetic',
+  },
+  {
+    id: 'korean',
+    name: '韓系手繪蠟筆風',
+    shortName: '🖍️ 韓系手繪蠟筆風',
+    code: 'cute Korean pastel colored-pencil and soft crayon storybook illustration, warm textured cream paper, gentle sweet expressive faces',
+  },
+];
 const PDF_FILENAME = '2027-豆腐Tofu手繪香港假期月曆-A4.pdf';
 const SHARE_TEXT =
   '📅 2027 仲有幾日就到！免費下載《2027 豆腐 Tofu 手繪香港假期月曆》A4 高清 PDF（13 頁免註冊）🐾\n有齊香港公眾假期、農曆廿四節氣、每日宜忌、12 句爆笑打工仔豆腐金句，仲有「請 4 放 11」全年度請假攻略！\nhttps://tofu.olmamahk.com/calendar/?utm_source=whatsapp&utm_medium=social&utm_campaign=calendar_2027_push&utm_content=site_share_btn';
@@ -300,20 +360,23 @@ const calendarJsonLd = {
               download={PDF_FILENAME}
               data-cal-loc="hero_primary"
             >
-              📥 免費下載完整 A4 PDF（7.6 MB）
+              📥 免費下載完整 A4 PDF（13 頁）
+            </a>
+            <a class="btn btn-outline" href="#diy-calendar">
+              🎨 免費整自己相月曆 ↓
             </a>
             <a
-              class="btn btn-outline"
+              class="btn btn-outline btn-sm"
               href={WA_SHARE_URL}
               target="_blank"
               rel="noopener"
               data-location="calendar_hero_wa"
               id="cal-wa-share-btn"
             >
-              📤 WhatsApp 分享畀同事/朋友
+              📤 WhatsApp 分享
             </a>
             <button type="button" class="btn btn-outline btn-sm" id="cal-copy-share-btn">
-              📋 複製分享連結
+              📋 複製連結
             </button>
           </div>
           <p class="cal-micro-note">
@@ -385,6 +448,178 @@ const calendarJsonLd = {
               <span class="pill pill-white" id="cal-preview-holidays">📅 {CALENDAR_PAGES[0].holidays}</span>
               <span class="pill pill-cal-sage" id="cal-preview-labour">🧹 {CALENDAR_PAGES[0].labourNote}</span>
               <span class="pill pill-cal-red" id="cal-preview-hack">✈️ {CALENDAR_PAGES[0].leaveHack}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2B. Interactive DIY Custom Calendar Maker (3 Subjects x 4 Art Styles + Live Browser Photo Editor) -->
+      <section id="diy-calendar" class="section-spacer">
+        <div class="card diy-cal-shell">
+          <div class="diy-cal-head">
+            <div class="badge-row">
+              <span class="pill pill-cal-red">🎨 免費自訂 · 毛孩 / 小朋友 / 親子家庭都合用</span>
+              <span class="pill pill-cal-sage">🔒 100% 本機處理 · 相片絕不上載伺服器</span>
+            </div>
+            <h2 class="section-title" style="margin-bottom: 6px;">
+              🎨 3 分鐘 DIY：將你嘅毛孩、小朋友或全家福放落 2027 月曆！
+            </h2>
+            <p class="section-lede" style="margin-bottom: 0;">
+              可以直接揀手機相放落月曆，亦可以先用下面<strong>「3 種主角 × 4 款畫風」免費 Gemini 咒語</strong>將相片變手繪水彩再放落月曆框，保留晒全部香港公眾假期、勞工假同宜忌！
+            </p>
+          </div>
+
+          <!-- Part 1: 3 Subjects x 4 Styles Gemini Prompt -->
+          <div class="diy-part-block">
+            <div class="diy-step-heading">
+              <span class="diy-step-badge">步驟 1（選用）</span>
+              <h3>揀主角同畫風 → 複製去免費 Gemini 變身月曆插畫</h3>
+            </div>
+
+            <div class="diy-selector-row">
+              <div class="diy-selector-group">
+                <span class="diy-mini-label">① 揀主角：</span>
+                <div class="diy-chip-row" id="diy-subject-chips">
+                  {DIY_SUBJECTS.map((sub, i) => (
+                    <button
+                      type="button"
+                      class:list={['diy-pill-btn', { active: i === 0 }]}
+                      data-diy-subject={sub.id}
+                    >
+                      {sub.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="diy-selector-group">
+                <span class="diy-mini-label">② 揀 4 款畫風：</span>
+                <div class="diy-style-grid" id="diy-style-chips">
+                  {DIY_STYLES.map((st, i) => (
+                    <button
+                      type="button"
+                      class:list={['diy-style-card', { active: i === 0 }]}
+                      data-diy-style={st.id}
+                    >
+                      <strong>{st.shortName}</strong>
+                      <span>{i === 0 ? '原版豆腐畫風 · 已套用' : '撳一下切換'}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="diy-prompt-card">
+              <div class="diy-prompt-top">
+                <strong>
+                  Gemini 出圖咒語（<span id="diy-prompt-meta">1月 · 毛孩 · 溫柔水彩繪本風</span>）
+                </strong>
+                <button type="button" class="btn btn-sm" id="copy-diy-cal-prompt-btn">
+                  📋 一鍵複製出圖咒語
+                </button>
+              </div>
+              <pre class="prompt-code-box" id="diy-cal-prompt-box"></pre>
+            </div>
+            <p class="diy-privacy-tip">
+              🛡️ <strong>私隱貼士：</strong>小朋友唔想上載真人相？揀「👶 小朋友」直接改括號入面嘅髮型同衣著文字就畫到卡通！唔想用 Gemini，直接跳去下面「步驟 2」揀手機普通相一樣超靚。
+            </p>
+          </div>
+
+          <!-- Part 2: Live Client-Side Photo & Text Customizer -->
+          <div class="diy-part-block" style="margin-top: 22px;">
+            <div class="diy-step-heading">
+              <span class="diy-step-badge">步驟 2</span>
+              <h3>即時合成你嘅專屬 2027 香港假期月曆（A4 高清即下載）</h3>
+            </div>
+
+            <div class="diy-editor-grid">
+              <!-- Controls -->
+              <div class="diy-controls-col">
+                <div class="diy-field">
+                  <label for="diy-month-select">選擇月份（同步上方 Gemini 季節場景）</label>
+                  <select id="diy-month-select">
+                    {CALENDAR_PAGES.slice(1).map((p) => (
+                      <option value={String(p.idx)}>{p.label} · {p.title.split('·')[1]?.trim() || ''}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div class="diy-field">
+                  <label for="diy-photo-input">上載你嘅相片（手機相 / Gemini 插畫都得）</label>
+                  <div class="diy-upload-row">
+                    <label for="diy-photo-input" class="btn btn-cal-primary btn-sm diy-upload-trigger">
+                      📸 揀選相片（本機處理）
+                    </label>
+                    <input id="diy-photo-input" type="file" accept="image/*" hidden />
+                    <button type="button" class="btn btn-outline btn-sm" id="diy-reset-photo-btn" hidden>
+                      🗑️ 恢復豆腐原圖
+                    </button>
+                  </div>
+                  <span class="diy-field-hint" id="diy-photo-status">
+                    🔒 相片只喺你部手機／電腦運算，完全唔會上載伺服器。
+                  </span>
+                </div>
+
+                <div class="diy-sliders-box" id="diy-sliders-box">
+                  <div class="diy-slider-row">
+                    <label for="diy-zoom">縮放大小 <span id="diy-zoom-val">100%</span></label>
+                    <input id="diy-zoom" type="range" min="100" max="220" value="100" />
+                  </div>
+                  <div class="diy-slider-row">
+                    <label for="diy-pan-x">左右位置</label>
+                    <input id="diy-pan-x" type="range" min="-50" max="50" value="0" />
+                  </div>
+                  <div class="diy-slider-row">
+                    <label for="diy-pan-y">上下位置</label>
+                    <input id="diy-pan-y" type="range" min="-50" max="50" value="0" />
+                  </div>
+                  <label class="diy-checkbox-row">
+                    <input id="diy-soft-frame" type="checkbox" checked />
+                    <span>✨ 加上柔和奶油水彩柔邊（令普通相更融入月曆）</span>
+                  </label>
+                </div>
+
+                <div class="diy-field">
+                  <label for="diy-custom-quote">自訂頂部金句（選填 · 留空保留原版豆腐金句）</label>
+                  <input
+                    id="diy-custom-quote"
+                    type="text"
+                    maxlength="42"
+                    placeholder="例如：樂樂一家 2027 開開心心、準時放工！"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="diy-field">
+                  <label for="diy-custom-note">加一句「備注事宜」提醒（選填）</label>
+                  <input
+                    id="diy-custom-note"
+                    type="text"
+                    maxlength="24"
+                    placeholder="例如：15/1 樂樂生日 🎂"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="diy-export-actions">
+                  <button type="button" class="btn btn-cal-primary btn-full" id="diy-export-btn">
+                    📥 儲存／下載專屬 A4 高清月曆（JPG）
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm btn-full" id="diy-direct-dl-btn">
+                    💾 直接下載圖片檔（電腦推薦）
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Canvas Preview -->
+              <div class="diy-canvas-col">
+                <div class="diy-canvas-frame">
+                  <canvas id="diy-cal-canvas" width="2200" height="1556" aria-label="2027 自訂月曆即時預覽"></canvas>
+                </div>
+                <p class="diy-canvas-caption">
+                  ✨ 實時 A4 高清預覽（2200×1556px）：已完整保留 2027 香港公眾假期、農曆宜忌、放假攻略及左下角「勞工假」提示！
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -517,8 +752,11 @@ const calendarJsonLd = {
     </div>
   </section>
 
-  <script define:vars={{ CALENDAR_PAGES }}>
+  <script define:vars={{ CALENDAR_PAGES, DIY_MONTH_SCENES, DIY_SUBJECTS, DIY_STYLES }}>
     window.__CAL_PAGES = CALENDAR_PAGES;
+    window.__DIY_SCENES = DIY_MONTH_SCENES;
+    window.__DIY_SUBJECTS = DIY_SUBJECTS;
+    window.__DIY_STYLES = DIY_STYLES;
   </script>
 
   <script>
@@ -622,6 +860,338 @@ const calendarJsonLd = {
         });
       }
     });
+
+    // =========================================================================
+    // DIY Custom 2027 Calendar Maker (3 Subjects x 4 Art Styles + Local Canvas)
+    // =========================================================================
+    const diyScenes = (window as any).__DIY_SCENES || {};
+    const diySubjects = (window as any).__DIY_SUBJECTS || [];
+    const diyStyles = (window as any).__DIY_STYLES || [];
+
+    const diyMonthSelect = document.getElementById('diy-month-select') as HTMLSelectElement | null;
+    const diyPromptBox = document.getElementById('diy-cal-prompt-box');
+    const diyPromptMeta = document.getElementById('diy-prompt-meta');
+    const copyDiyPromptBtn = document.getElementById('copy-diy-cal-prompt-btn') as HTMLButtonElement | null;
+    const subjectBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-diy-subject]'));
+    const styleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-diy-style]'));
+
+    const photoInput = document.getElementById('diy-photo-input') as HTMLInputElement | null;
+    const resetPhotoBtn = document.getElementById('diy-reset-photo-btn') as HTMLButtonElement | null;
+    const photoStatus = document.getElementById('diy-photo-status');
+    const zoomInput = document.getElementById('diy-zoom') as HTMLInputElement | null;
+    const zoomVal = document.getElementById('diy-zoom-val');
+    const panXInput = document.getElementById('diy-pan-x') as HTMLInputElement | null;
+    const panYInput = document.getElementById('diy-pan-y') as HTMLInputElement | null;
+    const softFrameCheck = document.getElementById('diy-soft-frame') as HTMLInputElement | null;
+    const customQuoteInput = document.getElementById('diy-custom-quote') as HTMLInputElement | null;
+    const customNoteInput = document.getElementById('diy-custom-note') as HTMLInputElement | null;
+    const exportBtn = document.getElementById('diy-export-btn') as HTMLButtonElement | null;
+    const directDlBtn = document.getElementById('diy-direct-dl-btn') as HTMLButtonElement | null;
+    const canvas = document.getElementById('diy-cal-canvas') as HTMLCanvasElement | null;
+    const ctx = canvas?.getContext('2d') || null;
+
+    let selectedMonth = 1; // 1..12
+    let selectedSubjectId = 'pet';
+    let selectedStyleId = 'watercolor';
+    let basePageImg: HTMLImageElement | null = null;
+    let userPhotoImg: HTMLImageElement | null = null;
+    const baseImgCache = new Map<number, HTMLImageElement>();
+
+    function getDiyPrompt(): string {
+      const sub = diySubjects.find((s: any) => s.id === selectedSubjectId) || diySubjects[0];
+      const st = diyStyles.find((s: any) => s.id === selectedStyleId) || diyStyles[0];
+      const scene = diyScenes[selectedMonth] || '溫馨香港日常小景';
+      return `${sub.intro}
+畫風：${st.code}。
+場景與氣氛（2027 年 ${selectedMonth} 月香港季節主題）：${scene}，色調溫暖柔和（奶油米白、鼠尾草綠、暖紅點綴），充滿治癒日常感。
+構圖要求：4:5 直向方框構圖，主角置中佔畫面主要空間，畫面乾淨留白，**唔好喺圖入面加任何中英文文字、日期或水印**（因為之後會直接放入 2027 香港假期月曆相框）。`;
+    }
+
+    function syncDiyPrompt() {
+      const sub = diySubjects.find((s: any) => s.id === selectedSubjectId) || diySubjects[0];
+      const st = diyStyles.find((s: any) => s.id === selectedStyleId) || diyStyles[0];
+      if (diyPromptBox) diyPromptBox.textContent = getDiyPrompt();
+      if (diyPromptMeta) {
+        const subShort = sub.label.replace(/^[^\s]+\s*/, '').split('（')[0];
+        diyPromptMeta.textContent = `${selectedMonth}月 · ${subShort} · ${st.name}`;
+      }
+    }
+
+    function drawRoundedRectPath(
+      c: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      r: number
+    ) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r);
+      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r);
+      c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function renderDiyCanvas() {
+      if (!canvas || !ctx || !basePageImg) return;
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(basePageImg, 0, 0, W, H);
+
+      // 1. Replace Eunice's left watercolor box with visitor's photo (if uploaded)
+      if (userPhotoImg) {
+        const fx = W * 0.0365;
+        const fy = H * 0.181;
+        const fw = W * 0.2495;
+        const fh = H * 0.3945;
+        const fr = W * 0.011;
+
+        ctx.save();
+        drawRoundedRectPath(ctx, fx, fy, fw, fh, fr);
+        ctx.clip();
+
+        ctx.fillStyle = '#FAF8F4';
+        ctx.fillRect(fx, fy, fw, fh);
+
+        const zoom = Number(zoomInput?.value || '100') / 100;
+        const panX = Number(panXInput?.value || '0') / 100;
+        const panY = Number(panYInput?.value || '0') / 100;
+
+        const imgAspect = userPhotoImg.naturalWidth / Math.max(1, userPhotoImg.naturalHeight);
+        const frameAspect = fw / fh;
+        let drawW = fw;
+        let drawH = fh;
+        if (imgAspect > frameAspect) {
+          drawH = fh * zoom;
+          drawW = drawH * imgAspect;
+        } else {
+          drawW = fw * zoom;
+          drawH = drawW / imgAspect;
+        }
+
+        const dx = fx + (fw - drawW) / 2 + panX * fw * 0.55;
+        const dy = fy + (fh - drawH) / 2 + panY * fh * 0.55;
+        ctx.drawImage(userPhotoImg, dx, dy, drawW, drawH);
+
+        // Optional cozy watercolor cream soft edge so normal phone photos blend seamlessly
+        if (softFrameCheck?.checked) {
+          const grad = ctx.createRadialGradient(
+            fx + fw / 2,
+            fy + fh / 2,
+            Math.min(fw, fh) * 0.34,
+            fx + fw / 2,
+            fy + fh / 2,
+            Math.max(fw, fh) * 0.66
+          );
+          grad.addColorStop(0, 'rgba(250, 248, 244, 0)');
+          grad.addColorStop(0.78, 'rgba(250, 248, 244, 0.10)');
+          grad.addColorStop(1, 'rgba(250, 248, 244, 0.58)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(fx, fy, fw, fh);
+        }
+        ctx.restore();
+
+        // Crisp subtle frame rim matching Eunice's calendar style
+        ctx.save();
+        drawRoundedRectPath(ctx, fx, fy, fw, fh, fr);
+        ctx.strokeStyle = 'rgba(218, 206, 194, 0.85)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Optional custom top quote
+      const customQuote = (customQuoteInput?.value || '').trim();
+      if (customQuote) {
+        const qx = W * 0.114;
+        const qy = H * 0.043;
+        const qw = W * 0.72;
+        const qh = H * 0.039;
+        ctx.save();
+        ctx.fillStyle = '#FAF3EC';
+        ctx.fillRect(qx, qy, qw, qh);
+        ctx.fillStyle = '#463529';
+        ctx.font = '600 31px "Chiron Hei HK", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`「${customQuote.replace(/^[「『]+|[」』]+$/g, '')}」`, qx + 12, qy + qh / 2 + 1, qw - 24);
+        ctx.restore();
+      }
+
+      // 3. Optional custom personal reminder in 備注事宜 (Line 2 on Feb to keep Eunice's 4/2 note!)
+      const customNote = (customNoteInput?.value || '').trim();
+      if (customNote) {
+        const nx = W * 0.044;
+        const ny = selectedMonth === 2 ? H * 0.806 : H * 0.775;
+        ctx.save();
+        ctx.fillStyle = '#5B4739';
+        ctx.font = '500 28px "LXGW WenKai TC", "Chiron Hei HK", "Noto Sans TC", sans-serif';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(customNote, nx, ny, W * 0.236);
+        ctx.restore();
+      }
+    }
+
+    function loadBaseMonth(monthNum: number) {
+      selectedMonth = monthNum;
+      syncDiyPrompt();
+      const cached = baseImgCache.get(monthNum);
+      if (cached && cached.complete) {
+        basePageImg = cached;
+        renderDiyCanvas();
+        return;
+      }
+      const pageFileNum = String(monthNum + 1).padStart(2, '0');
+      const img = new Image();
+      img.onload = () => {
+        baseImgCache.set(monthNum, img);
+        if (selectedMonth === monthNum) {
+          basePageImg = img;
+          renderDiyCanvas();
+        }
+      };
+      img.src = `/calendar/previews/page-${pageFileNum}.jpg?v=2`;
+    }
+
+    subjectBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSubjectId = btn.dataset.diySubject || 'pet';
+        subjectBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        syncDiyPrompt();
+      });
+    });
+
+    styleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedStyleId = btn.dataset.diyStyle || 'watercolor';
+        styleBtns.forEach((b) => {
+          const isCur = b === btn;
+          b.classList.toggle('active', isCur);
+          const span = b.querySelector('span');
+          if (span) span.textContent = isCur ? '已套用 ✓' : '撳一下切換';
+        });
+        syncDiyPrompt();
+      });
+    });
+
+    copyDiyPromptBtn?.addEventListener('click', async () => {
+      const ok = await (window as any).copyToClipboard?.(
+        getDiyPrompt(),
+        '已複製月曆插畫咒語！貼去免費版 Gemini 就出到圖 ✨'
+      );
+      if (ok && copyDiyPromptBtn) {
+        const orig = copyDiyPromptBtn.textContent;
+        copyDiyPromptBtn.textContent = '已複製 ✓';
+        setTimeout(() => {
+          copyDiyPromptBtn.textContent = orig;
+        }, 1600);
+        (window as any).trackEvent?.('diy_prompt_copy', {
+          item_label: `calendar_${selectedSubjectId}_${selectedStyleId}`,
+          button_location: 'calendar_diy_prompt',
+        });
+      }
+    });
+
+    diyMonthSelect?.addEventListener('change', () => {
+      loadBaseMonth(Number(diyMonthSelect.value || '1'));
+    });
+
+    photoInput?.addEventListener('change', () => {
+      const file = photoInput.files?.[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        userPhotoImg = img;
+        if (zoomInput) zoomInput.value = '100';
+        if (zoomVal) zoomVal.textContent = '100%';
+        if (panXInput) panXInput.value = '0';
+        if (panYInput) panYInput.value = '0';
+        if (resetPhotoBtn) resetPhotoBtn.hidden = false;
+        if (photoStatus) photoStatus.textContent = `✅ 已套用「${file.name}」（只喺本機預覽，冇上載伺服器）`;
+        renderDiyCanvas();
+        URL.revokeObjectURL(objUrl);
+      };
+      img.src = objUrl;
+    });
+
+    resetPhotoBtn?.addEventListener('click', () => {
+      userPhotoImg = null;
+      if (photoInput) photoInput.value = '';
+      if (resetPhotoBtn) resetPhotoBtn.hidden = true;
+      if (photoStatus) photoStatus.textContent = '🔒 相片只喺你部手機／電腦運算，完全唔會上載伺服器。';
+      renderDiyCanvas();
+    });
+
+    zoomInput?.addEventListener('input', () => {
+      if (zoomVal) zoomVal.textContent = `${zoomInput.value}%`;
+      renderDiyCanvas();
+    });
+    panXInput?.addEventListener('input', renderDiyCanvas);
+    panYInput?.addEventListener('input', renderDiyCanvas);
+    softFrameCheck?.addEventListener('change', renderDiyCanvas);
+    customQuoteInput?.addEventListener('input', renderDiyCanvas);
+    customNoteInput?.addEventListener('input', renderDiyCanvas);
+
+    async function exportCustomCalendar(preferNativeShare: boolean) {
+      if (!canvas) return;
+      renderDiyCanvas();
+      const fileName = `2027-自訂豆腐香港假期月曆-${String(selectedMonth).padStart(2, '0')}月.jpg`;
+      canvas.toBlob(
+        async (blob) => {
+          if (!blob) {
+            (window as any).showToast?.('未能匯出圖片，請再試一次');
+            return;
+          }
+          supabase.from('sticker_events').insert({ sticker_id: 'cal2027', action: 'download' }).then(() => {});
+          (window as any).trackEvent?.('calendar_download', {
+            item_label: `custom_month_${String(selectedMonth).padStart(2, '0')}_${userPhotoImg ? 'custom_photo' : 'tofu_art'}`,
+            file_type: 'jpg',
+            button_location: 'calendar_diy_maker',
+          });
+
+          if (preferNativeShare) {
+            const file = new File([blob], fileName, { type: 'image/jpeg' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({
+                  files: [file],
+                  title: `我的 2027 年 ${selectedMonth} 月香港假期月曆`,
+                });
+                (window as any).showToast?.('已開啟分享選單！揀「儲存影像」即可直接入相簿 📅');
+                return;
+              } catch (err: any) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+          }
+
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          (window as any).showToast?.(`已下載你嘅專屬 2027 年 ${selectedMonth} 月月曆！🎨📅`);
+        },
+        'image/jpeg',
+        0.94
+      );
+    }
+
+    exportBtn?.addEventListener('click', () => exportCustomCalendar(true));
+    directDlBtn?.addEventListener('click', () => exportCustomCalendar(false));
+
+    // Initialize DIY customizer on Jan (Month 1)
+    loadBaseMonth(1);
   </script>
 </BaseLayout>
 
@@ -1037,15 +1607,298 @@ const calendarJsonLd = {
     line-height: 1.65;
   }
 
+  /* DIY Custom Calendar Maker */
+  .diy-cal-shell {
+    padding: 26px;
+    border: 1.5px solid #E4D6CA;
+    background: linear-gradient(180deg, #FFFDF9 0%, #FAF7F2 100%);
+  }
+
+  .diy-cal-head {
+    margin-bottom: 20px;
+  }
+
+  .diy-part-block {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .diy-step-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .diy-step-heading h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .diy-step-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: #2F5D46;
+    color: #FFFDF9;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .diy-selector-row {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .diy-mini-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .diy-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .diy-pill-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-warm);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .diy-pill-btn.active {
+    background: #B83B35;
+    border-color: #B83B35;
+    color: #FFFDF9;
+  }
+
+  .diy-style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .diy-style-card {
+    text-align: left;
+    border: 1px solid var(--line);
+    background: #FFFDF9;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .diy-style-card strong {
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .diy-style-card span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .diy-style-card.active {
+    border-color: #2F5D46;
+    background: #EFF6F1;
+    box-shadow: 0 0 0 2px rgba(47, 93, 70, 0.15);
+  }
+
+  .diy-style-card.active span {
+    color: #2F5D46;
+    font-weight: 700;
+  }
+
+  .diy-prompt-card {
+    border: 1px solid var(--line-sage);
+    border-radius: var(--radius-sm);
+    background: #F6FAF6;
+    padding: 12px 14px;
+  }
+
+  .diy-prompt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .diy-privacy-tip {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .diy-editor-grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .diy-controls-col {
+    display: grid;
+    gap: 14px;
+  }
+
+  .diy-field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .diy-field > label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .diy-field select,
+  .diy-field input[type='text'] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: #FFFDF9;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  .diy-upload-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .diy-upload-trigger {
+    cursor: pointer;
+  }
+
+  .diy-field-hint {
+    font-size: 12px;
+    color: #2F5D46;
+  }
+
+  .diy-sliders-box {
+    background: #FAF8F4;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .diy-slider-row {
+    display: grid;
+    gap: 3px;
+  }
+
+  .diy-slider-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-body);
+  }
+
+  .diy-slider-row input[type='range'] {
+    width: 100%;
+    accent-color: #2F5D46;
+  }
+
+  .diy-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+    padding-top: 2px;
+  }
+
+  .diy-export-actions {
+    display: grid;
+    gap: 8px;
+  }
+
+  .diy-canvas-frame {
+    background: #F6F2EC;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(70, 53, 41, 0.08);
+  }
+
+  #diy-cal-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .diy-canvas-caption {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
   @media (max-width: 860px) {
     .cal-hero {
       grid-template-columns: 1fr;
       padding: 20px;
     }
 
-    .leave-row {
+    .leave-row,
+    .labour-row {
       grid-template-columns: 1fr;
       gap: 6px;
+    }
+
+    .diy-editor-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .diy-style-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .diy-cal-shell {
+      padding: 16px 14px;
+    }
+
+    .diy-part-block {
+      padding: 14px;
+    }
+
+    .diy-style-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
