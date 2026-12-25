@@ -54,11 +54,11 @@ const canonicalUrl = `https://${SITE.domain}${currentPath}`;
     />
   </head>
   <body>
-    {!currentPath.startsWith('/stickers') && (
-      <a class="promo-bar" href="/stickers/">
+    {!currentPath.startsWith('/stickers') && !currentPath.startsWith('/calendar') && (
+      <a class="promo-bar" href="/calendar/">
         <div class="wrap promo-bar-inner">
           <span class="promo-bar-text">
-            🎄 <strong>聖誕限定登場：</strong>免費攞 12 款豆腐搞笑廣東話有聲 WhatsApp Sticker ＋ 拆 Santa Tofu 聖誕盲盒！
+            📅 <strong>2027 新登場：</strong>免費下載《2027 豆腐手繪香港假期月曆》A4 PDF（附「請 4 放 11」請假攻略＋宜忌）！
           </span>
           <span class="promo-bar-cta">即刻免費拎 →</span>
         </div>
@@ -81,6 +81,9 @@ const canonicalUrl = `https://${SITE.domain}${currentPath}`;
           </span>
         </a>
         <nav class="main-nav" aria-label="主要導覽">
+          <a href="/calendar/" class:list={[{ 'nav-pill': true, active: currentPath.startsWith('/calendar') }]}>
+            📅 2027 月曆
+          </a>
           <a href="/stickers/" class:list={[{ 'nav-pill': true, active: currentPath.startsWith('/stickers') }]}>
             🐾 免費貼圖
           </a>

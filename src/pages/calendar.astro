@@ -1,0 +1,934 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+interface CalendarPage {
+  idx: number;
+  label: string;
+  title: string;
+  img: string;
+  quote: string;
+  holidays: string;
+  leaveHack: string;
+}
+
+const CALENDAR_PAGES: CalendarPage[] = [
+  {
+    idx: 0,
+    label: '封面',
+    title: '丁未羊年 · 2027 豆腐 Tofu 手繪香港假期月曆',
+    img: '/calendar/previews/page-01.jpg',
+    quote: '丁未羊年 · 豆腐陪你笑住過！全套 13 頁 A4 橫版手繪水彩插畫，印出嚟或放落 iPad GoodNotes 都超靚。',
+    holidays: '農曆及節氣據香港天文台 · 公眾假期據香港政府憲報',
+    leaveHack: '全年共有 8 大自製長假攻略（最高「請 4 放 11」！）',
+  },
+  {
+    idx: 1,
+    label: '1月',
+    title: '01 一月 · JANUARY',
+    img: '/calendar/previews/page-02.jpg',
+    quote: '「新年許願唔好太多，例如『減肥』同『準時返工』，上天見到都會笑住幫你取消。」',
+    holidays: '1日 元旦',
+    leaveHack: '免請假：1月1日（五）元旦，連放 3 日（1/1–1/3）。',
+  },
+  {
+    idx: 2,
+    label: '2月',
+    title: '02 二月 · FEBRUARY',
+    img: '/calendar/previews/page-03.jpg',
+    quote: '「拜年問我幾時嫁、人工加幾多？我係貓我都想問：你幾時派封厚啲嘅利是？」',
+    holidays: '6日 農曆年初一 · 8日 農曆年初三 · 9日 農曆年初四補假',
+    leaveHack: '請 3 放 9：請 2/10–12，連同初一至初四補假放 2/6–14。',
+  },
+  {
+    idx: 3,
+    label: '3月',
+    title: '03 三月 · MARCH',
+    img: '/calendar/previews/page-04.jpg',
+    quote: '「春眠不覺曉，返工永遠未瞓飽；櫻花會謝，但你個 Deadline 永遠盛開。」',
+    holidays: '26日 耶穌受難節 · 27日 受難節翌日 · 29日 復活節週一',
+    leaveHack: '請 4 放 11：請 3/30–4/2，串連復活節及清明放 3/26–4/5！',
+  },
+  {
+    idx: 4,
+    label: '4月',
+    title: '04 四月 · APRIL',
+    img: '/calendar/previews/page-05.jpg',
+    quote: '「四月連落雨，連件衫都噏到有性格；好在豆腐毛夠蓬鬆，濕咗都只係變圓少少。」',
+    holidays: '5日 清明節',
+    leaveHack: '免請假：清明（4/5 一）連放 3 日；串復活節請 4 放 11。',
+  },
+  {
+    idx: 5,
+    label: '5月',
+    title: '05 五月 · MAY',
+    img: '/calendar/previews/page-06.jpg',
+    quote: '「勞動節放假係俾你休息，唔係俾你喺屋企勞動；今日宜躺平，忌睇工作群組。」',
+    holidays: '1日 勞動節 · 13日 佛誕（9日 母親節）',
+    leaveHack: '請 1 放 4：佛誕（5/13 四）請 5/14（五），連放 5/13–16。',
+  },
+  {
+    idx: 6,
+    label: '6月',
+    title: '06 六月 · JUNE',
+    img: '/calendar/previews/page-07.jpg',
+    quote: '「端午節食隻糭，熱氣到似龍舟噴火；記得唔好問隻糭幾多卡路里，問就輸咗！」',
+    holidays: '9日 端午節（20日 父親節）',
+    leaveHack: '請 2 放 5：端午（6/9 三）請 6/10–11，連放 6/9–13。',
+  },
+  {
+    idx: 7,
+    label: '7月',
+    title: '07 七月 · JULY',
+    img: '/calendar/previews/page-08.jpg',
+    quote: '「香港七月出門五分鐘，化妝兩小時融晒；豆腐已經放棄扮靚，決定開冷氣融成一攤貓餅。」',
+    holidays: '1日 特區紀念日',
+    leaveHack: '請 1 放 4：回歸（7/1 四）請 7/2（五），連放 7/1–4。',
+  },
+  {
+    idx: 8,
+    label: '8月',
+    title: '08 八月 · AUGUST',
+    img: '/calendar/previews/page-09.jpg',
+    quote: '「暑假唔關打工仔事，但係八月風球可以關你事；八號風球？我個貓抓板已經準備好！」',
+    holidays: '本月無額外公眾假期（逢星期日休息）',
+    leaveHack: '靜候八號風球＋準備小朋友開學用品 🎒',
+  },
+  {
+    idx: 9,
+    label: '9月',
+    title: '09 九月 · SEPTEMBER',
+    img: '/calendar/previews/page-10.jpg',
+    quote: '「中秋節月餅食得多，人比月亮圓得多；唔緊要，只要企喺燈籠後面就睇唔出！」',
+    holidays: '16日 中秋節翌日（15日 中秋節）',
+    leaveHack: '請 1 放 4：中秋翌日（9/16 四）請 9/17，連放 9/16–19。',
+  },
+  {
+    idx: 10,
+    label: '10月',
+    title: '10 十月 · OCTOBER',
+    img: '/calendar/previews/page-11.jpg',
+    quote: '「十月秋高氣爽，重陽登高睇風景；爬到一半就想落山食叉燒飯，係香港人最真嘅堅持。」',
+    holidays: '1日 國慶日 · 8日 重陽節（31日 萬聖節）',
+    leaveHack: '請 4 放 10：請 10/4–7，串連國慶及重陽放 10/1–10！',
+  },
+  {
+    idx: 11,
+    label: '11月',
+    title: '11 十一月 · NOVEMBER',
+    img: '/calendar/previews/page-12.jpg',
+    quote: '「氣溫跌兩度，全香港已經拎晒羽絨出嚟；豆腐自帶毛皮大衣，行路都自帶暖氣。」',
+    holidays: '本月無額外公眾假期（逢星期日休息）',
+    leaveHack: '留定年假衝 12 月聖誕跨年 9 日長假！',
+  },
+  {
+    idx: 12,
+    label: '12月',
+    title: '12 十二月 · DECEMBER',
+    img: '/calendar/previews/page-13.jpg',
+    quote: '「年頭定嘅目標，年尾終於完成咗一項——就係成功平安活到十二月！聖誕快樂，繼續食！」',
+    holidays: '25日 聖誕節 · 27日 聖誕後週一',
+    leaveHack: '請 4 放 9：請 12/28–31，連聖誕及元旦放 12/25–2028/1/2！',
+  },
+];
+
+const LEAVE_HACKS = [
+  { holiday: '元旦', month: '1月', badge: '免請假放 3 日', detail: '1/1（五）元旦，自然連放 1/1–1/3' },
+  { holiday: '農曆新年', month: '2月', badge: '請 3 放 9', detail: '請 2/10–12（三至五），連初一至初四補假放 2/6–14' },
+  { holiday: '復活節＋清明', month: '3–4月', badge: '🔥 請 4 放 11', detail: '請 3/30–4/2（二至五），全年最抵連放 3/26–4/5！' },
+  { holiday: '佛誕', month: '5月', badge: '請 1 放 4', detail: '佛誕 5/13（四），請 5/14（五）連放 5/13–16' },
+  { holiday: '端午節', month: '6月', badge: '請 2 放 5', detail: '端午 6/9（三），請 6/10–11（四至五）連放 6/9–13' },
+  { holiday: '特區紀念日', month: '7月', badge: '請 1 放 4', detail: '回歸 7/1（四），請 7/2（五）連放 7/1–4' },
+  { holiday: '中秋節翌日', month: '9月', badge: '請 1 放 4', detail: '中秋翌日 9/16（四），請 9/17（五）連放 9/16–19' },
+  { holiday: '國慶＋重陽', month: '10月', badge: '🔥 請 4 放 10', detail: '請 10/4–7（一至四），串連國慶及重陽連放 10/1–10！' },
+  { holiday: '聖誕＋元旦', month: '12月', badge: '請 4 放 9', detail: '請 12/28–31（二至五），連放 12/25–2028/1/2！' },
+];
+
+const GEMINI_LEAVE_PROMPT = `你係我嘅香港返工媽媽 2027 年假同親子放假規劃助手。
+以下係我今年嘅情況（不含個人私隱）：
+- 2027 年可用年假：【例如：12 日】
+- 小朋友年齡／學段：【例如：5 歲幼稚園 / 小學，唔使填真名】
+- 最想去嘅旅行或休息安排：【例如：1 次短途日本／台灣親子遊 ＋ 2 次香港本地 Staycation 休息】
+
+請參考 2027 香港公眾假期自製長假攻略（2月農曆新年請3放9、3–4月復活節清明請4放11、5月佛誕請1放4、6月端午請2放5、7月回歸請1放4、9月中秋請1放4、10月國慶重陽請4放10、12月聖誕請4放9），幫我：
+1. 建議最抵請假組合（列出確實請假日期、消耗幾多日年假、總共放幾多日）。
+2. 標明邊段日子避開貴機票／人潮，同埋點樣留 2–3 日年假做應急（小朋友睇醫生或學校活動）。
+3. 幫我草擬一段有禮貌、簡潔嘅英文／中文向老細請年假訊息。
+
+請用香港廣東話口語加清晰表格回覆，唔好作假機票價錢。`;
+
+const PDF_URL = '/downloads/Tofu-2027-HK-Holiday-Calendar.pdf';
+const PDF_FILENAME = '2027-豆腐Tofu手繪香港假期月曆-A4.pdf';
+const SHARE_TEXT =
+  '📅 2027 仲有幾日就到！免費下載《2027 豆腐 Tofu 手繪香港假期月曆》A4 高清 PDF（13 頁免註冊）🐾\n有齊香港公眾假期、農曆廿四節氣、每日宜忌、12 句爆笑打工仔豆腐金句，仲有「請 4 放 11」全年度請假攻略！\nhttps://tofu.olmamahk.com/calendar/?utm_source=whatsapp&utm_medium=social&utm_campaign=calendar_2027_push&utm_content=site_share_btn';
+const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
+
+const calendarJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork',
+      '@id': `https://${SITE.domain}/calendar/#calendar2027`,
+      name: '2027 豆腐 Tofu 手繪香港假期月曆（A4 橫版免費 PDF 下載）',
+      description:
+        '免費免註冊下載 13 頁 A4 橫版（297×210mm）2027 丁未羊年豆腐手繪水彩月曆 PDF，附香港政府憲報公眾假期、香港天文台農曆及節氣、每日宜忌、12 句香港廣東話金句及自製長假請假攻略（請 4 放 11、請 4 放 10、請 3 放 9）。',
+      url: `https://${SITE.domain}/calendar/`,
+      inLanguage: 'zh-Hant-HK',
+      isAccessibleForFree: true,
+      encodingFormat: 'application/pdf',
+      image: `https://${SITE.domain}/calendar/previews/page-01.jpg`,
+      creator: {
+        '@type': 'Organization',
+        name: `${SITE.brandZh} · ${SITE.brandEn}`,
+        url: `https://${SITE.domain}/`,
+      },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'HKD',
+        availability: 'https://schema.org/InStock',
+        url: `https://${SITE.domain}/calendar/`,
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `https://${SITE.domain}/calendar/#faq`,
+      inLanguage: 'zh-Hant-HK',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '2027 豆腐手繪香港假期月曆 PDF 係免費下載嗎？需要註冊嗎？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '完全免費，而且免註冊、免填 Email，撳一下即可下載全套 13 頁 A4 橫版高清 PDF（封面＋1至12月）。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '2027 年香港最抵嘅請假攻略係邊幾個假期？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '2027 年最抵三大長假係：3–4 月復活節加清明「請 4 放 11」（請 3/30–4/2 連放 3/26–4/5）、10 月國慶加重陽「請 4 放 10」（請 10/4–7 連放 10/1–10），以及 2 月農曆新年「請 3 放 9」（請 2/10–12 連放 2/6–14）。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '月曆可以印出嚟定放落 iPad 用？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '兩樣都得！PDF 係標準 A4 橫版（297mm × 210mm），可以直接彩色列印貼喺雪櫃或放喺辦公枱，亦可以直接匯入 iPad GoodNotes、Notability 或 Apple 檔案做電子手帳。',
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`📅 2027 豆腐手繪香港假期月曆（免費 A4 PDF ＋ 請假攻略）| ${SITE.brandZh}`}
+  description="免費免註冊下載《2027 豆腐 Tofu 手繪香港假期月曆》13 頁 A4 高清 PDF！齊備 2027 香港公眾假期、農曆廿四節氣、每日宜忌、12 句廣東話打工金句同「請 4 放 11」全年自製長假攻略。"
+  currentPath="/calendar/"
+  jsonLd={calendarJsonLd}
+>
+  <section class="section-block cal-page-bg" style="padding-top: 26px;">
+    <div class="wrap">
+      <!-- 1. Hero Card -->
+      <div class="card cal-hero">
+        <div class="cal-hero-copy">
+          <div class="badge-row">
+            <span class="pill pill-cal-red">📅 2027 丁未羊年 · 新登場</span>
+            <span class="pill pill-cal-sage">✨ 免費免註冊 · A4 橫版高清 PDF（13 頁）</span>
+          </div>
+          <h1 class="cal-title">2027 豆腐 Tofu<br />手繪香港假期月曆</h1>
+          <p class="cal-lede">
+            由豆腐一家手繪設計！一份有齊<strong>2027 香港公眾假期</strong>（香港政府憲報）、<strong>農曆及廿四節氣</strong>（香港天文台）、<strong>每日宜忌</strong>、<strong>12 句爆笑豆腐打工金句</strong>，仲有全年度<strong>「請 4 放 11」自製長假攻略</strong>！
+          </p>
+
+          <ul class="cal-highlights">
+            <li>🎨 13 頁全手繪水彩插畫（封面＋1 至 12 月每頁不同豆腐造型）</li>
+            <li>🗓️ 標準 A4 橫版（297×210mm），屋企彩印或匯入 iPad GoodNotes 都得</li>
+            <li>✍️ 左下角預留「備注事宜」手寫位，記低小朋友返學日同家庭行程</li>
+          </ul>
+
+          <div class="cal-cta-row">
+            <a
+              class="btn btn-cal-primary cal-dl-btn"
+              href={PDF_URL}
+              download={PDF_FILENAME}
+              data-cal-loc="hero_primary"
+            >
+              📥 免費下載完整 A4 PDF（7.6 MB）
+            </a>
+            <a
+              class="btn btn-outline"
+              href={WA_SHARE_URL}
+              target="_blank"
+              rel="noopener"
+              data-location="calendar_hero_wa"
+              id="cal-wa-share-btn"
+            >
+              📤 WhatsApp 分享畀同事/朋友
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" id="cal-copy-share-btn">
+              📋 複製分享連結
+            </button>
+          </div>
+          <p class="cal-micro-note">
+            完全免費 · 唔使留 Email · 數據參考香港天文台及香港政府憲報（*2月9日年初四為補假）
+          </p>
+        </div>
+
+        <div class="cal-hero-visual">
+          <a href="#preview-gallery" class="cover-frame" aria-label="預覽 2027 豆腐月曆全部 13 頁">
+            <img
+              src="/calendar/previews/page-01.jpg"
+              alt="2027 豆腐 Tofu 手繪香港假期月曆封面（丁未羊年）"
+              width="1100"
+              height="778"
+              loading="eager"
+            />
+            <span class="cover-caption">👀 下面可逐頁搶先睇晒 1–12 月插畫同金句 ↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Interactive 13-Page Flipbook Previewer -->
+      <section id="preview-gallery" class="section-spacer">
+        <div class="section-head-row">
+          <div>
+            <p class="eyebrow">搶先逐頁睇 · 13 頁全手繪水彩月曆</p>
+            <h2 class="section-title">👀 翻閱 2027 豆腐月曆（封面 ＋ 1 至 12 月）</h2>
+            <p class="section-lede">
+              撳下面月份掣即刻預覽每個月嘅手繪豆腐插畫、香港假期同爆笑豆腐金句！睇啱直接撳上面免費下載高清 A4 PDF。
+            </p>
+          </div>
+          <div class="pager-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="cal-prev-btn">← 上一頁</button>
+            <span class="pager-status" id="cal-pager-status">1 / 13</span>
+            <button type="button" class="btn btn-outline btn-sm" id="cal-next-btn">下一頁 →</button>
+          </div>
+        </div>
+
+        <div class="month-tabs" role="tablist" aria-label="選擇 2027 月曆頁數">
+          {CALENDAR_PAGES.map((p, i) => (
+            <button
+              type="button"
+              class:list={['month-tab-btn', { active: i === 0 }]}
+              data-page-idx={String(i)}
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="card preview-stage-card">
+          <div class="preview-img-wrap">
+            <img
+              id="cal-preview-img"
+              src={CALENDAR_PAGES[0].img}
+              alt={CALENDAR_PAGES[0].title}
+              width="1100"
+              height="778"
+            />
+          </div>
+          <div class="preview-meta-bar">
+            <div>
+              <h3 id="cal-preview-title">{CALENDAR_PAGES[0].title}</h3>
+              <p class="preview-quote" id="cal-preview-quote">{CALENDAR_PAGES[0].quote}</p>
+            </div>
+            <div class="preview-badges">
+              <span class="pill pill-white" id="cal-preview-holidays">📅 {CALENDAR_PAGES[0].holidays}</span>
+              <span class="pill pill-cal-red" id="cal-preview-hack">✈️ {CALENDAR_PAGES[0].leaveHack}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 2027 HK Annual Leave Hacks Table (Evergreen SEO/GEO Magnet) -->
+      <section id="leave-guide" class="section-spacer">
+        <p class="eyebrow">2027 香港打工仔必儲 · 自製長假懶人包</p>
+        <h2 class="section-title">✈️ 2027 香港公眾假期「請假攻略」總表</h2>
+        <p class="section-lede">
+          已經幫你寫埋喺月曆每頁左下角！Bookmark 呢頁或者下載月曆 PDF，提早同老細請假搶平機票。
+        </p>
+
+        <div class="card leave-table-card">
+          <div class="leave-grid">
+            {LEAVE_HACKS.map((item) => (
+              <div class="leave-row">
+                <div class="leave-left">
+                  <span class="leave-month">{item.month}</span>
+                  <strong>{item.holiday}</strong>
+                </div>
+                <span class="pill pill-cal-red leave-badge">{item.badge}</span>
+                <p class="leave-detail">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Copy-to-Gemini Annual Leave Planner Prompt -->
+      <section id="gemini-leave" class="section-spacer">
+        <div class="card card-sage gemini-box">
+          <div class="gemini-box-head">
+            <div>
+              <span class="pill pill-white">🤖 免費版 Gemini 適用</span>
+              <h3>一鍵複製：叫 Gemini 按 2027 香港假期幫你排年假同親子旅行</h3>
+              <p>將下面段咒語貼入免費版 Gemini，填入你有幾多日年假，30 秒幫你計好最抵請假組合＋寫埋請假 Message 俾老細！</p>
+            </div>
+            <button type="button" class="btn" id="copy-cal-gemini-btn">
+              📋 一鍵複製去 Gemini
+            </button>
+          </div>
+          <pre class="prompt-code-box" id="cal-gemini-prompt">{GEMINI_LEAVE_PROMPT}</pre>
+        </div>
+      </section>
+
+      <!-- 5. Print & iPad Guide + Bottom Download CTA -->
+      <section class="section-spacer">
+        <div class="grid-3 howto-grid">
+          <div class="card howto-item">
+            <span class="step-num">1</span>
+            <h3>屋企／Office A4 彩印</h3>
+            <p>PDF 係標準 <strong>A4 橫版（297×210mm）</strong>，列印時揀「橫向 Landscape」同「符合紙張大小 Fit to Page」即可。</p>
+          </div>
+          <div class="card howto-item">
+            <span class="step-num">2</span>
+            <h3>匯入 iPad GoodNotes</h3>
+            <p>喺 iPhone/iPad 下載後撳「分享」→ 揀 <strong>GoodNotes / Notability</strong>，即可直接用手寫筆喺左下角記低家庭行程。</p>
+          </div>
+          <div class="card howto-item">
+            <span class="step-num">3</span>
+            <h3>傳畀同事一齊夾假</h3>
+            <p>傳去屋企 Group 或同事 Group，唔使再逐個上網查 2027 邊日係紅日、幾時請假最抵！</p>
+          </div>
+        </div>
+
+        <div class="card card-blush bottom-download-bar">
+          <div>
+            <span class="pill pill-white">🎁 免費送俾全港返工媽媽同打工仔</span>
+            <h3>立即下載《2027 豆腐手繪香港假期月曆》A4 高清 PDF</h3>
+            <p>免費免註冊 · 順手去睇埋我哋 12 款爆笑廣東話有聲 WhatsApp Sticker 同 Santa Tofu 聖誕盲盒！</p>
+          </div>
+          <div class="bottom-cta-btns">
+            <a
+              class="btn btn-cal-primary cal-dl-btn"
+              href={PDF_URL}
+              download={PDF_FILENAME}
+              data-cal-loc="bottom_bar"
+            >
+              📥 免費下載 A4 PDF（13 頁）
+            </a>
+            <a class="btn btn-outline" href="/stickers/">
+              🎄 去拎 12 款免費有聲貼圖 →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <p class="cal-footnote">
+        設計與插畫：職場媽媽與毛孩童（Mama & Tofu Family）。農曆及廿四節氣參考香港天文台資料，公眾假期參考香港政府憲報（*2027年2月9日農曆年初四為補假），每日宜忌按傳統建除十二神推算，僅供參考。本頁遵守香港 PDPO，免登入下載、唔收集個人資料。
+      </p>
+    </div>
+  </section>
+
+  <script define:vars={{ CALENDAR_PAGES }}>
+    window.__CAL_PAGES = CALENDAR_PAGES;
+  </script>
+
+  <script>
+    import { supabase } from '../lib/supabase';
+
+    const pages = (window as any).__CAL_PAGES || [];
+    let currentIdx = 0;
+
+    const imgEl = document.getElementById('cal-preview-img') as HTMLImageElement | null;
+    const titleEl = document.getElementById('cal-preview-title');
+    const quoteEl = document.getElementById('cal-preview-quote');
+    const holidaysEl = document.getElementById('cal-preview-holidays');
+    const hackEl = document.getElementById('cal-preview-hack');
+    const statusEl = document.getElementById('cal-pager-status');
+    const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-page-idx]'));
+
+    function showPage(idx: number) {
+      if (!pages.length) return;
+      currentIdx = (idx + pages.length) % pages.length;
+      const p = pages[currentIdx];
+      if (imgEl) {
+        imgEl.src = p.img;
+        imgEl.alt = p.title;
+      }
+      if (titleEl) titleEl.textContent = p.title;
+      if (quoteEl) quoteEl.textContent = p.quote;
+      if (holidaysEl) holidaysEl.textContent = `📅 ${p.holidays}`;
+      if (hackEl) hackEl.textContent = `✈️ ${p.leaveHack}`;
+      if (statusEl) statusEl.textContent = `${currentIdx + 1} / ${pages.length}`;
+
+      tabBtns.forEach((btn, i) => {
+        const active = i === currentIdx;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.pageIdx || '0');
+        showPage(idx);
+      });
+    });
+
+    document.getElementById('cal-prev-btn')?.addEventListener('click', () => showPage(currentIdx - 1));
+    document.getElementById('cal-next-btn')?.addEventListener('click', () => showPage(currentIdx + 1));
+
+    // Track PDF downloads cleanly in BOTH GA4/GTM (calendar_download) and Supabase (cal2027)
+    document.querySelectorAll<HTMLAnchorElement>('.cal-dl-btn').forEach((link) => {
+      link.addEventListener('click', () => {
+        const loc = link.dataset.calLoc || 'calendar_page';
+        supabase.from('sticker_events').insert({ sticker_id: 'cal2027', action: 'download' }).then(() => {});
+        (window as any).trackEvent?.('calendar_download', {
+          item_label: 'tofu_2027_hk_calendar_pdf',
+          file_type: 'pdf',
+          button_location: loc,
+        });
+        (window as any).showToast?.('開始下載《2027 豆腐手繪月曆》A4 PDF！🐾📅');
+      });
+    });
+
+    document.getElementById('cal-wa-share-btn')?.addEventListener('click', () => {
+      supabase.from('sticker_events').insert({ sticker_id: 'cal2027', action: 'share' }).then(() => {});
+    });
+
+    document.getElementById('cal-copy-share-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const text =
+        '📅 2027 仲有幾日就到！免費下載《2027 豆腐 Tofu 手繪香港假期月曆》A4 高清 PDF（13 頁免註冊）🐾\n有齊香港公眾假期、農曆廿四節氣、每日宜忌、12 句爆笑打工仔豆腐金句，仲有「請 4 放 11」全年度請假攻略！\nhttps://tofu.olmamahk.com/calendar/?utm_source=whatsapp&utm_medium=social&utm_campaign=calendar_2027_push&utm_content=site_share_btn';
+      const ok = await (window as any).copyToClipboard?.(text, '已複製 2027 月曆分享訊息！快啲傳去 WhatsApp 群組 📅');
+      if (ok) {
+        const orig = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+        supabase.from('sticker_events').insert({ sticker_id: 'cal2027', action: 'share' }).then(() => {});
+      }
+    });
+
+    document.getElementById('copy-cal-gemini-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const el = document.getElementById('cal-gemini-prompt');
+      if (!el) return;
+      const ok = await (window as any).copyToClipboard?.(
+        el.textContent || '',
+        '已複製 2027 請假規劃指令！開 Gemini 貼上就用得 ✨'
+      );
+      if (ok) {
+        const orig = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+        (window as any).trackEvent?.('gemini_tool_copy', {
+          item_label: 'calendar_2027_leave_planner',
+          item_count: 9,
+          button_location: 'calendar_page',
+        });
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .section-spacer {
+    margin-top: 44px;
+  }
+
+  .cal-page-bg {
+    background-image:
+      radial-gradient(circle at 10% 4%, rgba(184, 59, 53, 0.05) 0%, transparent 34%),
+      radial-gradient(circle at 90% 8%, rgba(47, 93, 70, 0.06) 0%, transparent 34%);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pill-cal-red {
+    background: #FCEAE7;
+    color: #A8322C;
+    border: 1px solid #F0BFB8;
+    font-weight: 700;
+  }
+
+  .pill-cal-sage {
+    background: #E7F2EC;
+    color: #27523C;
+    border: 1px solid #C2DEC9;
+    font-weight: 600;
+  }
+
+  .cal-hero {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 30px;
+    border: 1.5px solid #EBD3CA;
+    border-top: 5px solid #B83B35;
+    background: linear-gradient(135deg, #FFFDF9 0%, #FDF2EE 58%, #EEF5F0 100%);
+  }
+
+  .cal-title {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4.2vw, 40px);
+    line-height: 1.22;
+    color: var(--ink);
+  }
+
+  .cal-lede {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    color: var(--ink-body);
+  }
+
+  .cal-highlights {
+    margin: 0 0 20px;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .cal-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-cal-primary {
+    background: linear-gradient(135deg, #C2413A 0%, #A6332D 100%);
+    border-color: #A6332D;
+    color: #FFFDF9;
+    box-shadow: 0 6px 18px rgba(184, 59, 53, 0.25);
+  }
+
+  .btn-cal-primary:hover {
+    background: linear-gradient(135deg, #AE3630 0%, #922B25 100%);
+    border-color: #922B25;
+    color: #FFFDF9;
+  }
+
+  .cal-micro-note {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .cover-frame {
+    display: block;
+    background: #FFFDF9;
+    border: 1px solid #E8DCD3;
+    border-radius: var(--radius-md);
+    padding: 10px;
+    box-shadow: 0 12px 30px rgba(70, 53, 41, 0.09);
+    transition: transform 0.18s ease;
+  }
+
+  .cover-frame:hover {
+    transform: translateY(-2px);
+  }
+
+  .cover-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .cover-caption {
+    display: block;
+    text-align: center;
+    padding-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2F5D46;
+  }
+
+  /* Preview Gallery */
+  .section-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .pager-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pager-status {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 56px;
+    text-align: center;
+  }
+
+  .month-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .month-tab-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-body);
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .month-tab-btn:hover {
+    border-color: #C2413A;
+    color: #A8322C;
+  }
+
+  .month-tab-btn.active {
+    background: #2F5D46;
+    border-color: #2F5D46;
+    color: #FFFDF9;
+  }
+
+  .preview-stage-card {
+    padding: 18px;
+    background: #FFFDF9;
+  }
+
+  .preview-img-wrap {
+    background: #F6F2EC;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+
+  .preview-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .preview-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .preview-meta-bar h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .preview-quote {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-body);
+  }
+
+  .preview-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Leave Guide */
+  .leave-table-card {
+    padding: 12px 20px;
+  }
+
+  .leave-grid {
+    display: grid;
+  }
+
+  .leave-row {
+    display: grid;
+    grid-template-columns: 190px 130px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .leave-row:last-child {
+    border-bottom: none;
+  }
+
+  .leave-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .leave-month {
+    display: inline-block;
+    min-width: 52px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--surface-warm);
+    color: var(--ink);
+  }
+
+  .leave-badge {
+    justify-self: start;
+    white-space: nowrap;
+  }
+
+  .leave-detail {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-body);
+  }
+
+  /* Gemini box */
+  .gemini-box {
+    padding: 24px;
+  }
+
+  .gemini-box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .gemini-box-head h3 {
+    margin: 8px 0 4px;
+    font-size: 20px;
+    color: var(--ink);
+  }
+
+  .gemini-box-head p {
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .prompt-code-box {
+    margin: 0;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--line-sage);
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* Howto & Bottom CTA */
+  .howto-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #2F5D46;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .howto-item h3 {
+    margin: 4px 0 0;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .howto-item p {
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .bottom-download-bar {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    border-color: #EBCBC2;
+    background: linear-gradient(135deg, #FDF1EE 0%, #F7FAF7 100%);
+  }
+
+  .bottom-download-bar h3 {
+    margin: 8px 0 4px;
+    font-size: 21px;
+    color: var(--ink);
+  }
+
+  .bottom-download-bar p {
+    margin: 0;
+    font-size: 14.5px;
+  }
+
+  .bottom-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cal-footnote {
+    margin-top: 22px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 860px) {
+    .cal-hero {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+
+    .leave-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>
