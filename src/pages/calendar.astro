@@ -515,7 +515,7 @@ const calendarJsonLd = {
 
             <div class="diy-prompt-card">
               <div class="diy-prompt-top">
-                <strong id="diy-prompt-meta">1月 · 個人 · 溫柔水彩繪本風</strong>
+                <strong id="diy-prompt-meta">全年通用 · 個人 · 溫柔水彩繪本風</strong>
                 <button type="button" class="btn btn-cal-primary" id="copy-diy-cal-prompt-btn">
                   📋 一鍵複製 Gemini 咒語
                 </button>
@@ -541,8 +541,9 @@ const calendarJsonLd = {
               <!-- Controls -->
               <div class="diy-controls-col">
                 <div class="diy-field">
-                  <label for="diy-month-select">揀月份</label>
+                  <label for="diy-month-select">揀月份（懶人可直接揀「全年 12 個月」）</label>
                   <select id="diy-month-select">
+                    <option value="all" selected>✨ 全年 12 個月（一圖套用全套 PDF · 懶人版）</option>
                     {CALENDAR_PAGES.slice(1).map((p) => (
                       <option value={String(p.idx)}>{p.label} · {p.title.split('·')[1]?.trim() || ''}</option>
                     ))}
@@ -608,10 +609,10 @@ const calendarJsonLd = {
 
                 <div class="diy-export-actions">
                   <button type="button" class="btn btn-cal-primary btn-full" id="diy-export-btn">
-                    📥 儲存專屬 A4 月曆（JPG）
+                    📥 一鍵匯出全年 12 頁 A4 PDF（懶人版）
                   </button>
                   <button type="button" class="btn btn-outline btn-full" id="diy-direct-dl-btn">
-                    💾 直接下載圖片檔
+                    💾 只下載現正預覽呢 1 個月（JPG）
                   </button>
                 </div>
               </div>
@@ -621,8 +622,22 @@ const calendarJsonLd = {
                 <div class="diy-canvas-frame">
                   <canvas id="diy-cal-canvas" width="2200" height="1556" aria-label="2027 自訂月曆即時預覽"></canvas>
                 </div>
-                <p class="diy-canvas-caption">
-                  ✨ A4 高清即時預覽（保留晒公眾假期、勞工假同宜忌）
+                <div class="diy-all-preview-bar" id="diy-all-preview-bar">
+                  <span class="diy-all-preview-label">👀 預覽月份：</span>
+                  <div class="diy-mini-months" id="diy-mini-months">
+                    {CALENDAR_PAGES.slice(1).map((p, i) => (
+                      <button
+                        type="button"
+                        class:list={['diy-mini-month-btn', { active: i === 0 }]}
+                        data-diy-preview-month={String(p.idx)}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <p class="diy-canvas-caption" id="diy-canvas-caption">
+                  ✨ 同一張相自動套用去 1 至 12 月，一鍵匯出完整 12 頁 A4 高清 PDF（保留晒公眾假期同勞工假）
                 </p>
               </div>
             </div>
@@ -1020,23 +1035,31 @@ const calendarJsonLd = {
     const customNoteInput = document.getElementById('diy-custom-note') as HTMLInputElement | null;
     const exportBtn = document.getElementById('diy-export-btn') as HTMLButtonElement | null;
     const directDlBtn = document.getElementById('diy-direct-dl-btn') as HTMLButtonElement | null;
+    const allPreviewBar = document.getElementById('diy-all-preview-bar');
+    const diyCanvasCaption = document.getElementById('diy-canvas-caption');
+    const miniMonthBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-diy-preview-month]'));
     const canvas = document.getElementById('diy-cal-canvas') as HTMLCanvasElement | null;
     const ctx = canvas?.getContext('2d') || null;
 
-    let selectedMonth = 1; // 1..12
+    let isAllMonthsMode = true;
+    let selectedMonth = 1; // 1..12 (currently previewed month)
     let selectedSubjectId = 'solo';
     let selectedStyleId = 'watercolor';
     let basePageImg: HTMLImageElement | null = null;
     let userPhotoImg: HTMLImageElement | null = null;
+    let isExportingAll = false;
     const baseImgCache = new Map<number, HTMLImageElement>();
 
     function getDiyPrompt(): string {
       const sub = diySubjects.find((s: any) => s.id === selectedSubjectId) || diySubjects[0];
       const st = diyStyles.find((s: any) => s.id === selectedStyleId) || diyStyles[0];
-      const scene = diyScenes[selectedMonth] || '溫馨香港日常小景';
+      const sceneLine = isAllMonthsMode
+        ? '四季百搭溫馨日常小景（柔和暖光、簡約植物與暖米色奶油背景，全年 1 至 12 月都合用）'
+        : diyScenes[selectedMonth] || '溫馨香港日常小景';
+      const themeTag = isAllMonthsMode ? '2027 全年通用主題' : `2027 年 ${selectedMonth} 月香港季節主題`;
       return `${sub.intro}
 畫風：${st.code}。
-場景與氣氛（2027 年 ${selectedMonth} 月香港季節主題）：${scene}，色調溫暖柔和（奶油米白、鼠尾草綠、暖紅點綴），充滿治癒日常感。
+場景與氣氛（${themeTag}）：${sceneLine}，色調溫暖柔和（奶油米白、鼠尾草綠、暖紅點綴），充滿治癒日常感。
 構圖要求：4:5 直向方框構圖，主角置中佔畫面主要空間，畫面乾淨留白，**唔好喺圖入面加任何中英文文字、日期或水印**（因為之後會直接放入 2027 香港假期月曆相框）。`;
     }
 
@@ -1046,8 +1069,31 @@ const calendarJsonLd = {
       if (diyPromptBox) diyPromptBox.textContent = getDiyPrompt();
       if (diyPromptMeta) {
         const subShort = sub.label.replace(/^[^\s]+\s*/, '').split('（')[0];
-        diyPromptMeta.textContent = `${selectedMonth}月 · ${subShort} · ${st.name}`;
+        const mLabel = isAllMonthsMode ? '全年通用' : `${selectedMonth}月`;
+        diyPromptMeta.textContent = `${mLabel} · ${subShort} · ${st.name}`;
       }
+    }
+
+    function syncModeUi() {
+      if (allPreviewBar) allPreviewBar.hidden = !isAllMonthsMode;
+      if (exportBtn && !isExportingAll) {
+        exportBtn.textContent = isAllMonthsMode
+          ? '📥 一鍵匯出全年 12 頁 A4 PDF（懶人版）'
+          : `📥 儲存 ${selectedMonth} 月 A4 月曆（JPG）`;
+      }
+      if (directDlBtn) {
+        directDlBtn.textContent = isAllMonthsMode
+          ? `💾 只下載現正預覽嘅 ${selectedMonth} 月（JPG）`
+          : '💾 直接下載單月圖片檔（JPG）';
+      }
+      if (diyCanvasCaption) {
+        diyCanvasCaption.textContent = isAllMonthsMode
+          ? '✨ 同一張相自動套用去 1 至 12 月，一鍵匯出完整 12 頁 A4 高清 PDF（保留晒公眾假期同勞工假）'
+          : '✨ A4 高清即時預覽（保留晒公眾假期、勞工假同宜忌）';
+      }
+      miniMonthBtns.forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.diyPreviewMonth) === selectedMonth);
+      });
     }
 
     function drawRoundedRectPath(
@@ -1071,12 +1117,16 @@ const calendarJsonLd = {
       c.closePath();
     }
 
-    function renderDiyCanvas() {
-      if (!canvas || !ctx || !basePageImg) return;
-      const W = canvas.width;
-      const H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(basePageImg, 0, 0, W, H);
+    function renderMonthToCanvas(
+      targetCanvas: HTMLCanvasElement,
+      targetCtx: CanvasRenderingContext2D,
+      monthImg: HTMLImageElement,
+      monthNum: number
+    ) {
+      const W = targetCanvas.width;
+      const H = targetCanvas.height;
+      targetCtx.clearRect(0, 0, W, H);
+      targetCtx.drawImage(monthImg, 0, 0, W, H);
 
       // 1. Replace Eunice's left watercolor box with visitor's photo (if uploaded)
       if (userPhotoImg) {
@@ -1086,12 +1136,12 @@ const calendarJsonLd = {
         const fh = H * 0.3945;
         const fr = W * 0.011;
 
-        ctx.save();
-        drawRoundedRectPath(ctx, fx, fy, fw, fh, fr);
-        ctx.clip();
+        targetCtx.save();
+        drawRoundedRectPath(targetCtx, fx, fy, fw, fh, fr);
+        targetCtx.clip();
 
-        ctx.fillStyle = '#FAF8F4';
-        ctx.fillRect(fx, fy, fw, fh);
+        targetCtx.fillStyle = '#FAF8F4';
+        targetCtx.fillRect(fx, fy, fw, fh);
 
         const zoom = Number(zoomInput?.value || '100') / 100;
         const panX = Number(panXInput?.value || '0') / 100;
@@ -1111,11 +1161,11 @@ const calendarJsonLd = {
 
         const dx = fx + (fw - drawW) / 2 + panX * fw * 0.55;
         const dy = fy + (fh - drawH) / 2 + panY * fh * 0.55;
-        ctx.drawImage(userPhotoImg, dx, dy, drawW, drawH);
+        targetCtx.drawImage(userPhotoImg, dx, dy, drawW, drawH);
 
         // Optional cozy watercolor cream soft edge so normal phone photos blend seamlessly
         if (softFrameCheck?.checked) {
-          const grad = ctx.createRadialGradient(
+          const grad = targetCtx.createRadialGradient(
             fx + fw / 2,
             fy + fh / 2,
             Math.min(fw, fh) * 0.34,
@@ -1126,18 +1176,18 @@ const calendarJsonLd = {
           grad.addColorStop(0, 'rgba(250, 248, 244, 0)');
           grad.addColorStop(0.78, 'rgba(250, 248, 244, 0.10)');
           grad.addColorStop(1, 'rgba(250, 248, 244, 0.58)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(fx, fy, fw, fh);
+          targetCtx.fillStyle = grad;
+          targetCtx.fillRect(fx, fy, fw, fh);
         }
-        ctx.restore();
+        targetCtx.restore();
 
         // Crisp subtle frame rim matching Eunice's calendar style
-        ctx.save();
-        drawRoundedRectPath(ctx, fx, fy, fw, fh, fr);
-        ctx.strokeStyle = 'rgba(218, 206, 194, 0.85)';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.restore();
+        targetCtx.save();
+        drawRoundedRectPath(targetCtx, fx, fy, fw, fh, fr);
+        targetCtx.strokeStyle = 'rgba(218, 206, 194, 0.85)';
+        targetCtx.lineWidth = 3;
+        targetCtx.stroke();
+        targetCtx.restore();
       }
 
       // 2. Optional custom top quote
@@ -1147,49 +1197,64 @@ const calendarJsonLd = {
         const qy = H * 0.043;
         const qw = W * 0.615;
         const qh = H * 0.039;
-        ctx.save();
-        ctx.fillStyle = '#FAF3EC';
-        ctx.fillRect(qx, qy, qw, qh);
-        ctx.fillStyle = '#463529';
-        ctx.font = '600 31px "Chiron Hei HK", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(`「${customQuote.replace(/^[「『]+|[」』]+$/g, '')}」`, qx + 12, qy + qh / 2 + 1, qw - 24);
-        ctx.restore();
+        targetCtx.save();
+        targetCtx.fillStyle = '#FAF3EC';
+        targetCtx.fillRect(qx, qy, qw, qh);
+        targetCtx.fillStyle = '#463529';
+        targetCtx.font = '600 31px "Chiron Hei HK", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif';
+        targetCtx.textBaseline = 'middle';
+        targetCtx.fillText(`「${customQuote.replace(/^[「『]+|[」』]+$/g, '')}」`, qx + 12, qy + qh / 2 + 1, qw - 24);
+        targetCtx.restore();
       }
 
       // 3. Optional custom personal reminder in 備注事宜 (Line 2 on Feb to keep Eunice's 4/2 note!)
       const customNote = (customNoteInput?.value || '').trim();
       if (customNote) {
         const nx = W * 0.044;
-        const ny = selectedMonth === 2 ? H * 0.826 : H * 0.788;
-        ctx.save();
-        ctx.fillStyle = '#5B4739';
-        ctx.font = '500 28px "LXGW WenKai TC", "Chiron Hei HK", "Noto Sans TC", sans-serif';
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillText(customNote, nx, ny, W * 0.236);
-        ctx.restore();
+        const ny = monthNum === 2 ? H * 0.826 : H * 0.788;
+        targetCtx.save();
+        targetCtx.fillStyle = '#5B4739';
+        targetCtx.font = '500 28px "LXGW WenKai TC", "Chiron Hei HK", "Noto Sans TC", sans-serif';
+        targetCtx.textBaseline = 'alphabetic';
+        targetCtx.fillText(customNote, nx, ny, W * 0.236);
+        targetCtx.restore();
       }
+    }
+
+    function renderDiyCanvas() {
+      if (!canvas || !ctx || !basePageImg) return;
+      renderMonthToCanvas(canvas, ctx, basePageImg, selectedMonth);
+    }
+
+    function loadMonthImageAsync(monthNum: number): Promise<HTMLImageElement> {
+      const cached = baseImgCache.get(monthNum);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        return Promise.resolve(cached);
+      }
+      return new Promise((resolve, reject) => {
+        const pageFileNum = String(monthNum + 1).padStart(2, '0');
+        const img = new Image();
+        img.onload = () => {
+          baseImgCache.set(monthNum, img);
+          resolve(img);
+        };
+        img.onerror = () => reject(new Error(`Failed to load month ${monthNum}`));
+        img.src = `/calendar/previews/page-${pageFileNum}.jpg?v=5`;
+      });
     }
 
     function loadBaseMonth(monthNum: number) {
       selectedMonth = monthNum;
       syncDiyPrompt();
-      const cached = baseImgCache.get(monthNum);
-      if (cached && cached.complete) {
-        basePageImg = cached;
-        renderDiyCanvas();
-        return;
-      }
-      const pageFileNum = String(monthNum + 1).padStart(2, '0');
-      const img = new Image();
-      img.onload = () => {
-        baseImgCache.set(monthNum, img);
-        if (selectedMonth === monthNum) {
-          basePageImg = img;
-          renderDiyCanvas();
-        }
-      };
-      img.src = `/calendar/previews/page-${pageFileNum}.jpg?v=5`;
+      syncModeUi();
+      loadMonthImageAsync(monthNum)
+        .then((img) => {
+          if (selectedMonth === monthNum) {
+            basePageImg = img;
+            renderDiyCanvas();
+          }
+        })
+        .catch(() => {});
     }
 
     subjectBtns.forEach((btn) => {
@@ -1254,7 +1319,21 @@ const calendarJsonLd = {
     });
 
     diyMonthSelect?.addEventListener('change', () => {
-      loadBaseMonth(Number(diyMonthSelect.value || '1'));
+      const val = diyMonthSelect.value || 'all';
+      if (val === 'all') {
+        isAllMonthsMode = true;
+        loadBaseMonth(selectedMonth || 1);
+      } else {
+        isAllMonthsMode = false;
+        loadBaseMonth(Number(val));
+      }
+    });
+
+    miniMonthBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = Number(btn.dataset.diyPreviewMonth || '1');
+        loadBaseMonth(m);
+      });
     });
 
     photoInput?.addEventListener('change', () => {
@@ -1342,7 +1421,148 @@ const calendarJsonLd = {
       );
     }
 
-    exportBtn?.addEventListener('click', () => exportCustomCalendar(true));
+    // Pure-JS 100% browser-local multi-page A4 Landscape PDF builder (zero server upload)
+    function buildA4LandscapePdf(
+      jpegPages: Array<{ bytes: Uint8Array; width: number; height: number }>
+    ): Blob {
+      const enc = new TextEncoder();
+      const chunks: Uint8Array[] = [];
+      let offset = 0;
+
+      const pushStr = (s: string) => {
+        const b = enc.encode(s);
+        chunks.push(b);
+        offset += b.length;
+      };
+      const pushBytes = (b: Uint8Array) => {
+        chunks.push(b);
+        offset += b.length;
+      };
+
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+      const pageCount = jpegPages.length;
+      const totalObjs = 2 + pageCount * 3;
+      const offsets: number[] = new Array(totalObjs + 1).fill(0);
+
+      offsets[1] = offset;
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      const kids = jpegPages.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+      offsets[2] = offset;
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pageCount} >>\nendobj\n`);
+
+      const pw = '841.89';
+      const ph = '595.28';
+
+      for (let i = 0; i < pageCount; i++) {
+        const { bytes, width, height } = jpegPages[i];
+        const pageObj = 3 + i * 3;
+        const imgObj = 4 + i * 3;
+        const contentObj = 5 + i * 3;
+        const contentStream = `q\n${pw} 0 0 ${ph} 0 0 cm\n/Im1 Do\nQ\n`;
+        const contentBytes = enc.encode(contentStream);
+
+        offsets[pageObj] = offset;
+        pushStr(
+          `${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im1 ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>\nendobj\n`
+        );
+
+        offsets[imgObj] = offset;
+        pushStr(
+          `${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`
+        );
+        pushBytes(bytes);
+        pushStr('\nendstream\nendobj\n');
+
+        offsets[contentObj] = offset;
+        pushStr(`${contentObj} 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+        pushBytes(contentBytes);
+        pushStr('endstream\nendobj\n');
+      }
+
+      const xrefOffset = offset;
+      pushStr(`xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`);
+      for (let id = 1; id <= totalObjs; id++) {
+        pushStr(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
+      }
+      pushStr(
+        `trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`
+      );
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    async function exportAllMonthsPdf() {
+      if (isExportingAll) return;
+      isExportingAll = true;
+      if (exportBtn) exportBtn.disabled = true;
+
+      try {
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = 2200;
+        offCanvas.height = 1556;
+        const offCtx = offCanvas.getContext('2d');
+        if (!offCtx) throw new Error('Canvas unavailable');
+
+        const jpegPages: Array<{ bytes: Uint8Array; width: number; height: number }> = [];
+
+        for (let m = 1; m <= 12; m++) {
+          if (exportBtn) exportBtn.textContent = `⏳ 正在合成第 ${m} / 12 個月...`;
+          const monthImg = await loadMonthImageAsync(m);
+          renderMonthToCanvas(offCanvas, offCtx, monthImg, m);
+
+          const blob = await new Promise<Blob | null>((resolve) =>
+            offCanvas.toBlob((b) => resolve(b), 'image/jpeg', 0.88)
+          );
+          if (!blob) throw new Error(`Failed to render month ${m}`);
+          const buf = await blob.arrayBuffer();
+          jpegPages.push({
+            bytes: new Uint8Array(buf),
+            width: offCanvas.width,
+            height: offCanvas.height,
+          });
+        }
+
+        if (exportBtn) exportBtn.textContent = '📦 正在打包 12 頁 A4 PDF...';
+        const pdfBlob = buildA4LandscapePdf(jpegPages);
+        const fileName = '2027-自訂豆腐香港假期月曆-全年12個月-A4.pdf';
+
+        supabase.from('sticker_events').insert({ sticker_id: 'cal2027', action: 'download' }).then(() => {});
+        (window as any).trackEvent?.('calendar_download', {
+          item_label: `custom_all_12_months_${userPhotoImg ? 'custom_photo' : 'tofu_art'}`,
+          file_type: 'pdf',
+          button_location: 'calendar_diy_maker',
+        });
+
+        const url = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+        (window as any).showToast?.('搞掂！已下載你嘅全年 12 頁 A4 月曆 PDF 🎉📅');
+      } catch (err) {
+        console.error('All-months PDF export failed:', err);
+        (window as any).showToast?.('未能匯出全年 PDF，請再試一次或先下載單月圖片');
+      } finally {
+        isExportingAll = false;
+        if (exportBtn) exportBtn.disabled = false;
+        syncModeUi();
+      }
+    }
+
+    exportBtn?.addEventListener('click', () => {
+      if (isAllMonthsMode) {
+        exportAllMonthsPdf();
+      } else {
+        exportCustomCalendar(true);
+      }
+    });
     directDlBtn?.addEventListener('click', () => exportCustomCalendar(false));
 
     // Initialize DIY customizer on Jan (Month 1)
@@ -2257,6 +2477,51 @@ const calendarJsonLd = {
     font-size: 14.5px;
     color: var(--muted);
     text-align: center;
+  }
+
+  .diy-all-preview-bar {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .diy-all-preview-bar[hidden] {
+    display: none;
+  }
+
+  .diy-all-preview-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .diy-mini-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .diy-mini-month-btn {
+    border: 1px solid var(--line);
+    background: #FFFDF9;
+    color: var(--ink-body);
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .diy-mini-month-btn.active {
+    background: #2F5D46;
+    border-color: #2F5D46;
+    color: #FFFDF9;
   }
 
   @media (max-width: 860px) {
