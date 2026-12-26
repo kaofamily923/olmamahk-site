@@ -88,10 +88,10 @@ const CALENDAR_PAGES: CalendarPage[] = [
     idx: 7,
     label: '7月',
     title: '07 七月 · JULY',
-    img: '/calendar/previews/page-08.jpg?v=3',
+    img: '/calendar/previews/page-08.jpg?v=4',
     quote: '「香港七月出門五分鐘，化妝兩小時融晒；豆腐已經放棄扮靚，決定開冷氣融成一攤貓餅。」',
-    holidays: '1日 特區紀念日',
-    leaveHack: '請 1 放 4：回歸（7/1 四）請 7/2（五），連放 7/1–4。',
+    holidays: '1日 香港特別行政區成立紀念日',
+    leaveHack: '請 1 放 4：7/1（四）請 7/2（五），連放 7/1–4。',
     labourNote: '工人姐姐勞工假：7/1（四）香港特別行政區成立紀念日',
   },
   {
@@ -158,7 +158,7 @@ const LABOUR_HOLIDAYS_2027 = [
   { date: '5月1日（六）', name: '勞動節', isLabour: true, tip: '連 5/2 週日放 2 日' },
   { date: '5月13日（四）', name: '佛誕', isLabour: true, tip: '星期四單日假' },
   { date: '6月9日（三）', name: '端午節', isLabour: true, tip: '星期三單日假' },
-  { date: '7月1日（四）', name: '特區紀念日', isLabour: true, tip: '星期四單日假' },
+  { date: '7月1日（四）', name: '香港特別行政區成立紀念日', isLabour: true, tip: '星期四單日假' },
   { date: '9月16日（四）', name: '中秋節翌日', isLabour: true, tip: '中秋正日（9/15）照常返工' },
   { date: '10月1日（五）', name: '國慶日', isLabour: true, tip: '星期五單日假' },
   { date: '10月8日（五）', name: '重陽節', isLabour: true, tip: '星期五單日假' },
@@ -172,7 +172,7 @@ const LEAVE_HACKS = [
   { holiday: '復活節＋清明', month: '3–4月', badge: '🔥 請 4 放 11', detail: '請 3/30–4/2 → 連放 3/26–4/5！' },
   { holiday: '佛誕', month: '5月', badge: '請 1 放 4', detail: '請 5/14（五）→ 連放 5/13–16' },
   { holiday: '端午節', month: '6月', badge: '請 2 放 5', detail: '請 6/10–11 → 連放 6/9–13' },
-  { holiday: '特區紀念日', month: '7月', badge: '請 1 放 4', detail: '請 7/2（五）→ 連放 7/1–4' },
+  { holiday: '香港特別行政區成立紀念日', month: '7月', badge: '請 1 放 4', detail: '請 7/2（五）→ 連放 7/1–4' },
   { holiday: '中秋節翌日', month: '9月', badge: '請 1 放 4', detail: '請 9/17（五）→ 連放 9/16–19' },
   { holiday: '國慶＋重陽', month: '10月', badge: '🔥 請 4 放 10', detail: '請 10/4–7 → 連放 10/1–10！' },
   { holiday: '聖誕＋元旦', month: '12月', badge: '請 4 放 9', detail: '請 12/28–31 → 連放 12/25–1/2！' },
@@ -184,14 +184,14 @@ const GEMINI_LEAVE_PROMPT = `你係我嘅香港返工媽媽 2027 年假同親子
 - 小朋友年齡／學段：【例如：5 歲幼稚園 / 小學，唔使填真名】
 - 最想去嘅旅行或休息安排：【例如：1 次短途日本／台灣親子遊 ＋ 2 次香港本地 Staycation 休息】
 
-請參考 2027 香港公眾假期自製長假攻略（2月農曆新年請3放9、3–4月復活節清明請4放11、5月佛誕請1放4、6月端午請2放5、7月回歸請1放4、9月中秋請1放4、10月國慶重陽請4放10、12月聖誕請4放9），幫我：
+請參考 2027 香港公眾假期自製長假攻略（2月農曆新年請3放9、3–4月復活節清明請4放11、5月佛誕請1放4、6月端午請2放5、7月香港特別行政區成立紀念日請1放4、9月中秋請1放4、10月國慶重陽請4放10、12月聖誕請4放9），幫我：
 1. 建議最抵請假組合（列出確實請假日期、消耗幾多日年假、總共放幾多日）。
 2. 標明邊段日子避開貴機票／人潮，同埋點樣留 2–3 日年假做應急（小朋友睇醫生或學校活動）。
 3. 幫我草擬一段有禮貌、簡潔嘅英文／中文向老細請年假訊息。
 
 請用香港廣東話口語加清晰表格回覆，唔好作假機票價錢。`;
 
-const PDF_URL = '/downloads/Tofu-2027-HK-Holiday-Calendar.pdf?v=2';
+const PDF_URL = '/downloads/Tofu-2027-HK-Holiday-Calendar.pdf?v=4';
 
 const DIY_MONTH_SCENES: Record<number, string> = {
   1: '冬日溫馨窗邊、暖色紅頸巾、小梅花瓶與熱茶',
@@ -1189,7 +1189,7 @@ const calendarJsonLd = {
           renderDiyCanvas();
         }
       };
-      img.src = `/calendar/previews/page-${pageFileNum}.jpg?v=3`;
+      img.src = `/calendar/previews/page-${pageFileNum}.jpg?v=4`;
     }
 
     subjectBtns.forEach((btn) => {
