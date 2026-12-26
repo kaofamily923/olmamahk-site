@@ -19,10 +19,10 @@ const CALENDAR_PAGES: CalendarPage[] = [
     label: '封面',
     title: '丁未羊年 · 2027 豆腐 Tofu 手繪香港假期月曆',
     img: '/calendar/previews/page-01.jpg?v=2',
-    quote: '丁未羊年 · 豆腐陪你笑住過！全套 13 頁 A4 橫版手繪水彩插畫，特別附註 2027 勞工假（工人姐姐法定假日 15 日）提示！',
-    holidays: '公眾假期（銀行假）17 日 · 據香港政府憲報',
-    leaveHack: '全年共有 8 大自製長假攻略（最高「請 4 放 11」！）',
-    labourNote: '勞工假（工人姐姐法定假日）共 15 日 · 據香港勞工處',
+    quote: '全套 13 頁 A4 橫版手繪月曆，附香港公眾假期同 15 日勞工假提示！',
+    holidays: '公眾假期 17 日',
+    leaveHack: '8 大長假攻略（最高請 4 放 11）',
+    labourNote: '勞工假 15 日（工人姐姐適用）',
   },
   {
     idx: 1,
@@ -147,35 +147,35 @@ const CALENDAR_PAGES: CalendarPage[] = [
 ];
 
 const LABOUR_HOLIDAYS_2027 = [
-  { date: '1月1日（五）', name: '元旦', isLabour: true, tip: '✅ 勞工假 · 媽媽多數同日放假' },
-  { date: '2月6日（六）', name: '農曆年初一', isLabour: true, tip: '⚠️ 連 2/7 週日＋2/8＋2/9，姐姐連放 4 日！提早備餸' },
-  { date: '2月8日（一）', name: '農曆年初三', isLabour: true, tip: '⚠️ 連放第 3 日（初二 2/7 撞週日）' },
-  { date: '2月9日（二）', name: '農曆年初四（補假）', isLabour: true, tip: '⚠️ 連放第 4 日 · 記得提早夾定開工時間' },
-  { date: '3月26日（五）', name: '耶穌受難節', isLabour: false, tip: '❌ 非勞工假（只屬銀行假，姐姐照常返工；2028年起先變勞工假）' },
-  { date: '3月27日（六）', name: '耶穌受難節翌日', isLabour: false, tip: '❌ 非勞工假（只屬銀行假，姐姐照常返工）' },
-  { date: '3月29日（一）', name: '復活節星期一', isLabour: true, tip: '⚠️ 係勞工假！連 3/28 週日姐姐連放 2 日' },
-  { date: '4月5日（一）', name: '清明節', isLabour: true, tip: '✅ 勞工假 · 連 4/4 週日姐姐連放 2 日' },
-  { date: '5月1日（六）', name: '勞動節', isLabour: true, tip: '✅ 勞工假 · 連 5/2 週日姐姐連放 2 日' },
-  { date: '5月13日（四）', name: '佛誕', isLabour: true, tip: '✅ 勞工假 · 媽媽如返銀行工同日放假' },
-  { date: '6月9日（三）', name: '端午節', isLabour: true, tip: '✅ 勞工假 · 星期三單日放假' },
-  { date: '7月1日（四）', name: '特區成立紀念日', isLabour: true, tip: '✅ 勞工假 · 星期四單日放假' },
-  { date: '9月16日（四）', name: '中秋節翌日', isLabour: true, tip: '✅ 勞工假 · 中秋正日（9/15）姐姐照常幫手煮團圓飯' },
-  { date: '10月1日（五）', name: '國慶日', isLabour: true, tip: '✅ 勞工假 · 星期五放假' },
-  { date: '10月8日（五）', name: '重陽節', isLabour: true, tip: '✅ 勞工假 · 星期五放假' },
-  { date: '12月22日（三）或 25日（六）', name: '冬節 或 聖誕節（僱主二選一）', isLabour: true, tip: '⚠️ 僱主決定放邊日！如揀 12/25 連週日＋12/27 姐姐連放 3 日' },
-  { date: '12月27日（一）', name: '聖誕節後第一個周日', isLabour: true, tip: '✅ 勞工假 · 連 12/26 週日至少連放 2 日' },
+  { date: '1月1日（五）', name: '元旦', isLabour: true, tip: '同銀行假相同' },
+  { date: '2月6日（六）', name: '農曆年初一', isLabour: true, tip: '⚠️ 連週日＋初三初四，姐姐連放 4 日！' },
+  { date: '2月8日（一）', name: '農曆年初三', isLabour: true, tip: '⚠️ 連放第 3 日（初二撞週日）' },
+  { date: '2月9日（二）', name: '農曆年初四（補假）', isLabour: true, tip: '⚠️ 連放第 4 日 · 提早備餸' },
+  { date: '3月26日（五）', name: '耶穌受難節', isLabour: false, tip: '只屬銀行假 · 姐姐照常返工' },
+  { date: '3月27日（六）', name: '受難節翌日', isLabour: false, tip: '只屬銀行假 · 姐姐照常返工' },
+  { date: '3月29日（一）', name: '復活節星期一', isLabour: true, tip: '⚠️ 連 3/28 週日放 2 日' },
+  { date: '4月5日（一）', name: '清明節', isLabour: true, tip: '連 4/4 週日放 2 日' },
+  { date: '5月1日（六）', name: '勞動節', isLabour: true, tip: '連 5/2 週日放 2 日' },
+  { date: '5月13日（四）', name: '佛誕', isLabour: true, tip: '星期四單日假' },
+  { date: '6月9日（三）', name: '端午節', isLabour: true, tip: '星期三單日假' },
+  { date: '7月1日（四）', name: '特區紀念日', isLabour: true, tip: '星期四單日假' },
+  { date: '9月16日（四）', name: '中秋節翌日', isLabour: true, tip: '中秋正日（9/15）照常返工' },
+  { date: '10月1日（五）', name: '國慶日', isLabour: true, tip: '星期五單日假' },
+  { date: '10月8日（五）', name: '重陽節', isLabour: true, tip: '星期五單日假' },
+  { date: '12月22日或25日', name: '冬節 / 聖誕（二選一）', isLabour: true, tip: '⚠️ 僱主決定 · 揀聖誕即連放 3 日' },
+  { date: '12月27日（一）', name: '聖誕後週一', isLabour: true, tip: '連 12/26 週日放 2 日' },
 ];
 
 const LEAVE_HACKS = [
-  { holiday: '元旦', month: '1月', badge: '免請假放 3 日', detail: '1/1（五）元旦，自然連放 1/1–1/3' },
-  { holiday: '農曆新年', month: '2月', badge: '請 3 放 9', detail: '請 2/10–12（三至五），連初一至初四補假放 2/6–14' },
-  { holiday: '復活節＋清明', month: '3–4月', badge: '🔥 請 4 放 11', detail: '請 3/30–4/2（二至五），全年最抵連放 3/26–4/5！' },
-  { holiday: '佛誕', month: '5月', badge: '請 1 放 4', detail: '佛誕 5/13（四），請 5/14（五）連放 5/13–16' },
-  { holiday: '端午節', month: '6月', badge: '請 2 放 5', detail: '端午 6/9（三），請 6/10–11（四至五）連放 6/9–13' },
-  { holiday: '特區紀念日', month: '7月', badge: '請 1 放 4', detail: '回歸 7/1（四），請 7/2（五）連放 7/1–4' },
-  { holiday: '中秋節翌日', month: '9月', badge: '請 1 放 4', detail: '中秋翌日 9/16（四），請 9/17（五）連放 9/16–19' },
-  { holiday: '國慶＋重陽', month: '10月', badge: '🔥 請 4 放 10', detail: '請 10/4–7（一至四），串連國慶及重陽連放 10/1–10！' },
-  { holiday: '聖誕＋元旦', month: '12月', badge: '請 4 放 9', detail: '請 12/28–31（二至五），連放 12/25–2028/1/2！' },
+  { holiday: '元旦', month: '1月', badge: '免請假放 3 日', detail: '1/1（五）自然連放 1/1–1/3' },
+  { holiday: '農曆新年', month: '2月', badge: '請 3 放 9', detail: '請 2/10–12 → 連放 2/6–14' },
+  { holiday: '復活節＋清明', month: '3–4月', badge: '🔥 請 4 放 11', detail: '請 3/30–4/2 → 連放 3/26–4/5！' },
+  { holiday: '佛誕', month: '5月', badge: '請 1 放 4', detail: '請 5/14（五）→ 連放 5/13–16' },
+  { holiday: '端午節', month: '6月', badge: '請 2 放 5', detail: '請 6/10–11 → 連放 6/9–13' },
+  { holiday: '特區紀念日', month: '7月', badge: '請 1 放 4', detail: '請 7/2（五）→ 連放 7/1–4' },
+  { holiday: '中秋節翌日', month: '9月', badge: '請 1 放 4', detail: '請 9/17（五）→ 連放 9/16–19' },
+  { holiday: '國慶＋重陽', month: '10月', badge: '🔥 請 4 放 10', detail: '請 10/4–7 → 連放 10/1–10！' },
+  { holiday: '聖誕＋元旦', month: '12月', badge: '請 4 放 9', detail: '請 12/28–31 → 連放 12/25–1/2！' },
 ];
 
 const GEMINI_LEAVE_PROMPT = `你係我嘅香港返工媽媽 2027 年假同親子放假規劃助手。
@@ -211,17 +211,17 @@ const DIY_MONTH_SCENES: Record<number, string> = {
 const DIY_SUBJECTS = [
   {
     id: 'pet',
-    label: '🐾 毛孩（貓貓／狗狗）',
+    label: '🐾 毛孩',
     intro: '將上載相片入面嘅毛孩（貓貓／狗狗）畫成月曆主角，保留佢嘅毛色、斑紋、五官神態同可愛特徵。',
   },
   {
     id: 'family',
-    label: '👨‍👩‍👧 屋企人／親子合照',
+    label: '👨‍👩‍👧 親子家庭',
     intro: '將上載相片入面嘅屋企人／親子畫成溫馨月曆主角，保留佢哋嘅髮型、神韻、衣著氣質同甜蜜互動。',
   },
   {
     id: 'kid',
-    label: '👶 小朋友（支援無相文字模式）',
+    label: '👶 小朋友',
     intro: '畫一個溫馨可愛嘅香港小朋友角色做月曆主角（如唔想上載小朋友真人相，請將括號換成外貌描述：［例如：5歲短髮小朋友，笑得好開心，著暖米色針織冷衫］；如有上載相片，請保留髮型與神韻）。',
   },
 ];
@@ -229,26 +229,26 @@ const DIY_SUBJECTS = [
 const DIY_STYLES = [
   {
     id: 'watercolor',
-    name: '溫柔水彩繪本風（豆腐月曆原版）',
-    shortName: '🎨 溫柔水彩繪本風',
+    name: '溫柔水彩繪本風',
+    shortName: '🎨 水彩繪本風',
     code: "warm hand-painted watercolor children's storybook illustration, soft pastel brush strokes, delicate botanical accents, cozy cream watercolor paper texture",
   },
   {
     id: '3d',
     name: '3D 治癒公仔風',
-    shortName: '✨ 3D 治癒公仔風',
+    shortName: '✨ 3D 公仔風',
     code: 'cute 3D Pixar-inspired soft matte vinyl toy illustration, warm sunlit cozy studio lighting, gentle pastel colors, soft rounded features',
   },
   {
     id: 'japanese',
     name: '日系清新插畫風',
-    shortName: '🌸 日系清新插畫風',
+    shortName: '🌸 日系插畫風',
     code: 'warm Japanese lifestyle magazine editorial illustration, clean gentle brown ink outlines, soft airy watercolor washes, peaceful everyday aesthetic',
   },
   {
     id: 'korean',
     name: '韓系手繪蠟筆風',
-    shortName: '🖍️ 韓系手繪蠟筆風',
+    shortName: '🖍️ 韓系蠟筆風',
     code: 'cute Korean pastel colored-pencil and soft crayon storybook illustration, warm textured cream paper, gentle sweet expressive faces',
   },
 ];
@@ -339,19 +339,19 @@ const calendarJsonLd = {
       <div class="card cal-hero">
         <div class="cal-hero-copy">
           <div class="badge-row">
-            <span class="pill pill-cal-red">📅 2027 丁未羊年 · 新登場</span>
-            <span class="pill pill-cal-sage">✨ 免費免註冊 · A4 橫版高清 PDF（13 頁）</span>
+            <span class="pill pill-cal-red">📅 2027 丁未羊年</span>
+            <span class="pill pill-cal-sage">✨ 免費 A4 PDF（13 頁）</span>
           </div>
           <h1 class="cal-title">2027 豆腐 Tofu<br />手繪香港假期月曆</h1>
           <p class="cal-lede">
-            由豆腐一家手繪設計！一份有齊<strong>2027 香港公眾假期</strong>（香港政府憲報）、<strong>農曆及廿四節氣</strong>（香港天文台）、<strong>每日宜忌</strong>、<strong>12 句爆笑豆腐打工金句</strong>，仲有全年度<strong>「請 4 放 11」自製長假攻略</strong>！
+            13 頁手繪水彩月曆免費下載！有齊<strong>香港公眾假期</strong>、<strong>15 日勞工假</strong>同<strong>「請 4 放 11」攻略</strong>。
           </p>
 
-          <ul class="cal-highlights">
-            <li>🎨 13 頁全手繪水彩插畫（封面＋1 至 12 月每頁不同豆腐造型）</li>
-            <li>🧹 <strong>新加入 2027 勞工假（法定假日 15 日）標註</strong>，提早掌握工人姐姐連放日子（如農曆新年連放 4 日！）</li>
-            <li>🗓️ 標準 A4 橫版（297×210mm），屋企彩印或匯入 iPad GoodNotes 都得</li>
-          </ul>
+          <div class="cal-feature-pills">
+            <span class="cal-feature-chip">🎨 13 頁手繪插畫</span>
+            <span class="cal-feature-chip">🧹 標註工人姐姐勞工假</span>
+            <span class="cal-feature-chip">🖨️ A4 彩印 / iPad 適用</span>
+          </div>
 
           <div class="cal-cta-row">
             <a
@@ -360,13 +360,13 @@ const calendarJsonLd = {
               download={PDF_FILENAME}
               data-cal-loc="hero_primary"
             >
-              📥 免費下載完整 A4 PDF（13 頁）
+              📥 免費下載 PDF（13 頁）
             </a>
             <a class="btn btn-outline" href="#diy-calendar">
-              🎨 免費整自己相月曆 ↓
+              🎨 換自己相 DIY ↓
             </a>
             <a
-              class="btn btn-outline btn-sm"
+              class="btn btn-outline"
               href={WA_SHARE_URL}
               target="_blank"
               rel="noopener"
@@ -375,12 +375,12 @@ const calendarJsonLd = {
             >
               📤 WhatsApp 分享
             </a>
-            <button type="button" class="btn btn-outline btn-sm" id="cal-copy-share-btn">
+            <button type="button" class="btn btn-outline" id="cal-copy-share-btn">
               📋 複製連結
             </button>
           </div>
           <p class="cal-micro-note">
-            完全免費 · 唔使留 Email · 數據參考香港天文台及香港政府憲報（*2月9日年初四為補假）
+            免註冊免留 Email · 假期資料據香港天文台、政府憲報及勞工處
           </p>
         </div>
 
@@ -393,7 +393,7 @@ const calendarJsonLd = {
               height="778"
               loading="eager"
             />
-            <span class="cover-caption">👀 下面可逐頁搶先睇晒 1–12 月插畫同金句 ↓</span>
+            <span class="cover-caption">👀 下面逐頁睇 1–12 月插畫 ↓</span>
           </a>
         </div>
       </div>
@@ -402,11 +402,8 @@ const calendarJsonLd = {
       <section id="preview-gallery" class="section-spacer">
         <div class="section-head-row">
           <div>
-            <p class="eyebrow">搶先逐頁睇 · 13 頁全手繪水彩月曆</p>
-            <h2 class="section-title">👀 翻閱 2027 豆腐月曆（封面 ＋ 1 至 12 月）</h2>
-            <p class="section-lede">
-              撳下面月份掣即刻預覽每個月嘅手繪豆腐插畫、香港假期同爆笑豆腐金句！睇啱直接撳上面免費下載高清 A4 PDF。
-            </p>
+            <h2 class="section-title">👀 逐頁預覽（封面 ＋ 1 至 12 月）</h2>
+            <p class="section-lede">撳月份即睇水彩插畫、金句同假期！</p>
           </div>
           <div class="pager-controls">
             <button type="button" class="btn btn-outline btn-sm" id="cal-prev-btn">← 上一頁</button>
@@ -458,14 +455,14 @@ const calendarJsonLd = {
         <div class="card diy-cal-shell">
           <div class="diy-cal-head">
             <div class="badge-row">
-              <span class="pill pill-cal-red">🎨 免費自訂 · 毛孩 / 小朋友 / 親子家庭都合用</span>
-              <span class="pill pill-cal-sage">🔒 100% 本機處理 · 相片絕不上載伺服器</span>
+              <span class="pill pill-cal-red">🎨 免費 DIY · 毛孩 / 小朋友 / 親子</span>
+              <span class="pill pill-cal-sage">🔒 本機運算 · 相片不上載</span>
             </div>
             <h2 class="section-title" style="margin-bottom: 6px;">
-              🎨 3 分鐘 DIY：將你嘅毛孩、小朋友或全家福放落 2027 月曆！
+              🎨 換上你嘅相，整專屬 2027 月曆！
             </h2>
             <p class="section-lede" style="margin-bottom: 0;">
-              可以直接揀手機相放落月曆，亦可以先用下面<strong>「3 種主角 × 4 款畫風」免費 Gemini 咒語</strong>將相片變手繪水彩再放落月曆框，保留晒全部香港公眾假期、勞工假同宜忌！
+              直接揀手機相即合成，或者先用免費 Gemini 變身 4 款手繪畫風再放入月曆框！
             </p>
           </div>
 
@@ -473,12 +470,12 @@ const calendarJsonLd = {
           <div class="diy-part-block">
             <div class="diy-step-heading">
               <span class="diy-step-badge">步驟 1（選用）</span>
-              <h3>揀主角同畫風 → 複製去免費 Gemini 變身月曆插畫</h3>
+              <h3>Gemini 變身手繪插畫</h3>
             </div>
 
             <div class="diy-selector-row">
               <div class="diy-selector-group">
-                <span class="diy-mini-label">① 揀主角：</span>
+                <span class="diy-mini-label">① 揀主角</span>
                 <div class="diy-chip-row" id="diy-subject-chips">
                   {DIY_SUBJECTS.map((sub, i) => (
                     <button
@@ -493,7 +490,7 @@ const calendarJsonLd = {
               </div>
 
               <div class="diy-selector-group">
-                <span class="diy-mini-label">② 揀 4 款畫風：</span>
+                <span class="diy-mini-label">② 揀畫風</span>
                 <div class="diy-style-grid" id="diy-style-chips">
                   {DIY_STYLES.map((st, i) => (
                     <button
@@ -501,8 +498,7 @@ const calendarJsonLd = {
                       class:list={['diy-style-card', { active: i === 0 }]}
                       data-diy-style={st.id}
                     >
-                      <strong>{st.shortName}</strong>
-                      <span>{i === 0 ? '原版豆腐畫風 · 已套用' : '撳一下切換'}</span>
+                      {st.shortName}
                     </button>
                   ))}
                 </div>
@@ -511,32 +507,33 @@ const calendarJsonLd = {
 
             <div class="diy-prompt-card">
               <div class="diy-prompt-top">
-                <strong>
-                  Gemini 出圖咒語（<span id="diy-prompt-meta">1月 · 毛孩 · 溫柔水彩繪本風</span>）
-                </strong>
-                <button type="button" class="btn btn-sm" id="copy-diy-cal-prompt-btn">
-                  📋 一鍵複製出圖咒語
+                <strong id="diy-prompt-meta">1月 · 毛孩 · 溫柔水彩繪本風</strong>
+                <button type="button" class="btn btn-cal-primary" id="copy-diy-cal-prompt-btn">
+                  📋 一鍵複製 Gemini 咒語
                 </button>
               </div>
-              <pre class="prompt-code-box" id="diy-cal-prompt-box"></pre>
+              <details class="prompt-details">
+                <summary>👀 展開睇完整咒語</summary>
+                <pre class="prompt-code-box" id="diy-cal-prompt-box"></pre>
+              </details>
             </div>
             <p class="diy-privacy-tip">
-              🛡️ <strong>私隱貼士：</strong>小朋友唔想上載真人相？揀「👶 小朋友」直接改括號入面嘅髮型同衣著文字就畫到卡通！唔想用 Gemini，直接跳去下面「步驟 2」揀手機普通相一樣超靚。
+              🛡️ 小朋友唔使上載真人相：揀「👶 小朋友」改文字描述就畫到！唔用 Gemini 亦可直接跳去步驟 2。
             </p>
           </div>
 
           <!-- Part 2: Live Client-Side Photo & Text Customizer -->
-          <div class="diy-part-block" style="margin-top: 22px;">
+          <div class="diy-part-block" style="margin-top: 20px;">
             <div class="diy-step-heading">
               <span class="diy-step-badge">步驟 2</span>
-              <h3>即時合成你嘅專屬 2027 香港假期月曆（A4 高清即下載）</h3>
+              <h3>即時合成 A4 月曆並下載</h3>
             </div>
 
             <div class="diy-editor-grid">
               <!-- Controls -->
               <div class="diy-controls-col">
                 <div class="diy-field">
-                  <label for="diy-month-select">選擇月份（同步上方 Gemini 季節場景）</label>
+                  <label for="diy-month-select">揀月份</label>
                   <select id="diy-month-select">
                     {CALENDAR_PAGES.slice(1).map((p) => (
                       <option value={String(p.idx)}>{p.label} · {p.title.split('·')[1]?.trim() || ''}</option>
@@ -545,53 +542,53 @@ const calendarJsonLd = {
                 </div>
 
                 <div class="diy-field">
-                  <label for="diy-photo-input">上載你嘅相片（手機相 / Gemini 插畫都得）</label>
+                  <label for="diy-photo-input">揀選相片（手機相 / Gemini 圖都得）</label>
                   <div class="diy-upload-row">
-                    <label for="diy-photo-input" class="btn btn-cal-primary btn-sm diy-upload-trigger">
-                      📸 揀選相片（本機處理）
+                    <label for="diy-photo-input" class="btn btn-cal-primary diy-upload-trigger">
+                      📸 揀選相片
                     </label>
                     <input id="diy-photo-input" type="file" accept="image/*" hidden />
                     <button type="button" class="btn btn-outline btn-sm" id="diy-reset-photo-btn" hidden>
-                      🗑️ 恢復豆腐原圖
+                      🗑️ 還原豆腐圖
                     </button>
                   </div>
                   <span class="diy-field-hint" id="diy-photo-status">
-                    🔒 相片只喺你部手機／電腦運算，完全唔會上載伺服器。
+                    🔒 相片只喺本機處理，唔會上載伺服器
                   </span>
                 </div>
 
                 <div class="diy-sliders-box" id="diy-sliders-box">
                   <div class="diy-slider-row">
-                    <label for="diy-zoom">縮放大小 <span id="diy-zoom-val">100%</span></label>
+                    <label for="diy-zoom">縮放 <span id="diy-zoom-val">100%</span></label>
                     <input id="diy-zoom" type="range" min="100" max="220" value="100" />
                   </div>
                   <div class="diy-slider-row">
-                    <label for="diy-pan-x">左右位置</label>
+                    <label for="diy-pan-x">左右微調</label>
                     <input id="diy-pan-x" type="range" min="-50" max="50" value="0" />
                   </div>
                   <div class="diy-slider-row">
-                    <label for="diy-pan-y">上下位置</label>
+                    <label for="diy-pan-y">上下微調</label>
                     <input id="diy-pan-y" type="range" min="-50" max="50" value="0" />
                   </div>
                   <label class="diy-checkbox-row">
                     <input id="diy-soft-frame" type="checkbox" checked />
-                    <span>✨ 加上柔和奶油水彩柔邊（令普通相更融入月曆）</span>
+                    <span>✨ 加上奶油水彩柔邊</span>
                   </label>
                 </div>
 
                 <div class="diy-field">
-                  <label for="diy-custom-quote">自訂頂部金句（選填 · 留空保留原版豆腐金句）</label>
+                  <label for="diy-custom-quote">頂部金句（選填）</label>
                   <input
                     id="diy-custom-quote"
                     type="text"
                     maxlength="42"
-                    placeholder="例如：樂樂一家 2027 開開心心、準時放工！"
+                    placeholder="例如：樂樂一家 2027 準時放工！"
                     autocomplete="off"
                   />
                 </div>
 
                 <div class="diy-field">
-                  <label for="diy-custom-note">加一句「備注事宜」提醒（選填）</label>
+                  <label for="diy-custom-note">備注提醒（選填）</label>
                   <input
                     id="diy-custom-note"
                     type="text"
@@ -603,10 +600,10 @@ const calendarJsonLd = {
 
                 <div class="diy-export-actions">
                   <button type="button" class="btn btn-cal-primary btn-full" id="diy-export-btn">
-                    📥 儲存／下載專屬 A4 高清月曆（JPG）
+                    📥 儲存專屬 A4 月曆（JPG）
                   </button>
-                  <button type="button" class="btn btn-outline btn-sm btn-full" id="diy-direct-dl-btn">
-                    💾 直接下載圖片檔（電腦推薦）
+                  <button type="button" class="btn btn-outline btn-full" id="diy-direct-dl-btn">
+                    💾 直接下載圖片檔
                   </button>
                 </div>
               </div>
@@ -617,7 +614,7 @@ const calendarJsonLd = {
                   <canvas id="diy-cal-canvas" width="2200" height="1556" aria-label="2027 自訂月曆即時預覽"></canvas>
                 </div>
                 <p class="diy-canvas-caption">
-                  ✨ 實時 A4 高清預覽（2200×1556px）：已完整保留 2027 香港公眾假期、農曆宜忌、放假攻略及左下角「勞工假」提示！
+                  ✨ A4 高清即時預覽（保留晒公眾假期、勞工假同宜忌）
                 </p>
               </div>
             </div>
@@ -625,15 +622,40 @@ const calendarJsonLd = {
         </div>
       </section>
 
-      <!-- 3. 2027 HK Annual Leave Hacks Table (Evergreen SEO/GEO Magnet) -->
+      <!-- 3. Combined 2-Tab Holiday Guide: Annual Leave Hacks + 15-Day Labour Holidays -->
       <section id="leave-guide" class="section-spacer">
-        <p class="eyebrow">2027 香港打工仔必儲 · 自製長假懶人包</p>
-        <h2 class="section-title">✈️ 2027 香港公眾假期「請假攻略」總表</h2>
-        <p class="section-lede">
-          已經幫你寫埋喺月曆每頁左下角！Bookmark 呢頁或者下載月曆 PDF，提早同老細請假搶平機票。
-        </p>
+        <span id="labour-holidays" class="anchor-offset" aria-hidden="true"></span>
+        <div class="guide-header-row">
+          <div>
+            <h2 class="section-title">📅 2027 假期速查：請假攻略 ＆ 勞工假</h2>
+            <p class="section-lede">撳分頁切換「打工仔長假攻略」同「工人姐姐 15 日勞工假」表！</p>
+          </div>
+          <div class="guide-tabs" role="tablist" aria-label="2027 假期速查分頁">
+            <button
+              type="button"
+              class="guide-tab-btn active"
+              id="tab-btn-leave"
+              data-guide-tab="leave"
+              role="tab"
+              aria-selected="true"
+            >
+              ✈️ 請假攻略（9 大長假）
+            </button>
+            <button
+              type="button"
+              class="guide-tab-btn"
+              id="tab-btn-labour"
+              data-guide-tab="labour"
+              role="tab"
+              aria-selected="false"
+            >
+              🧹 工人姐姐勞工假（15 日）
+            </button>
+          </div>
+        </div>
 
-        <div class="card leave-table-card">
+        <!-- Tab Panel 1: Leave Hacks -->
+        <div class="card leave-table-card" id="panel-guide-leave" role="tabpanel">
           <div class="leave-grid">
             {LEAVE_HACKS.map((item) => (
               <div class="leave-row">
@@ -647,44 +669,38 @@ const calendarJsonLd = {
             ))}
           </div>
         </div>
-      </section>
 
-      <!-- 3B. 2027 HK Labour Holidays (Statutory Holidays 15 Days — Domestic Helper Leave Alert!) -->
-      <section id="labour-holidays" class="section-spacer">
-        <p class="eyebrow">返工媽媽必備 · 香港勞工處 2027 法定假日（15 日）</p>
-        <h2 class="section-title">🧹 2027 勞工假一覽表：工人姐姐放假提早安排預警</h2>
-        <p class="section-lede">
-          外傭姐姐跟<strong>法定假日（勞工假，2027 年共 15 日）</strong>放假，同銀行公眾假期（17 日）有 <strong>2 日差別</strong>！我哋已經幫你直接標註埋喺月曆 PDF 每月左下角，方便媽媽一早預留買餸、煮飯同湊仔備案。
-        </p>
-
-        <div class="card labour-alert-banner">
-          <strong>📌 返工媽媽 2027 三大重點提醒：</strong>
-          <ul>
-            <li><strong>農曆新年姐姐連放 4 日（2/6–2/9）：</strong>年初一（六）、年初三（一）、年初四補假（二）全屬勞工假，連埋 2/7 星期日休息日一連放 4 日！</li>
-            <li><strong>復活節 3/26–27 唔係勞工假，但 3/29 係！</strong>耶穌受難節（3/26）及翌日（3/27）只屬銀行假；<strong>3/29 復活節星期一係勞工假</strong>（連星期日放 2 日）。</li>
-            <li><strong>冬節（12/22）定聖誕節（12/25）由僱主二選一：</strong>如揀聖誕節，連 12/26 週日及 12/27 聖誕後週一姐姐連放 3 日。</li>
-          </ul>
-        </div>
-
-        <div class="card leave-table-card" style="margin-top: 14px;">
-          <div class="leave-grid">
-            {LABOUR_HOLIDAYS_2027.map((item) => (
-              <div class:list={['leave-row labour-row', { 'is-bank-only': !item.isLabour }]}>
-                <div class="leave-left">
-                  <span class="labour-date">{item.date}</span>
-                  <strong>{item.name}</strong>
-                </div>
-                <span class:list={['pill leave-badge', item.isLabour ? 'pill-cal-sage' : 'pill-white']}>
-                  {item.isLabour ? '✅ 勞工假' : '🏦 只屬銀行假'}
-                </span>
-                <p class="leave-detail">{item.tip}</p>
-              </div>
-            ))}
+        <!-- Tab Panel 2: 15-Day Labour Holidays -->
+        <div id="panel-guide-labour" role="tabpanel" hidden>
+          <div class="card labour-alert-banner">
+            <strong>📌 返工媽媽三大預警（2027 勞工假共 15 日，比銀行假少 2 日）：</strong>
+            <ul>
+              <li><strong>🧧 農曆新年連放 4 日（2/6–2/9）：</strong>初一、週日、初三、初四補假一連放 4 日！</li>
+              <li><strong>🐣 復活節留意：</strong>3/26–27 照常返工；<strong>3/29 星期一係勞工假</strong>（連週日放 2 日）。</li>
+              <li><strong>🎄 12 月二選一：</strong>冬節（12/22）或聖誕（12/25）由僱主決定，揀聖誕即連放 3 日。</li>
+            </ul>
           </div>
+
+          <div class="card leave-table-card" style="margin-top: 14px;">
+            <div class="leave-grid">
+              {LABOUR_HOLIDAYS_2027.map((item) => (
+                <div class:list={['leave-row labour-row', { 'is-bank-only': !item.isLabour }]}>
+                  <div class="leave-left">
+                    <span class="labour-date">{item.date}</span>
+                    <strong>{item.name}</strong>
+                  </div>
+                  <span class:list={['pill leave-badge', item.isLabour ? 'pill-cal-sage' : 'pill-white']}>
+                    {item.isLabour ? '✅ 勞工假' : '🏦 只屬銀行假'}
+                  </span>
+                  <p class="leave-detail">{item.tip}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p class="cal-micro-note" style="margin-top: 12px;">
+            💡 勞工假撞週日須翌日補假，不可用錢代假。詳情據<a href="https://www.labour.gov.hk/tc/news/latest_holidays2027.htm" target="_blank" rel="noopener">香港勞工處 2027 法定假日公告</a>。
+          </p>
         </div>
-        <p class="cal-micro-note" style="margin-top: 10px;">
-          💡 <strong>勞工法例小貼士：</strong>如法定假日撞正外傭休息日，須於翌日補假；僱主不可用錢代替放假。如需改期，須於原定假日前後 60 日內安排「另定假日」並給予至少 48 小時通知。詳情請以<a href="https://www.labour.gov.hk/tc/news/latest_holidays2027.htm" target="_blank" rel="noopener">香港勞工處 2027 年法定假日公告</a>為準。
-        </p>
       </section>
 
       <!-- 4. Copy-to-Gemini Annual Leave Planner Prompt -->
@@ -693,14 +709,17 @@ const calendarJsonLd = {
           <div class="gemini-box-head">
             <div>
               <span class="pill pill-white">🤖 免費版 Gemini 適用</span>
-              <h3>一鍵複製：叫 Gemini 按 2027 香港假期幫你排年假同親子旅行</h3>
-              <p>將下面段咒語貼入免費版 Gemini，填入你有幾多日年假，30 秒幫你計好最抵請假組合＋寫埋請假 Message 俾老細！</p>
+              <h3>叫 Gemini 幫你排 2027 年假 ＆ 寫請假 Message</h3>
+              <p>一鍵複製貼入 Gemini，填入你有幾多日年假，即出最抵請假組合！</p>
             </div>
-            <button type="button" class="btn" id="copy-cal-gemini-btn">
-              📋 一鍵複製去 Gemini
+            <button type="button" class="btn btn-cal-primary" id="copy-cal-gemini-btn">
+              📋 一鍵複製請假咒語
             </button>
           </div>
-          <pre class="prompt-code-box" id="cal-gemini-prompt">{GEMINI_LEAVE_PROMPT}</pre>
+          <details class="prompt-details">
+            <summary>👀 展開睇完整請假咒語</summary>
+            <pre class="prompt-code-box" id="cal-gemini-prompt">{GEMINI_LEAVE_PROMPT}</pre>
+          </details>
         </div>
       </section>
 
@@ -709,26 +728,25 @@ const calendarJsonLd = {
         <div class="grid-3 howto-grid">
           <div class="card howto-item">
             <span class="step-num">1</span>
-            <h3>屋企／Office A4 彩印</h3>
-            <p>PDF 係標準 <strong>A4 橫版（297×210mm）</strong>，列印時揀「橫向 Landscape」同「符合紙張大小 Fit to Page」即可。</p>
+            <h3>屋企 A4 彩印</h3>
+            <p>列印揀「橫向」同「符合紙張大小」就啱位。</p>
           </div>
           <div class="card howto-item">
             <span class="step-num">2</span>
-            <h3>匯入 iPad GoodNotes</h3>
-            <p>喺 iPhone/iPad 下載後撳「分享」→ 揀 <strong>GoodNotes / Notability</strong>，即可直接用手寫筆喺左下角記低家庭行程。</p>
+            <h3>iPad GoodNotes</h3>
+            <p>下載後按「分享」匯入，即可手寫記家庭行程。</p>
           </div>
           <div class="card howto-item">
             <span class="step-num">3</span>
-            <h3>傳畀同事一齊夾假</h3>
-            <p>傳去屋企 Group 或同事 Group，唔使再逐個上網查 2027 邊日係紅日、幾時請假最抵！</p>
+            <h3>傳畀屋企／同事</h3>
+            <p>一齊夾 2027 紅日同工人姐姐放假日。</p>
           </div>
         </div>
 
         <div class="card card-blush bottom-download-bar">
           <div>
-            <span class="pill pill-white">🎁 免費送俾全港返工媽媽同打工仔</span>
-            <h3>立即下載《2027 豆腐手繪香港假期月曆》A4 高清 PDF</h3>
-            <p>免費免註冊 · 順手去睇埋我哋 12 款爆笑廣東話有聲 WhatsApp Sticker 同 Santa Tofu 聖誕盲盒！</p>
+            <h3>立即免費下載《2027 豆腐月曆》PDF</h3>
+            <p>免註冊 · 順手睇埋 12 款廣東話有聲 WhatsApp Sticker！</p>
           </div>
           <div class="bottom-cta-btns">
             <a
@@ -737,17 +755,17 @@ const calendarJsonLd = {
               download={PDF_FILENAME}
               data-cal-loc="bottom_bar"
             >
-              📥 免費下載 A4 PDF（13 頁）
+              📥 免費下載 PDF（13 頁）
             </a>
             <a class="btn btn-outline" href="/stickers/">
-              🎄 去拎 12 款免費有聲貼圖 →
+              🎄 去拎免費有聲貼圖 →
             </a>
           </div>
         </div>
       </section>
 
       <p class="cal-footnote">
-        設計與插畫：職場媽媽與毛孩童（Mama & Tofu Family）。農曆及廿四節氣參考香港天文台資料，公眾假期參考香港政府憲報（*2027年2月9日農曆年初四為補假），每日宜忌按傳統建除十二神推算，僅供參考。本頁遵守香港 PDPO，免登入下載、唔收集個人資料。
+        設計：職場媽媽與毛孩童（Mama & Tofu Family）· 資料參考香港政府憲報、天文台及勞工處（免登入、不收集個人資料）。
       </p>
     </div>
   </section>
@@ -1070,15 +1088,37 @@ const calendarJsonLd = {
     styleBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedStyleId = btn.dataset.diyStyle || 'watercolor';
-        styleBtns.forEach((b) => {
-          const isCur = b === btn;
-          b.classList.toggle('active', isCur);
-          const span = b.querySelector('span');
-          if (span) span.textContent = isCur ? '已套用 ✓' : '撳一下切換';
-        });
+        styleBtns.forEach((b) => b.classList.toggle('active', b === btn));
         syncDiyPrompt();
       });
     });
+
+    // 2-Tab Holiday Guide Switcher (Leave Hacks <-> 15-Day Labour Holidays)
+    const guideTabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-guide-tab]'));
+    const panelLeave = document.getElementById('panel-guide-leave');
+    const panelLabour = document.getElementById('panel-guide-labour');
+
+    function setGuideTab(tab: string) {
+      const isLabour = tab === 'labour';
+      guideTabBtns.forEach((btn) => {
+        const active = btn.dataset.guideTab === (isLabour ? 'labour' : 'leave');
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      if (panelLeave) panelLeave.hidden = isLabour;
+      if (panelLabour) panelLabour.hidden = !isLabour;
+    }
+
+    guideTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setGuideTab(btn.dataset.guideTab || 'leave'));
+    });
+
+    function syncGuideTabFromHash() {
+      if (window.location.hash === '#labour-holidays') setGuideTab('labour');
+      else if (window.location.hash === '#leave-guide') setGuideTab('leave');
+    }
+    syncGuideTabFromHash();
+    window.addEventListener('hashchange', syncGuideTabFromHash);
 
     copyDiyPromptBtn?.addEventListener('click', async () => {
       const ok = await (window as any).copyToClipboard?.(
@@ -1197,7 +1237,14 @@ const calendarJsonLd = {
 
 <style>
   .section-spacer {
-    margin-top: 44px;
+    margin-top: 40px;
+  }
+
+  .anchor-offset {
+    display: block;
+    position: relative;
+    top: -80px;
+    height: 0;
   }
 
   .cal-page-bg {
@@ -1206,11 +1253,26 @@ const calendarJsonLd = {
       radial-gradient(circle at 90% 8%, rgba(47, 93, 70, 0.06) 0%, transparent 34%);
   }
 
+  .cal-page-bg .section-title {
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.3;
+  }
+
+  .cal-page-bg .section-lede {
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+
   .badge-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cal-page-bg .pill {
+    font-size: 14px;
+    padding: 5px 12px;
   }
 
   .pill-cal-red {
@@ -1240,24 +1302,34 @@ const calendarJsonLd = {
 
   .cal-title {
     margin: 0 0 12px;
-    font-size: clamp(28px, 4.2vw, 40px);
+    font-size: clamp(30px, 4.4vw, 42px);
     line-height: 1.22;
     color: var(--ink);
   }
 
   .cal-lede {
-    margin: 0 0 14px;
-    font-size: 15.5px;
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.65;
     color: var(--ink-body);
   }
 
-  .cal-highlights {
-    margin: 0 0 20px;
-    padding-left: 0;
-    list-style: none;
-    display: grid;
-    gap: 6px;
-    font-size: 14.5px;
+  .cal-feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .cal-feature-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #E5D7CE;
+    font-size: 15px;
+    font-weight: 600;
     color: var(--ink);
   }
 
@@ -1266,6 +1338,10 @@ const calendarJsonLd = {
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
+  }
+
+  .cal-cta-row .btn {
+    font-size: 15.5px;
   }
 
   .btn-cal-primary {
@@ -1282,8 +1358,9 @@ const calendarJsonLd = {
   }
 
   .cal-micro-note {
-    margin: 12px 0 0;
-    font-size: 12.5px;
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
     color: var(--muted);
   }
 
@@ -1310,8 +1387,8 @@ const calendarJsonLd = {
   .cover-caption {
     display: block;
     text-align: center;
-    padding-top: 8px;
-    font-size: 13px;
+    padding-top: 10px;
+    font-size: 15px;
     font-weight: 600;
     color: #2F5D46;
   }
@@ -1323,7 +1400,7 @@ const calendarJsonLd = {
     align-items: flex-end;
     gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .pager-controls {
@@ -1333,17 +1410,17 @@ const calendarJsonLd = {
   }
 
   .pager-status {
-    font-size: 14px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ink);
-    min-width: 56px;
+    min-width: 58px;
     text-align: center;
   }
 
   .month-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 8px;
     margin-bottom: 16px;
   }
 
@@ -1351,10 +1428,10 @@ const calendarJsonLd = {
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink-body);
-    padding: 7px 13px;
+    padding: 8px 15px;
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
-    font-size: 13.5px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -1401,14 +1478,15 @@ const calendarJsonLd = {
   }
 
   .preview-meta-bar h3 {
-    margin: 0 0 4px;
-    font-size: 18px;
+    margin: 0 0 6px;
+    font-size: 20px;
     color: var(--ink);
   }
 
   .preview-quote {
     margin: 0;
-    font-size: 15px;
+    font-size: 16.5px;
+    line-height: 1.6;
     color: var(--ink-body);
   }
 
@@ -1418,9 +1496,47 @@ const calendarJsonLd = {
     gap: 8px;
   }
 
-  /* Leave Guide */
+  /* Combined 2-Tab Holiday Guide */
+  .guide-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .guide-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .guide-tab-btn {
+    border: 1.5px solid var(--line);
+    background: #FFFDF9;
+    color: var(--ink);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .guide-tab-btn:hover {
+    border-color: #2F5D46;
+  }
+
+  .guide-tab-btn.active {
+    background: #2F5D46;
+    border-color: #2F5D46;
+    color: #FFFDF9;
+  }
+
   .leave-table-card {
-    padding: 12px 20px;
+    padding: 10px 22px;
   }
 
   .leave-grid {
@@ -1429,10 +1545,10 @@ const calendarJsonLd = {
 
   .leave-row {
     display: grid;
-    grid-template-columns: 190px 130px 1fr;
+    grid-template-columns: 215px 150px 1fr;
     align-items: center;
-    gap: 12px;
-    padding: 13px 0;
+    gap: 14px;
+    padding: 15px 0;
     border-bottom: 1px solid var(--line);
   }
 
@@ -1444,15 +1560,16 @@ const calendarJsonLd = {
     display: flex;
     align-items: center;
     gap: 10px;
+    font-size: 16.5px;
   }
 
   .leave-month {
     display: inline-block;
-    min-width: 52px;
+    min-width: 60px;
     text-align: center;
-    font-size: 12.5px;
+    font-size: 14.5px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 8px;
     background: var(--surface-warm);
     color: var(--ink);
@@ -1465,7 +1582,8 @@ const calendarJsonLd = {
 
   .leave-detail {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16px;
+    line-height: 1.55;
     color: var(--ink-body);
   }
 
@@ -1474,33 +1592,60 @@ const calendarJsonLd = {
     background: #F4F8F4;
     border-color: #C9DFCE;
     color: var(--ink);
+    font-size: 16px;
   }
 
   .labour-alert-banner ul {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
     padding-left: 20px;
     display: grid;
-    gap: 5px;
-    font-size: 14.5px;
+    gap: 7px;
+    font-size: 15.5px;
+    line-height: 1.6;
   }
 
   .labour-row {
-    grid-template-columns: 270px 128px 1fr;
+    grid-template-columns: 310px 142px 1fr;
   }
 
   .labour-row.is-bank-only {
-    opacity: 0.82;
+    opacity: 0.85;
   }
 
   .labour-date {
     display: inline-block;
-    min-width: 112px;
-    font-size: 12.5px;
+    min-width: 128px;
+    font-size: 14.5px;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 8px;
     background: var(--surface-warm);
     color: var(--ink);
+  }
+
+  /* Collapsible Prompts */
+  .prompt-details {
+    margin-top: 10px;
+  }
+
+  .prompt-details summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2F5D46;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+  }
+
+  .prompt-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .prompt-details[open] summary {
+    margin-bottom: 10px;
   }
 
   /* Gemini box */
@@ -1511,33 +1656,33 @@ const calendarJsonLd = {
   .gemini-box-head {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
   }
 
   .gemini-box-head h3 {
     margin: 8px 0 4px;
-    font-size: 20px;
+    font-size: 21px;
     color: var(--ink);
   }
 
   .gemini-box-head p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16px;
+    line-height: 1.6;
   }
 
   .prompt-code-box {
     margin: 0;
     padding: 16px;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.94);
     border: 1px solid var(--line-sage);
     white-space: pre-wrap;
     word-break: break-word;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
+    font-size: 14.5px;
     line-height: 1.65;
     color: var(--ink);
   }
@@ -1552,24 +1697,25 @@ const calendarJsonLd = {
   .step-num {
     display: inline-grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #2F5D46;
     color: #fff;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .howto-item h3 {
     margin: 4px 0 0;
-    font-size: 17px;
+    font-size: 18.5px;
     color: var(--ink);
   }
 
   .howto-item p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16px;
+    line-height: 1.6;
   }
 
   .bottom-download-bar {
@@ -1584,14 +1730,14 @@ const calendarJsonLd = {
   }
 
   .bottom-download-bar h3 {
-    margin: 8px 0 4px;
-    font-size: 21px;
+    margin: 0 0 6px;
+    font-size: 22px;
     color: var(--ink);
   }
 
   .bottom-download-bar p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16px;
   }
 
   .bottom-cta-btns {
@@ -1602,7 +1748,7 @@ const calendarJsonLd = {
 
   .cal-footnote {
     margin-top: 22px;
-    font-size: 12.5px;
+    font-size: 14px;
     color: var(--muted);
     line-height: 1.65;
   }
@@ -1630,54 +1776,54 @@ const calendarJsonLd = {
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .diy-step-heading h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: 20px;
     color: var(--ink);
   }
 
   .diy-step-badge {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: var(--radius-pill);
     background: #2F5D46;
     color: #FFFDF9;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 700;
   }
 
   .diy-selector-row {
     display: grid;
-    gap: 14px;
-    margin-bottom: 14px;
+    gap: 16px;
+    margin-bottom: 16px;
   }
 
   .diy-mini-label {
     display: block;
-    font-size: 13px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
 
   .diy-chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
   }
 
   .diy-pill-btn {
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--line);
     background: var(--surface-warm);
     color: var(--ink);
-    padding: 8px 14px;
+    padding: 9px 16px;
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
-    font-size: 13.5px;
-    font-weight: 600;
+    font-size: 15.5px;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
   }
@@ -1695,83 +1841,69 @@ const calendarJsonLd = {
   }
 
   .diy-style-card {
-    text-align: left;
-    border: 1px solid var(--line);
+    text-align: center;
+    border: 1.5px solid var(--line);
     background: #FFFDF9;
     border-radius: var(--radius-sm);
-    padding: 10px 12px;
+    padding: 12px 10px;
     font-family: var(--font-body);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    transition: all 0.15s ease;
-  }
-
-  .diy-style-card strong {
-    font-size: 13.5px;
+    font-size: 15.5px;
+    font-weight: 700;
     color: var(--ink);
-  }
-
-  .diy-style-card span {
-    font-size: 12px;
-    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
   }
 
   .diy-style-card.active {
     border-color: #2F5D46;
     background: #EFF6F1;
-    box-shadow: 0 0 0 2px rgba(47, 93, 70, 0.15);
-  }
-
-  .diy-style-card.active span {
-    color: #2F5D46;
-    font-weight: 700;
+    color: #244C38;
+    box-shadow: 0 0 0 2px rgba(47, 93, 70, 0.16);
   }
 
   .diy-prompt-card {
     border: 1px solid var(--line-sage);
     border-radius: var(--radius-sm);
     background: #F6FAF6;
-    padding: 12px 14px;
+    padding: 14px 16px;
   }
 
   .diy-prompt-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
-    font-size: 13.5px;
+    font-size: 16px;
     color: var(--ink);
   }
 
   .diy-privacy-tip {
-    margin: 10px 0 0;
-    font-size: 13px;
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    line-height: 1.6;
     color: var(--muted);
   }
 
   .diy-editor-grid {
     display: grid;
-    grid-template-columns: 330px 1fr;
-    gap: 22px;
+    grid-template-columns: 350px 1fr;
+    gap: 24px;
     align-items: start;
   }
 
   .diy-controls-col {
     display: grid;
-    gap: 14px;
+    gap: 16px;
   }
 
   .diy-field {
     display: grid;
-    gap: 6px;
+    gap: 7px;
   }
 
   .diy-field > label {
-    font-size: 13px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ink);
   }
@@ -1779,7 +1911,7 @@ const calendarJsonLd = {
   .diy-field select,
   .diy-field input[type='text'] {
     width: 100%;
-    padding: 10px 12px;
+    padding: 11px 13px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
     background: #FFFDF9;
@@ -1791,16 +1923,18 @@ const calendarJsonLd = {
   .diy-upload-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     align-items: center;
   }
 
   .diy-upload-trigger {
     cursor: pointer;
+    font-size: 15.5px;
   }
 
   .diy-field-hint {
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.5;
     color: #2F5D46;
   }
 
@@ -1808,20 +1942,20 @@ const calendarJsonLd = {
     background: #FAF8F4;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    padding: 12px;
+    padding: 14px;
     display: grid;
-    gap: 8px;
+    gap: 10px;
   }
 
   .diy-slider-row {
     display: grid;
-    gap: 3px;
+    gap: 4px;
   }
 
   .diy-slider-row label {
     display: flex;
     justify-content: space-between;
-    font-size: 12.5px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--ink-body);
   }
@@ -1835,7 +1969,8 @@ const calendarJsonLd = {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12.5px;
+    font-size: 15px;
+    font-weight: 600;
     color: var(--ink);
     cursor: pointer;
     padding-top: 2px;
@@ -1843,7 +1978,11 @@ const calendarJsonLd = {
 
   .diy-export-actions {
     display: grid;
-    gap: 8px;
+    gap: 10px;
+  }
+
+  .diy-export-actions .btn {
+    font-size: 16px;
   }
 
   .diy-canvas-frame {
@@ -1861,8 +2000,8 @@ const calendarJsonLd = {
   }
 
   .diy-canvas-caption {
-    margin: 10px 0 0;
-    font-size: 12.5px;
+    margin: 12px 0 0;
+    font-size: 14.5px;
     color: var(--muted);
     text-align: center;
   }
@@ -1870,13 +2009,13 @@ const calendarJsonLd = {
   @media (max-width: 860px) {
     .cal-hero {
       grid-template-columns: 1fr;
-      padding: 20px;
+      padding: 22px 18px;
     }
 
     .leave-row,
     .labour-row {
       grid-template-columns: 1fr;
-      gap: 6px;
+      gap: 8px;
     }
 
     .diy-editor-grid {
@@ -1890,15 +2029,21 @@ const calendarJsonLd = {
 
   @media (max-width: 560px) {
     .diy-cal-shell {
-      padding: 16px 14px;
+      padding: 18px 14px;
     }
 
     .diy-part-block {
-      padding: 14px;
+      padding: 16px 14px;
     }
 
     .diy-style-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .guide-tab-btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
     }
   }
 </style>
