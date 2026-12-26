@@ -210,9 +210,14 @@ const DIY_MONTH_SCENES: Record<number, string> = {
 
 const DIY_SUBJECTS = [
   {
-    id: 'pet',
-    label: '🐾 毛孩',
-    intro: '將上載相片入面嘅毛孩（貓貓／狗狗）畫成月曆主角，保留佢嘅毛色、斑紋、五官神態同可愛特徵。',
+    id: 'solo',
+    label: '👩 個人',
+    intro: '將上載相片入面嘅主角畫成溫馨月曆人物，保留佢嘅髮型、五官神態、衣著氣質同自然笑容。',
+  },
+  {
+    id: 'kid',
+    label: '👶 小朋友',
+    intro: '畫一個溫馨可愛嘅香港小朋友角色做月曆主角（如唔想上載小朋友真人相，請將括號換成外貌描述：［例如：5歲短髮小朋友，笑得好開心，著暖米色針織冷衫］；如有上載相片，請保留髮型與神韻）。',
   },
   {
     id: 'family',
@@ -220,9 +225,9 @@ const DIY_SUBJECTS = [
     intro: '將上載相片入面嘅屋企人／親子畫成溫馨月曆主角，保留佢哋嘅髮型、神韻、衣著氣質同甜蜜互動。',
   },
   {
-    id: 'kid',
-    label: '👶 小朋友',
-    intro: '畫一個溫馨可愛嘅香港小朋友角色做月曆主角（如唔想上載小朋友真人相，請將括號換成外貌描述：［例如：5歲短髮小朋友，笑得好開心，著暖米色針織冷衫］；如有上載相片，請保留髮型與神韻）。',
+    id: 'pet',
+    label: '🐾 毛孩',
+    intro: '將上載相片入面嘅毛孩（貓貓／狗狗）畫成月曆主角，保留佢嘅毛色、斑紋、五官神態同可愛特徵。',
   },
 ];
 
@@ -458,7 +463,7 @@ const calendarJsonLd = {
         <div class="card diy-cal-shell">
           <div class="diy-cal-head">
             <div class="badge-row">
-              <span class="pill pill-cal-red">🎨 免費 DIY · 毛孩 / 小朋友 / 親子</span>
+              <span class="pill pill-cal-red">🎨 免費 DIY · 個人 / 小朋友 / 親子 / 毛孩</span>
               <span class="pill pill-cal-sage">🔒 本機運算 · 相片不上載</span>
             </div>
             <h2 class="section-title" style="margin-bottom: 6px;">
@@ -510,7 +515,7 @@ const calendarJsonLd = {
 
             <div class="diy-prompt-card">
               <div class="diy-prompt-top">
-                <strong id="diy-prompt-meta">1月 · 毛孩 · 溫柔水彩繪本風</strong>
+                <strong id="diy-prompt-meta">1月 · 個人 · 溫柔水彩繪本風</strong>
                 <button type="button" class="btn btn-cal-primary" id="copy-diy-cal-prompt-btn">
                   📋 一鍵複製 Gemini 咒語
                 </button>
@@ -1019,7 +1024,7 @@ const calendarJsonLd = {
     const ctx = canvas?.getContext('2d') || null;
 
     let selectedMonth = 1; // 1..12
-    let selectedSubjectId = 'pet';
+    let selectedSubjectId = 'solo';
     let selectedStyleId = 'watercolor';
     let basePageImg: HTMLImageElement | null = null;
     let userPhotoImg: HTMLImageElement | null = null;
@@ -1189,7 +1194,7 @@ const calendarJsonLd = {
 
     subjectBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectedSubjectId = btn.dataset.diySubject || 'pet';
+        selectedSubjectId = btn.dataset.diySubject || 'solo';
         subjectBtns.forEach((b) => b.classList.toggle('active', b === btn));
         syncDiyPrompt();
       });
