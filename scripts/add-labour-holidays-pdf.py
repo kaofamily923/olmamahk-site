@@ -71,25 +71,24 @@ def fix_july1_holiday_name(doc: fitz.Document, font_path: str) -> None:
 
     for r in matches:
         if r.x0 > w * 0.5:
-            # 1) Inside July 1 date cell: expand red badge neatly across cell width
+            # 1) Inside July 1 date cell: keep exact original vertical height so it never touches '1'/'廿七' or '宜'
             pill_bg = sample_rgb(r.x0 + 2, r.y0 + 1)
-            # If sampled pixel hit white glyph, fall back to Eunice's warm crimson badge
             if pill_bg[0] > 0.85 and pill_bg[1] > 0.85:
                 pill_bg = (0.76, 0.27, 0.25)
-            cell_pill = fitz.Rect(r.x0 - 2.2, r.y0 - 1.8, r.x0 + 68.5, r.y1 + 1.8)
+            cell_pill = fitz.Rect(r.x0 - 1.6, r.y0 - 0.5, r.x0 + 66.5, r.y1 + 0.5)
             shape = page.new_shape()
             shape.draw_rect(cell_pill)
             shape.finish(color=pill_bg, fill=pill_bg, width=0.2)
             shape.commit()
 
-            # Fit full 12-char official name cleanly inside the red badge
-            text_box = fitz.Rect(cell_pill.x0 + 1.5, cell_pill.y0 + 1.6, cell_pill.x1 - 1.5, cell_pill.y1 + 1.0)
+            # Fit full 12-char official name crisply centered inside the exact pill height
+            text_box = fitz.Rect(cell_pill.x0 + 1.0, cell_pill.y0 + 0.35, cell_pill.x1 - 1.0, cell_pill.y1 + 1.2)
             page.insert_textbox(
                 text_box,
                 full_name,
                 fontname="noto_hk",
                 fontfile=font_path,
-                fontsize=5.2,
+                fontsize=4.95,
                 color=(1.0, 1.0, 1.0),
                 align=fitz.TEXT_ALIGN_CENTER,
             )
