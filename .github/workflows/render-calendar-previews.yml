@@ -32,10 +32,10 @@ jobs:
           git checkout b137bce -- public/downloads/Tofu-2027-HK-Holiday-Calendar.pdf
           python3 scripts/add-labour-holidays-pdf.py
 
-      - name: Render all 13 calendar pages to web-optimized JPG previews
+      - name: Render all 13 calendar pages to HD 2200px JPG previews
         run: |
           mkdir -p public/calendar/previews
-          pdftoppm -jpeg -jpegopt quality=84 -scale-to-x 1100 -scale-to-y -1 \
+          pdftoppm -jpeg -jpegopt quality=86 -scale-to-x 2200 -scale-to-y -1 \
             public/downloads/Tofu-2027-HK-Holiday-Calendar.pdf \
             public/calendar/previews/page
           ls -lh public/calendar/previews/
