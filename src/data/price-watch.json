@@ -1,9 +1,9 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2026-12-26T03:15:05.840Z",
+  "lastSyncedAt": "2026-12-27T02:44:06.875Z",
   "isSampleData": false,
-  "totalMatched": 2137,
+  "totalMatched": 2135,
   "items": [
     {
       "code": "P000004898",
@@ -1850,6 +1850,11 @@
         {
           "code": "WATSONS",
           "store": "屈臣氏",
+          "price": 115.5
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
           "price": 115.5
         },
         {
