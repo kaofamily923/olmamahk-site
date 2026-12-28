@@ -1,7 +1,7 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2026-12-27T02:44:06.875Z",
+  "lastSyncedAt": "2026-12-28T03:05:25.669Z",
   "isSampleData": false,
   "totalMatched": 2135,
   "items": [
@@ -3494,6 +3494,39 @@
       "offers": []
     },
     {
+      "code": "P000002265",
+      "brand": "金妹牌",
+      "name": "煙肉片160克",
+      "category": "快手晚餐食材",
+      "minPrice": 20,
+      "maxPrice": 33.9,
+      "spread": 13.9,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 20
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 28.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 28.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 33.9
+        }
+      ],
+      "offers": []
+    },
+    {
       "code": "P000000141",
       "brand": "藍鑽石",
       "name": "罐裝蜜糖杏仁 150克",
@@ -4202,47 +4235,6 @@
         }
       ],
       "offers": []
-    },
-    {
-      "code": "P000000114",
-      "brand": "福字",
-      "name": "上湯伊麵 90克 x 5",
-      "category": "快手晚餐食材",
-      "minPrice": 15,
-      "maxPrice": 25,
-      "spread": 10,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 15
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 18
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 18.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 25
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 25
-        }
-      ],
-      "offers": [
-        "惠康：買2件$32.00",
-        "百佳：買2件慳$6.00"
-      ]
     },
     {
       "code": "P000005040",
