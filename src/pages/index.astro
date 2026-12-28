@@ -15,28 +15,28 @@ const latestReels = fbFeed.items.slice(0, 3);
 
 const SPOTLIGHT_STICKERS = [
   {
-    id: 'x1',
-    title: '聖誕快樂！',
-    img: '/stickers/christmas/PNG/Tofu-X1.png?v=2',
-    audio: '/stickers/christmas/Audio/Tofu-X1.m4a?v=2',
+    id: 'ny1',
+    title: '2027 有食有瞓有錢淨！',
+    img: '/stickers/newyear/PNG/Tofu-NY1.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY1.m4a?v=1',
   },
   {
-    id: 'x2',
-    title: '叮叮噹，收工鐘！',
-    img: '/stickers/christmas/PNG/Tofu-X2.png?v=1',
-    audio: '/stickers/christmas/Audio/Tofu-X2.m4a?v=1',
+    id: 'ny2',
+    title: '日日準時收工！',
+    img: '/stickers/newyear/PNG/Tofu-NY2.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY2.m4a?v=1',
   },
   {
-    id: 'x7',
-    title: '我有約喇！',
-    img: '/stickers/christmas/PNG/Tofu-X7.png?v=1',
-    audio: '/stickers/christmas/Audio/Tofu-X7.m4a?v=1',
+    id: 'ny6',
+    title: '加人工唔加嘢做！',
+    img: '/stickers/newyear/PNG/Tofu-NY6.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY6.m4a?v=1',
   },
   {
-    id: 'x4',
-    title: '多謝份禮物！',
-    img: '/stickers/christmas/PNG/Tofu-X4.png?v=1',
-    audio: '/stickers/christmas/Audio/Tofu-X4.m4a?v=1',
+    id: 'ny7',
+    title: '功課自己識做完！',
+    img: '/stickers/newyear/PNG/Tofu-NY7.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY7.m4a?v=1',
   },
 ];
 
@@ -203,11 +203,11 @@ const homeJsonLd = {
           都有豆腐幫忙。<span class="heart" aria-hidden="true">♥</span>
         </h1>
         <p class="hero-lede">
-          香港返工媽媽嘅 AI 小工具與免費生活站：<strong>2027 手繪香港假期月曆 PDF</strong>、<strong>12 款廣東話有聲 WhatsApp Sticker</strong>、每日超市格價同升中校網，免費版 Gemini 已經用得。
+          香港返工媽媽嘅 AI 小工具與免費生活站：<strong>2027 手繪香港假期月曆 PDF（附 15 日勞工假＋懶人 1 圖整全年 PDF）</strong>、<strong>9 款 2027 新年廣東話有聲貼圖</strong>、每日超市格價同升中校網，免費版 Gemini 已經用得。
         </p>
         <div class="hero-actions">
-          <a class="btn" href="/calendar/">📅 免費下載 2027 手繪月曆 PDF</a>
-          <a class="btn btn-outline" href="/stickers/">🎄 免費攞 12 款有聲貼圖</a>
+          <a class="btn" href="/calendar/?utm_source=site&utm_medium=home_hero&utm_campaign=calendar_2027_ny_push">📅 免費下載 2027 手繪月曆 PDF</a>
+          <a class="btn btn-outline" href="/stickers/?utm_source=site&utm_medium=home_hero&utm_campaign=newyear_2027_stickers">🎆 免費攞 2027 新年有聲貼圖</a>
         </div>
         <p class="hero-status">
           <span class="status-dot" aria-hidden="true"></span>
@@ -244,22 +244,52 @@ const homeJsonLd = {
       </svg>
     </div>
 
-    <!-- Seasonal Feature Spotlight: Talking WhatsApp Stickers + YouTube DIY (Section #1) -->
-    <div class="wrap" id="sticker-spotlight">
+    <!-- #1 Feature Spotlight: 2027 Hand-Drawn HK Holiday Calendar + Lazy Mama 12-Page DIY PDF -->
+    <div class="wrap" id="calendar-spotlight">
+      <div class="card cal-home-card">
+        <a href="/calendar/?utm_source=site&utm_medium=home_spotlight&utm_campaign=calendar_2027_ny_push" class="cal-home-thumb" aria-label="預覽及免費下載 2027 豆腐手繪香港假期月曆">
+          <img
+            src="/calendar/previews/page-01.jpg?v=3"
+            alt="2027 豆腐 Tofu 手繪香港假期月曆封面"
+            width="440"
+            height="311"
+            loading="eager"
+          />
+        </a>
+        <div class="cal-home-body">
+          <div class="spotlight-badges">
+            <span class="pill pill-live">● 2027 頭號推介 · 免費免註冊</span>
+            <span class="pill pill-white">🧹 附 15 日勞工假 ＋ 1 圖整全年 PDF</span>
+          </div>
+          <h2>📅 2027 豆腐手繪香港假期月曆（附「請 4 放 11」攻略＋懶人 DIY！）</h2>
+          <p>
+            齊備 2027 香港公眾假期、<strong>15 日工人姐姐勞工假預警</strong>、農曆宜忌同滑鼠放大預覽！仲有全新<strong>「懶人媽媽模式」</strong>：上載 1 張自己／小朋友／全家福／毛孩相，3 秒自動合成全年 12 頁 A4 PDF 下載！
+          </p>
+          <div class="spotlight-top-ctas">
+            <a class="btn" href="/calendar/?utm_source=site&utm_medium=home_spotlight&utm_campaign=calendar_2027_ny_push">📥 逐頁預覽＋免費下載 PDF →</a>
+            <a class="btn btn-outline" href="/calendar/#diy-calendar">🎨 1 圖整全年專屬月曆</a>
+            <a class="btn btn-outline" href="/calendar/#labour-holidays">🧹 睇 15 日勞工假表</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- #2 Feature Spotlight: 2027 New Year Talking WhatsApp Stickers + Luck Draw -->
+    <div class="wrap" id="sticker-spotlight" style="margin-top: 20px;">
       <div class="card spotlight-card">
         <div class="spotlight-head">
           <div>
             <div class="spotlight-badges">
-              <span class="pill pill-live">● 聖誕限定 · 12 款雙重笑點有聲貼圖（免費免註冊）</span>
-              <span class="pill pill-white">下一波：12月29日《2027 打工運程》貼圖</span>
+              <span class="pill pill-live">● 2027 新年登場 · 9 款全新廣東話有聲貼圖（免費免註冊）</span>
+              <span class="pill pill-white">🎰 附「2027 打工／媽媽運程大抽獎」</span>
             </div>
-            <h2>🎄 豆腐聖誕廣東話有聲 WhatsApp Sticker ＋ 拆禮物盲盒</h2>
+            <h2>🎆 豆腐陪你迎 2027：廣東話有聲 WhatsApp Sticker ＋ 運程盲盒</h2>
             <p>
-              畫面講上半句、撳下面 🔊 即場揭曉廣東話神反轉笑點！全套 12 款聖誕搞笑精選一鍵存入手機相簿就喺 WhatsApp 用得，仲有「一鍵換聖誕裝」DIY 咒語。
+              「2027 有食有瞓有錢淨！」、「加人工唔加嘢做！」、「功課自己識做完！」——全新 9 款香港打工仔同返工媽媽必備新年有聲貼圖，一鍵存入手機相簿就喺 WhatsApp 用得！
             </p>
           </div>
           <div class="spotlight-top-ctas">
-            <a class="btn" href="/stickers/">🎁 拆聖誕盲盒 ＋ 睇全部 12 款 →</a>
+            <a class="btn" href="/stickers/?utm_source=site&utm_medium=home_spotlight&utm_campaign=newyear_2027_stickers">🎰 抽 2027 運程 ＋ 睇全部 9 款 →</a>
             <a class="btn btn-outline" href="/stickers/#diy-zone">🎬 複製 YouTube DIY 咒語</a>
           </div>
         </div>
@@ -268,7 +298,7 @@ const homeJsonLd = {
           {SPOTLIGHT_STICKERS.map((st) => (
             <div class="spotlight-item">
               <a class="spotlight-thumb" href="/stickers/#sticker-showcase" aria-label={`睇貼圖：${st.title}`}>
-                <img src={st.img} alt={`豆腐有聲貼圖 #${st.id}：${st.title}`} width="132" height="132" loading="eager" />
+                <img src={st.img} alt={`豆腐 2027 新年有聲貼圖：${st.title}`} width="132" height="132" loading="eager" />
               </a>
               <p class="spotlight-quote">「{st.title}」</p>
               <button
@@ -284,37 +314,8 @@ const homeJsonLd = {
         </div>
 
         <div class="spotlight-foot">
-          <span>🎁 貼圖頁仲有「Santa Tofu 今年送咩俾你？」聖誕盲盒 ＋ 30 句香港廣東話金句一撳即複製</span>
-          <a href="/stickers/">去貼圖專頁全部免費拎 →</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2027 Hand-Drawn HK Holiday Calendar Spotlight -->
-    <div class="wrap" id="calendar-spotlight" style="margin-top: 20px;">
-      <div class="card cal-home-card">
-        <a href="/calendar/" class="cal-home-thumb" aria-label="預覽及免費下載 2027 豆腐手繪香港假期月曆">
-          <img
-            src="/calendar/previews/page-01.jpg"
-            alt="2027 豆腐 Tofu 手繪香港假期月曆封面"
-            width="440"
-            height="311"
-            loading="eager"
-          />
-        </a>
-        <div class="cal-home-body">
-          <div class="spotlight-badges">
-            <span class="pill pill-live">● 新登場 · 免費免註冊下載</span>
-            <span class="pill pill-white">A4 橫版 13 頁高清 PDF</span>
-          </div>
-          <h2>📅 2027 豆腐手繪香港假期月曆（附「請 4 放 11」請假攻略！）</h2>
-          <p>
-            有齊 2027 香港政府憲報公眾假期、香港天文台農曆同廿四節氣、每日宜忌、12 句香港打工仔爆笑豆腐金句同全年度自製長假攻略。彩色列印貼雪櫃或匯入 iPad GoodNotes 都超靚！
-          </p>
-          <div class="spotlight-top-ctas">
-            <a class="btn" href="/calendar/">📥 逐頁預覽＋免費下載 PDF →</a>
-            <a class="btn btn-outline" href="/calendar/#leave-guide">✈️ 睇 2027 請假攻略表</a>
-          </div>
+          <span>🎆 貼圖頁仲有「2027 打工／媽媽運程大抽獎」盲盒 ＋ 30 句香港廣東話金句一撳即複製</span>
+          <a href="/stickers/?utm_source=site&utm_medium=home_spotlight&utm_campaign=newyear_2027_stickers">去貼圖專頁全部免費拎 →</a>
         </div>
       </div>
     </div>

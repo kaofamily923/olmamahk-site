@@ -13,6 +13,7 @@ interface StickerItem {
   ready: boolean;
   isNew?: boolean;
   assetId:
+    | 'ny1' | 'ny2' | 'ny3' | 'ny4' | 'ny5' | 'ny6' | 'ny7' | 'ny8' | 'ny9'
     | 'x1' | 'x2' | 'x3' | 'x4' | 'x5' | 'x6' | 'x7' | 'x8'
     | '01' | '02' | '03' | '04' | '05' | '06' | '08' | '09' | '10' | '12';
   spokenLine: string;
@@ -25,24 +26,191 @@ interface StickerItem {
 }
 
 const STICKER_CATEGORIES = [
-  { id: 'xmas', label: '🎄 聖誕搞笑精選 (12)' },
-  { id: 'work', label: '💼 職場打工貓 (6)' },
+  { id: 'ny', label: '🎆 2027 新年精選 (9)' },
+  { id: 'work', label: '💼 職場打工貓 (10)' },
+  { id: 'xmas', label: '🎄 聖誕回顧 (12)' },
   { id: 'winter', label: '🥣 冬至回顧 (10)' },
-  { id: 'all', label: '✨ 全部貼圖 (18)' },
+  { id: 'all', label: '✨ 全部貼圖 (27)' },
 ];
 
 const ALL_STICKERS: StickerItem[] = [
-  // ===== 🎄 聖誕搞笑精選（8 款全新雙重笑點 ＋ 4 款人氣搞笑經典 ＝ 12 款）=====
+  // ===== 🎆 2027 新年精選（9 款全新廣東話有聲貼圖）=====
   {
     num: 1,
+    badgeCode: 'NY1',
+    tags: ['ny', 'food'],
+    categoryLabel: '2027 拜年必備',
+    title: '2027 有食有瞓有錢淨！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '🎆 🍗 💰',
+    ready: true,
+    isNew: true,
+    assetId: 'ny1',
+    spokenLine: '2027 新年快樂！祝你有食、有瞓、仲有錢淨！（附可愛貓叫聲）',
+    filePrefix: 'Tofu-NY1-2027有食有瞓有錢淨',
+    image: '/stickers/newyear/PNG/Tofu-NY1.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY1.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY1.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY1.png?v=1',
+  },
+  {
+    num: 2,
+    badgeCode: 'NY2',
+    tags: ['ny', 'work'],
+    categoryLabel: '職場打工願望',
+    title: '日日準時收工！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '🕕 🏃‍♀️ ✨',
+    ready: true,
+    isNew: true,
+    assetId: 'ny2',
+    spokenLine: '六點鐘到啦！祝你 2027 日日準時收工，唔使 OT！',
+    filePrefix: 'Tofu-NY2-日日準時收工',
+    image: '/stickers/newyear/PNG/Tofu-NY2.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY2.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY2.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY2.png?v=1',
+  },
+  {
+    num: 3,
+    badgeCode: 'NY3',
+    tags: ['ny', 'work'],
+    categoryLabel: '佛系護肝金句',
+    title: '今年唔使激氣！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '🧘‍♀️ 🍵 ✨',
+    ready: true,
+    isNew: true,
+    assetId: 'ny3',
+    spokenLine: '吸氣、呼氣……今年無論老細定小朋友，都唔使激氣！',
+    teaserLine: '撳「試聽」聽豆腐佛系深呼吸金句 🧘‍♀️',
+    filePrefix: 'Tofu-NY3-今年唔使激氣',
+    image: '/stickers/newyear/PNG/Tofu-NY3.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY3.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY3.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY3.png?v=1',
+  },
+  {
+    num: 4,
+    badgeCode: 'NY4',
+    tags: ['ny', 'food'],
+    categoryLabel: '新年 Flag 神反轉',
+    title: '今年一定減到肥！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '🏋️‍♀️ 🧋 😂',
+    ready: true,
+    isNew: true,
+    assetId: 'ny4',
+    spokenLine: '今年一定減到肥！飲埋呢杯珍珠奶茶先算！',
+    teaserLine: '撳「試聽」揭曉減肥下半句神反轉 🧋😂',
+    filePrefix: 'Tofu-NY4-今年一定減到肥',
+    image: '/stickers/newyear/PNG/Tofu-NY4.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY4.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY4.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY4.png?v=1',
+  },
+  {
+    num: 5,
+    badgeCode: 'NY5',
+    tags: ['ny', 'work'],
+    categoryLabel: 'AI 慳時間精選',
+    title: '2027 繼續有事搵 AI！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '🤖 💻 👍',
+    ready: true,
+    isNew: true,
+    assetId: 'ny5',
+    spokenLine: '2027 繼續有事搵 AI，冇事就早啲放工休息啦！',
+    filePrefix: 'Tofu-NY5-2027繼續有事搵AI',
+    image: '/stickers/newyear/PNG/Tofu-NY5.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY5.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY5.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY5.png?v=1',
+  },
+  {
+    num: 6,
+    badgeCode: 'NY6',
+    tags: ['ny', 'work'],
+    categoryLabel: '全港打工仔心聲',
+    title: '加人工唔加嘢做！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '💵 🙅‍♀️ 📁',
+    ready: true,
+    isNew: true,
+    assetId: 'ny6',
+    spokenLine: '老細聽唔聽到呀？祝大家今年加人工，唔加嘢做！',
+    filePrefix: 'Tofu-NY6-加人工唔加嘢做',
+    image: '/stickers/newyear/PNG/Tofu-NY6.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY6.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY6.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY6.png?v=1',
+  },
+  {
+    num: 7,
+    badgeCode: 'NY7',
+    tags: ['ny', 'mama'],
+    categoryLabel: '返工媽媽頭號願望',
+    title: '功課自己識做完！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '✏️ 📓 🎉',
+    ready: true,
+    isNew: true,
+    assetId: 'ny7',
+    spokenLine: '媽媽新年最大願望：小朋友啲功課，自己識做完！',
+    filePrefix: 'Tofu-NY7-功課自己識做完',
+    image: '/stickers/newyear/PNG/Tofu-NY7.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY7.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY7.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY7.png?v=1',
+  },
+  {
+    num: 8,
+    badgeCode: 'NY8',
+    tags: ['ny', 'meme'],
+    categoryLabel: '新年發達必傳',
+    title: '今年中六合彩！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '🍀 🎆 💰',
+    ready: true,
+    isNew: true,
+    assetId: 'ny8',
+    spokenLine: '祝你今年中六合彩頭獎！中咗記得請豆腐食罐罐呀！',
+    teaserLine: '撳「試聽」聽豆腐講中頭獎條件 🍀🐱',
+    filePrefix: 'Tofu-NY8-今年中六合彩',
+    image: '/stickers/newyear/PNG/Tofu-NY8.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY8.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY8.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY8.png?v=1',
+  },
+  {
+    num: 9,
+    badgeCode: 'NY9',
+    tags: ['ny', 'meme'],
+    categoryLabel: '早瞓養生 Flag',
+    title: '今年唔再捱夜！',
+    tag: 'NEW · 2027 有聲版',
+    emojis: '🌙 🛏️ 😴',
+    ready: true,
+    isNew: true,
+    assetId: 'ny9',
+    spokenLine: '十一點好瞓覺啦！今年唔再捱夜，唔好再碌手機喇！',
+    filePrefix: 'Tofu-NY9-今年唔再捱夜',
+    image: '/stickers/newyear/PNG/Tofu-NY9.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY9.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY9.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY9.png?v=1',
+  },
+
+  // ===== 🎄 聖誕搞笑回顧（8 款雙重笑點 ＋ 4 款人氣搞笑經典 ＝ 12 款）=====
+  {
+    num: 10,
     badgeCode: 'X1',
     tags: ['xmas', 'food'],
     categoryLabel: '聖誕祝福',
     title: '聖誕快樂！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '🎄 ✨ 🐾',
     ready: true,
-    isNew: true,
     assetId: 'x1',
     spokenLine: '聖誕快樂呀！祝你有食、有瞓、有錢剩！（附可愛貓叫聲）',
     filePrefix: 'Tofu-X1-聖誕快樂',
@@ -52,15 +220,14 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/christmas/PNG/Tofu-X1.png?v=2',
   },
   {
-    num: 2,
+    num: 11,
     badgeCode: 'X2',
     tags: ['xmas', 'work'],
     categoryLabel: '聖誕打工貓',
     title: '叮叮噹，收工鐘！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '🔔 💻 🏃‍♀️',
     ready: true,
-    isNew: true,
     assetId: 'x2',
     spokenLine: '叮叮噹！叮叮噹！收工鐘響啦！平安夜早走先！',
     filePrefix: 'Tofu-X2-叮叮噹收工鐘',
@@ -70,15 +237,14 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/christmas/PNG/Tofu-X2.png?v=1',
   },
   {
-    num: 3,
+    num: 12,
     badgeCode: 'X3',
     tags: ['xmas', 'work'],
     categoryLabel: '返工媽媽心聲',
     title: '聖誕老人係我呀！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '🎅 🎀 😉',
     ready: true,
-    isNew: true,
     assetId: 'x3',
     spokenLine: '今年有冇乖呀？其實個聖誕老人……係媽媽我呀！',
     teaserLine: '撳「試聽」聽返工媽媽爆笑真相 😂',
@@ -89,15 +255,14 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/christmas/PNG/Tofu-X3.png?v=1',
   },
   {
-    num: 4,
+    num: 13,
     badgeCode: 'X4',
     tags: ['xmas', 'meme'],
     categoryLabel: '豆腐貓本色',
     title: '多謝份禮物！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '📦 🎁 😹',
     ready: true,
-    isNew: true,
     assetId: 'x4',
     spokenLine: '多謝份禮物呀！份禮物你要啦，個紙箱留俾我！',
     teaserLine: '撳「試聽」揭曉下半句神反轉 🐱📦',
@@ -108,15 +273,14 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/christmas/PNG/Tofu-X4.png?v=1',
   },
   {
-    num: 5,
+    num: 14,
     badgeCode: 'X5',
     tags: ['xmas', 'meme'],
     categoryLabel: '交換禮物慘案',
     title: '又抽中杯？！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '☕ 😱 🎁',
     ready: true,
-    isNew: true,
     assetId: 'x5',
     spokenLine: '吓？！聖誕交換禮物……今年又抽中隻杯？！',
     teaserLine: '香港人交換禮物集體陰影 😂 撳試聽！',
@@ -127,15 +291,14 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/christmas/PNG/Tofu-X5.png?v=1',
   },
   {
-    num: 6,
+    num: 15,
     badgeCode: 'X6',
     tags: ['xmas', 'food'],
     categoryLabel: '聖誕大餐吃貨',
     title: '聽日先減肥！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '🍗 🍰 😋',
     ready: true,
-    isNew: true,
     assetId: 'x6',
     spokenLine: '我淨係食一啖咋嘛……大啖啲囉！聽日先減肥！',
     teaserLine: '撳「試聽」聽豆腐點樣呃自己 🍗',
@@ -146,15 +309,14 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/christmas/PNG/Tofu-X6.png?v=1',
   },
   {
-    num: 7,
+    num: 16,
     badgeCode: 'X7',
     tags: ['xmas', 'meme'],
     categoryLabel: '聖誕約會神反轉',
     title: '我有約喇！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '🛏️ 🎀 😴',
     ready: true,
-    isNew: true,
     assetId: 'x7',
     spokenLine: '我有約㗎！約咗我張床囉！唔好嘈我！',
     teaserLine: '盛裝打扮原來約咗邊個？撳試聽揭曉 🛏️',
@@ -165,15 +327,14 @@ const ALL_STICKERS: StickerItem[] = [
     png: '/stickers/christmas/PNG/Tofu-X7.png?v=1',
   },
   {
-    num: 8,
+    num: 17,
     badgeCode: 'X8',
     tags: ['xmas', 'food'],
     categoryLabel: 'Party 搞笑必備',
     title: '我帶咗嘢嚟！',
-    tag: 'NEW · 聖誕有聲版',
+    tag: '有聲版即時下載',
     emojis: '🎉 🍽️ 😋',
     ready: true,
-    isNew: true,
     assetId: 'x8',
     spokenLine: '我帶咗嘢嚟呀！帶咗把口嚟食嘢囉！',
     teaserLine: '兩手空空去開 Party？撳試聽笑爆 😂',
@@ -391,7 +552,7 @@ const GEMINI_BASE_PROMPT = `將上載相片入面嘅人物，畫成一個可愛�
 喺底部加上粗身、厚實、圓潤嘅繁體中文字「[文字內容]」，字體用暖色外框。啲字一定要啱啱好跟足上面嘅文字，成幅圖其他任何地方都唔好有多餘嘅字、英文字或者其他文字。
 將角色同埋文字一齊用粗身嘅白色模切貼圖白邊包住，放喺純色粉彩奶油底色上面。1:1 正方形比例，乾淨俐落嘅扁平貼圖插畫風格，文字要夠大夠清晰易睇，角色要佔滿畫面大部分空間。`;
 
-const GEMINI_XMAS_OUTFIT_PROMPT = `保持上載貼圖入面嘅角色樣貌、身體比例同畫風完全唔變，幫佢戴上可愛紅色聖誕帽同加少少暖色聖誕小裝飾（deco），底部繁體中文字改做「[文字內容]」，字體粗身圓潤易睇，成幅圖其他地方唔好有多餘文字。白色模切貼圖白邊同純色粉彩奶油底色保持不變，1:1 正方形比例。`;
+const GEMINI_XMAS_OUTFIT_PROMPT = `保持上載貼圖入面嘅角色樣貌、身體比例同畫風完全唔變，幫佢換上喜慶暖紅金色新年小領結／小裝飾（deco）同金色星光，底部繁體中文字改做「[文字內容]」，字體粗身圓潤易睇，成幅圖其他地方唔好有多餘文字。白色模切貼圖白邊同純色粉彩奶油底色保持不變，1:1 正方形比例。`;
 
 const MUSE_PROMPT_MAIN = 'MP4 animated sound sticker';
 const MUSE_PROMPT_ZH = '夾入呢個錄音，整成三秒有聲動畫貼圖 MP4，角色同字唔好郁';
@@ -421,11 +582,11 @@ const PHRASE_GROUPS = [
 ];
 
 const SHARE_TEXT =
-  '聖誕快樂呀！記得撳貼圖上面個 🔊 聽搞笑隱藏對白 😂 免費拎 12 款《豆腐陪你過聖誕》廣東話有聲 WhatsApp Sticker（「叮叮噹，收工鐘！」、「我有約喇！」、「我帶咗嘢嚟！」、「又抽中杯？！」），仲可以免費拆 Santa Tofu 聖誕盲盒 🎁🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=site_share_btn';
+  '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 9 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（「2027 有食有瞓有錢淨！」、「加人工唔加嘢做！」、「功課自己識做完！」、「今年中六合彩！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
 const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
 const FB_REQUEST_URL = SITE.facebookMessengerUrl;
 const WA_REQUEST_URL = SITE.whatsappUrl
-  ? `${SITE.whatsappUrl}?text=${encodeURIComponent('我想免費領取《豆腐陪你過聖誕》有聲 WhatsApp 貼圖包 🎄🐾')}`
+  ? `${SITE.whatsappUrl}?text=${encodeURIComponent('我想免費領取《豆腐陪你迎 2027》有聲 WhatsApp 貼圖包 🎆🐾')}`
   : '';
 
 const stickersJsonLd = {
@@ -434,13 +595,13 @@ const stickersJsonLd = {
     {
       '@type': 'CreativeWork',
       '@id': `https://${SITE.domain}/stickers/#pack`,
-      name: '《豆腐陪你過聖誕》9 款聖誕（共 18 款）廣東話有聲 WhatsApp Sticker ＋ 拆禮物盲盒 ＋ DIY 咒語專區',
+      name: '《豆腐陪你迎 2027》9 款新年（共 27 款）廣東話有聲 WhatsApp Sticker ＋ 2027 打工／媽媽運程大抽獎 ＋ DIY 咒語',
       description:
-        '聖誕新登場！免註冊試聽及下載 9 款聖誕＋冬至廣東話有聲 WhatsApp 貼圖（新增「聖誕快樂！」、「叮叮噹，收工鐘！」、「聖誕老人係我呀！」、「多謝份禮物！」、「又抽中杯？！」、「聽日先減肥！」），連同 Santa Tofu 拆聖誕禮物盲盒及 OLmama HK YouTube 3 分鐘自製咒語。',
+        '2027 新年新登場！免註冊試聽及下載 9 款全新香港打工仔／返工媽媽廣東話有聲 WhatsApp 貼圖（「2027 有食有瞓有錢淨！」、「日日準時收工！」、「今年唔使激氣！」、「加人工唔加嘢做！」、「功課自己識做完！」、「今年中六合彩！」等），連同「2027 打工／媽媽運程大抽獎」盲盒及 OLmama HK YouTube 3 分鐘自製咒語。',
       url: `https://${SITE.domain}/stickers/`,
       inLanguage: 'zh-Hant-HK',
       isAccessibleForFree: true,
-      image: `https://${SITE.domain}/stickers/christmas/PNG/Tofu-X1.png`,
+      image: `https://${SITE.domain}/stickers/newyear/PNG/Tofu-NY1.png`,
       creator: {
         '@type': 'Organization',
         name: `${SITE.brandZh} · ${SITE.brandEn}`,
@@ -486,39 +647,39 @@ const stickersJsonLd = {
 ---
 
 <BaseLayout
-  title={`🎄 豆腐聖誕搞笑有聲 WhatsApp Sticker（12 款！）＋ 拆禮物盲盒 ＋ DIY 咒語 | ${SITE.brandZh}`}
-  description="聖誕限定登場！免費拆「Santa Tofu 送咩俾你？」聖誕盲盒、下載 12 款聖誕搞笑廣東話有聲貼圖（「叮叮噹，收工鐘！」、「我有約喇！」、「我帶咗嘢嚟！」、「多謝份禮物！」、「又抽中杯？！」），仲有一鍵換聖誕裝 Gemini 咒語！"
+  title={`🎆 豆腐 2027 新年廣東話有聲 WhatsApp Sticker（9 款全新！）＋ 2027 運程大抽獎 | ${SITE.brandZh}`}
+  description="2027 新年登場！免費玩「2027 打工／媽媽運程大抽獎」盲盒、下載 9 款全新香港新年廣東話有聲貼圖（「2027 有食有瞓有錢淨！」、「加人工唔加嘢做！」、「功課自己識做完！」、「今年中六合彩！」），免註冊即時用得！"
   currentPath="/stickers/"
   jsonLd={stickersJsonLd}
 >
   <section class="section-block xmas-page-wrap" style="padding-top: 24px;">
     <div class="wrap">
-      <!-- Subtle Cozy Christmas Garland Ribbon -->
-      <div class="xmas-garland-bar" aria-label="聖誕限定主題">
-        <span>❄️ 🎄 <strong>聖誕特別版</strong> · 免費免註冊 · 全部附廣東話搞笑配音 🎄 ❄️</span>
+      <!-- Festive 2027 New Year Garland Ribbon -->
+      <div class="xmas-garland-bar" aria-label="2027 新年限定主題">
+        <span>✨ 🎆 <strong>2027 新年特別版</strong> · 9 款全新登場 · 免費免註冊 · 全部附廣東話搞笑配音 🎆 ✨</span>
       </div>
 
-      <!-- 1. Interactive Top Widget: 「拆開你嘅聖誕禮物：Santa Tofu 送咩俾你？」 -->
+      <!-- 1. Interactive Top Widget: 「2027 打工／媽媽運程大抽獎」 -->
       <div class="card fortune-widget xmas-fortune-widget" id="fortune-box">
         <div class="fortune-left">
           <div class="badge-row">
-            <span class="pill pill-xmas-berry">🎄 聖誕限定 · 拆禮物盲盒</span>
-            <span class="pill pill-xmas-pine">🎆 預告：12月29日推出 2027 打工運程</span>
+            <span class="pill pill-xmas-berry">🎆 2027 新年限定 · 運程盲盒</span>
+            <span class="pill pill-xmas-pine">📅 順手拎免費 2027 手繪香港假期月曆</span>
           </div>
-          <h1 class="fortune-title">🎁 拆開你嘅聖誕禮物：Santa Tofu 送咩俾你？</h1>
+          <h1 class="fortune-title">🎰 2027 打工／媽媽運程大抽獎</h1>
           <p class="fortune-desc">
-            今年咁乖，撳一下拆開 Santa Tofu 聖誕盲盒！睇吓你抽中雙糧、無限睡眠、定係豆腐最愛嘅空紙箱？
+            2027 新一年運程點樣？撳一下抽你嘅豆腐開運籤！睇吓今年係加人工唔加嘢做、功課自己識做完，定係一擊中六合彩？
           </p>
 
           <div class="fortune-btn-row">
             <button type="button" class="btn btn-xmas-crimson fortune-draw-btn" id="draw-fortune-btn">
-              🎁 即刻拆聖誕禮物！
+              🎰 即刻抽 2027 運程！
             </button>
             <a class="btn btn-outline btn-sm" href="#sticker-showcase">
-              直接睇 12 款聖誕貼圖 ↓
+              直接睇 9 款 2027 新年貼圖 ↓
             </a>
-            <a class="btn btn-outline btn-sm" href="#diy-zone">
-              YouTube DIY 咒語 ↓
+            <a class="btn btn-outline btn-sm" href="/calendar/?utm_source=site&utm_medium=stickers_hero&utm_campaign=calendar_2027_ny_push">
+              📅 免費拎 2027 月曆 PDF
             </a>
           </div>
         </div>
@@ -526,31 +687,31 @@ const stickersJsonLd = {
         <div class="fortune-stage" id="fortune-stage">
           <div class="fortune-idle" id="fortune-idle">
             <img
-              src="/stickers/christmas/PNG/Tofu-X1.png?v=2"
-              alt="Santa Tofu 聖誕盲盒待拆"
+              src="/stickers/newyear/PNG/Tofu-NY1.png?v=1"
+              alt="豆腐 2027 運程盲盒待抽"
               width="150"
               height="150"
               loading="eager"
             />
-            <span>撳「即刻拆聖誕禮物！」，睇 Santa Tofu 今年送咩俾你 🎄🐾</span>
+            <span>撳「即刻抽 2027 運程！」，睇豆腐點預測你嘅 2027 年 🎆🐾</span>
           </div>
 
           <div class="fortune-result" id="fortune-result" hidden>
             <div class="fortune-result-inner">
-              <img id="fortune-img" src="/stickers/christmas/PNG/Tofu-X1.png?v=2" alt="抽中嘅聖誕豆腐貼圖" width="136" height="136" />
+              <img id="fortune-img" src="/stickers/newyear/PNG/Tofu-NY1.png?v=1" alt="抽中嘅 2027 新年豆腐貼圖" width="136" height="136" />
               <div class="fortune-copy">
-                <span class="pill pill-xmas-pine" id="fortune-tag">聖誕禮物</span>
+                <span class="pill pill-xmas-pine" id="fortune-tag">2027 開運籤</span>
                 <p class="fortune-text" id="fortune-text"></p>
                 <div class="fortune-result-actions">
-                  <button type="button" class="btn btn-xmas-crimson btn-sm" id="fortune-redraw-btn">🔄 再拆一份</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="fortune-play-btn">🔊 聽豆腐講笑</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="fortune-copy-btn">📋 分享結果</button>
+                  <button type="button" class="btn btn-xmas-crimson btn-sm" id="fortune-redraw-btn">🔄 再抽一支</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="fortune-play-btn">🔊 聽豆腐開運聲</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="fortune-copy-btn">📋 分享運程</button>
                 </div>
                 <p class="fortune-share-hint">
                   截圖 Share 去 IG Story（標記 <strong>@mama_tofufamily</strong>）或 Threads（<strong>@olmama.hk</strong>）啦！
                 </p>
                 <a class="fortune-diy-link" href="#diy-zone">
-                  🎬 想用自己／毛孩把聲整聖誕貼圖？免費複製咒語 →
+                  🎬 想用自己／毛孩把聲整 2027 新年貼圖？免費複製咒語 →
                 </a>
               </div>
             </div>
@@ -558,14 +719,14 @@ const stickersJsonLd = {
         </div>
       </div>
 
-      <!-- 2. Christmas 12-Sticker Comedy Showcase -->
+      <!-- 2. 2027 New Year 9-Sticker Showcase -->
       <div id="sticker-showcase" class="section-spacer">
         <div class="showcase-head">
           <div>
-            <p class="eyebrow xmas-eyebrow">🎄 聖誕特別版 · 精選 12 款香港爆笑有聲貼圖</p>
-            <h2 class="section-title">🎄 豆腐陪你過聖誕：12 款搞笑有聲貼圖</h2>
+            <p class="eyebrow xmas-eyebrow">🎆 2027 新年特別版 · 全新 9 款香港打工仔／媽媽有聲貼圖</p>
+            <h2 class="section-title">🎆 豆腐陪你迎 2027：9 款新年搞笑有聲貼圖</h2>
             <p class="section-lede">
-              全新 <strong>8 款聖誕雙重笑點貼圖</strong>（畫面講上半句，撳 <strong>🔊 試聽</strong> 揭曉廣東話神反轉！）加上 4 款最高人氣搞笑經典，免註冊一鍵存入相簿即用！
+              跨年同元旦必備！全部附<strong>廣東話搞笑配音</strong>同 <code>tofu.olmamahk.com</code> 浮水印，免註冊一鍵存入手機相簿即喺 WhatsApp 用得！
             </p>
           </div>
           <a class="btn btn-outline btn-sm" href={WA_SHARE_URL} target="_blank" rel="noopener" id="top-share-wa">
@@ -573,7 +734,7 @@ const stickersJsonLd = {
           </a>
         </div>
 
-        <!-- Category Filter Tabs (Christmas default active!) -->
+        <!-- Category Filter Tabs (2027 New Year default active!) -->
         <div class="cat-tabs" role="tablist" aria-label="貼圖主題分類">
           {STICKER_CATEGORIES.map((cat, idx) => (
             <button
@@ -592,7 +753,7 @@ const stickersJsonLd = {
             <article
               class:list={['card sticker-card', { 'is-new-card': s.isNew }]}
               data-tags={s.tags.join(' ')}
-              hidden={!s.tags.includes('xmas')}
+              hidden={!s.tags.includes('ny')}
             >
               <div class="sticker-top">
                 <span class:list={['pill', s.isNew ? 'pill-new' : 'pill-live']}>
@@ -672,28 +833,28 @@ const stickersJsonLd = {
         <!-- Full Pack Action Bar -->
         <div class="card card-blush pack-bar xmas-pack-bar">
           <div>
-            <span class="pill pill-white">🎄 想一次過攞晒全部 12 款聖誕搞笑貼圖？</span>
-            <h3>一鍵領取《豆腐陪你過聖誕 12 款搞笑有聲素材包》</h3>
+            <span class="pill pill-white">🎆 想一次過攞晒全部 9 款 2027 新年貼圖？</span>
+            <h3>一鍵領取《豆腐陪你迎 2027 9 款新年有聲素材包》</h3>
             <p>
-              包含全部 12 款聖誕精選有聲 MP4（附水印）、透明 PNG 同獨立廣東話 M4A 聲軌，免登入即時下載。
+              包含全部 9 款 2027 新年有聲 MP4（附水印）、透明 PNG 同獨立廣東話 M4A 聲軌，免登入即時下載。
             </p>
           </div>
           <div class="pack-bar-actions">
             <a
               class="btn btn-xmas-crimson"
+              href="/stickers/Tofu-NewYear-2027-Stickers.zip?v=1"
+              download="Tofu-NewYear-2027-Stickers.zip"
+              data-dl-id="ny_pack"
+            >
+              🎆 下載 2027 新年 ZIP (9款)
+            </a>
+            <a
+              class="btn btn-outline"
               href="/stickers/Tofu-Christmas-Stickers.zip?v=2"
               download="Tofu-Christmas-12-Comedy-Stickers.zip"
               data-dl-id="xmas_pack"
             >
-              🎄 下載聖誕搞笑 ZIP (12款)
-            </a>
-            <a
-              class="btn btn-outline"
-              href="/stickers/Tofu-Winter-Stickers.zip?v=4"
-              download="Tofu-Winter-Archive-Stickers.zip"
-              data-dl-id="pack"
-            >
-              🥣 冬至回顧 ZIP
+              🎄 聖誕回顧 ZIP
             </a>
             <button type="button" class="btn btn-outline" id="copy-share-btn">
               📤 複製分享連結
@@ -801,7 +962,7 @@ const stickersJsonLd = {
 
             <div class="code-card xmas-outfit-card">
               <div class="code-card-head">
-                <strong>🎅 已有正本貼圖？一鍵換聖誕裝咒語（上載你張舊貼圖＋貼呢句）</strong>
+                <strong>🎆 已有正本貼圖？一鍵換 2027 新年裝咒語（上載你張舊貼圖＋貼呢句）</strong>
                 <button
                   type="button"
                   class="btn btn-outline btn-sm"
@@ -1062,72 +1223,81 @@ const stickersJsonLd = {
     // =========================================================================
     function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
       const validIds = [
+        'ny1', 'ny2', 'ny3', 'ny4', 'ny5', 'ny6', 'ny7', 'ny8', 'ny9', 'ny_pack',
         'x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'xmas_pack',
         '01', '02', '03', '04', '05', '06', '08', '09', '10', '12', 'pack',
       ];
-      const safeId = validIds.includes(stickerId) ? stickerId : 'pack';
+      const safeId = validIds.includes(stickerId) ? stickerId : 'ny_pack';
       supabase.from('sticker_events').insert({ sticker_id: safeId, action }).then(() => {});
     }
 
     // =========================================================================
-    // 3. Interactive Christmas Blind-Box: 「Santa Tofu 送咩俾你？」
+    // 3. Interactive 2027 Luck Draw Blind-Box: 「2027 打工／媽媽運程大抽獎」
+    //    (Keeps GA4 event `blindbox_draw` continuous across all waves!)
     // =========================================================================
     const FORTUNES = [
       {
-        tag: '💰 雙糧大獎',
-        text: '祝你戶口多個零！平安夜準時收工唔使 OT，下年人工厚過豆腐啲毛！',
-        img: '/stickers/christmas/PNG/Tofu-X2.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X2.m4a?v=1',
-        assetId: 'x2',
+        tag: '👑 上上大吉：有食有瞓有錢淨',
+        text: '2027 終極頭獎！今年戶口長滿、日日瞓到自然醒、好嘢食極唔肥！',
+        img: '/stickers/newyear/PNG/Tofu-NY1.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY1.m4a?v=1',
+        assetId: 'ny1',
       },
       {
-        tag: '🛏️ 無限睡眠約會券',
-        text: '今晚我有約喇……約咗我張床！聖誕放假瞓到自然醒，工作群組自動靜音！',
-        img: '/stickers/christmas/PNG/Tofu-X7.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X7.m4a?v=1',
-        assetId: 'x7',
+        tag: '🕕 準時收工吉星',
+        text: '2027 職場運爆燈！老細 5:55pm 自動收聲，全年日日準時收工唔使 OT！',
+        img: '/stickers/newyear/PNG/Tofu-NY2.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY2.m4a?v=1',
+        assetId: 'ny2',
       },
       {
-        tag: '⏰ 提早放人鐘',
-        text: '叮叮噹！平安夜老細心情超靚，收工鐘提早一個鐘響起，執定袋走人啦！',
-        img: '/stickers/christmas/PNG/Tofu-X2.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X2.m4a?v=1',
-        assetId: 'x2',
+        tag: '🧘‍♀️ 佛系護肝上上籤',
+        text: '今年遇強愈靜！無論老細臨時改嘢定小朋友磨蹭，你都笑笑口完全唔激氣！',
+        img: '/stickers/newyear/PNG/Tofu-NY3.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY3.m4a?v=1',
+        assetId: 'ny3',
       },
       {
-        tag: '🎉 免費開 Party 券',
-        text: '今個聖誕唔使洗碗唔使煮飯！你淨係需要帶把口去食大餐就得！',
-        img: '/stickers/christmas/PNG/Tofu-X8.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X8.m4a?v=1',
-        assetId: 'x8',
+        tag: '🧋 減肥成功運（附奶茶豁免權）',
+        text: '今年一定減到肥！豆腐特許你：飲埋手上嗰杯珍珠奶茶先正式開始！',
+        img: '/stickers/newyear/PNG/Tofu-NY4.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY4.m4a?v=1',
+        assetId: 'ny4',
       },
       {
-        tag: '🍗 任食唔肥大餐',
-        text: '聖誕火雞、樹頭蛋糕任食唔計卡路里！記住豆腐名言：聽日先減肥！',
-        img: '/stickers/christmas/PNG/Tofu-X6.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X6.m4a?v=1',
-        assetId: 'x6',
+        tag: '🤖 AI 神隊友加持',
+        text: '2027 繼續有事搵 AI！寫電郵、排年假、諗晚餐半分鐘搞掂，慳返時間做自己嘢！',
+        img: '/stickers/newyear/PNG/Tofu-NY5.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY5.m4a?v=1',
+        assetId: 'ny5',
       },
       {
-        tag: '📦 豆腐最愛空紙箱',
-        text: '份禮物你要啦，呢個極品大紙箱對豆腐嚟講已經係終極大獎！',
-        img: '/stickers/christmas/PNG/Tofu-X4.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X4.m4a?v=1',
-        assetId: 'x4',
+        tag: '💵 加人工唔加嘢做大獎',
+        text: '全港打工仔最強運程！今年份糧厚過豆腐啲毛，但個工作量一啲都唔加！',
+        img: '/stickers/newyear/PNG/Tofu-NY6.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY6.m4a?v=1',
+        assetId: 'ny6',
       },
       {
-        tag: '☕ 神秘白色咖啡杯',
-        text: '吓？！連聖誕盲盒都抽中隻普通白杯？！唔好灰心，快啲再拆多一份補數！',
-        img: '/stickers/christmas/PNG/Tofu-X5.png?v=1',
-        audio: '/stickers/christmas/Audio/Tofu-X5.m4a?v=1',
-        assetId: 'x5',
+        tag: '✏️ 媽媽放輕鬆大吉',
+        text: '返工媽媽最強神籤！2027 小朋友乖巧自律，功課自己識做完，唔使媽媽催！',
+        img: '/stickers/newyear/PNG/Tofu-NY7.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY7.m4a?v=1',
+        assetId: 'ny7',
       },
       {
-        tag: '👑 隱藏大獎：唔使做都有糧出',
-        text: '萬中無一隱藏頭獎！祝你 2027 準時收工、媽媽都有假放、日日有食有瞓有錢剩！',
-        img: '/stickers/christmas/PNG/Tofu-X1.png?v=2',
-        audio: '/stickers/christmas/Audio/Tofu-X1.m4a?v=2',
-        assetId: 'x1',
+        tag: '🍀 橫財就手：今年中六合彩',
+        text: '財神爺行緊埋嚟！今年隨時中六合彩，中咗頭獎記得請豆腐食豪華罐罐！',
+        img: '/stickers/newyear/PNG/Tofu-NY8.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY8.m4a?v=1',
+        assetId: 'ny8',
+      },
+      {
+        tag: '🌙 11 點早瞓美容覺',
+        text: '今年唔再捱夜！每晚 11 點準時熄手機瞓覺，第二朝精神爽利零黑眼圈！',
+        img: '/stickers/newyear/PNG/Tofu-NY9.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY9.m4a?v=1',
+        assetId: 'ny9',
       },
     ];
 
@@ -1155,8 +1325,8 @@ const stickersJsonLd = {
       const shuffleTimer = setInterval(() => {
         const temp = FORTUNES[ticks % FORTUNES.length];
         fortuneImg.src = temp.img;
-        fortuneTag.textContent = '拆緊聖誕禮物… 🎁';
-        fortuneText.textContent = 'Santa Tofu 喺個大禮物袋入面摷緊禮物俾你…';
+        fortuneTag.textContent = '搖緊 2027 開運籤… 🎰';
+        fortuneText.textContent = '豆腐幫你卜緊 2027 年打工同媽媽運程…';
         ticks++;
         if (ticks >= 7) {
           clearInterval(shuffleTimer);
@@ -1184,18 +1354,18 @@ const stickersJsonLd = {
     redrawBtn?.addEventListener('click', runBlindBoxDraw);
 
     fortunePlayBtn?.addEventListener('click', () => {
-      playAudioExclusive(activeFortune.audio, fortunePlayBtn, activeFortune.assetId, '🔊 聽豆腐講笑');
+      playAudioExclusive(activeFortune.audio, fortunePlayBtn, activeFortune.assetId, '🔊 聽豆腐開運聲');
     });
 
     fortuneCopyBtn?.addEventListener('click', async () => {
-      const shareStr = `🎁 我拆開 Santa Tofu 聖誕盲盒抽中咗【${activeFortune.tag}】！🤣\n${activeFortune.text}\n👉 Santa Tofu 送咩俾你？快啲免費拆禮物＋拎 12 款聖誕搞笑有聲貼圖：\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=blindbox_share`;
-      const ok = await copyReliable(shareStr, '已複製聖誕盲盒結果！快啲貼去 WhatsApp / Threads 笑吓 🎄');
+      const shareStr = `🎰 我喺《2027 打工／媽媽運程大抽獎》抽中咗【${activeFortune.tag}】！🎆\n${activeFortune.text}\n👉 你嘅 2027 運程係咩？快啲免費抽籤＋拎 9 款 2027 新年廣東話有聲貼圖：\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=blindbox_share`;
+      const ok = await copyReliable(shareStr, '已複製 2027 運程結果！快啲貼去 WhatsApp / Threads 分享 🎆');
       if (ok && fortuneCopyBtn) flashBtn(fortuneCopyBtn, '已複製 ✓');
-      logEvent('xmas_pack', 'share');
+      logEvent('ny_pack', 'share');
     });
 
     // =========================================================================
-    // 4. Category Tabs for the 18-Sticker Showcase (Christmas default active)
+    // 4. Category Tabs for the 27-Sticker Showcase (2027 New Year default active)
     // =========================================================================
     const stickerCatBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sticker-cat]'));
     const stickerCards = Array.from(document.querySelectorAll<HTMLElement>('.sticker-card'));
@@ -1204,7 +1374,7 @@ const stickersJsonLd = {
       btn.addEventListener('click', () => {
         stickerCatBtns.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const chosen = btn.dataset.stickerCat || 'xmas';
+        const chosen = btn.dataset.stickerCat || 'ny';
         stickerCards.forEach((card) => {
           const tags = (card.dataset.tags || '').split(' ');
           card.hidden = chosen !== 'all' && !tags.includes(chosen);
@@ -1339,26 +1509,27 @@ const stickersJsonLd = {
 
     document.querySelectorAll<HTMLAnchorElement>('[data-dl-id]').forEach((link) => {
       link.addEventListener('click', () => {
-        const dlId = link.dataset.dlId || 'pack';
+        const dlId = link.dataset.dlId || 'ny_pack';
+        const isZip = dlId.includes('pack');
         logEvent(dlId, 'download');
         (window as any).trackEvent?.('sticker_download', {
           sticker_id: dlId,
-          file_type: dlId === 'pack' ? 'zip' : 'mp4',
-          button_location: dlId === 'pack' ? 'stickers_pack_zip' : 'stickers_direct_mp4',
+          file_type: isZip ? 'zip' : 'mp4',
+          button_location: isZip ? 'stickers_pack_zip' : 'stickers_direct_mp4',
         });
         (window as any).showToast?.('開始下載！儲存後可去 WhatsApp 建立有聲貼圖 🐾');
       });
     });
 
-    document.getElementById('top-share-wa')?.addEventListener('click', () => logEvent('xmas_pack', 'share'));
+    document.getElementById('top-share-wa')?.addEventListener('click', () => logEvent('ny_pack', 'share'));
 
     document.getElementById('copy-share-btn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLElement;
       const text =
-        '聖誕快樂呀！記得撳貼圖上面個 🔊 聽搞笑隱藏對白 😂 免費拎 12 款《豆腐陪你過聖誕》廣東話有聲 WhatsApp Sticker（「叮叮噹，收工鐘！」、「我有約喇！」、「我帶咗嘢嚟！」、「又抽中杯？！」），仲可以免費拆 Santa Tofu 聖誕盲盒 🎁🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=christmas_push&utm_content=site_share_btn';
-      const ok = await copyReliable(text, '已複製聖誕分享訊息！快啲貼去 WhatsApp 群組笑吓 🎄');
+        '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 9 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（「2027 有食有瞓有錢淨！」、「加人工唔加嘢做！」、「功課自己識做完！」、「今年中六合彩！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
+      const ok = await copyReliable(text, '已複製 2027 新年分享訊息！快啲貼去 WhatsApp 群組分享 🎆');
       if (ok) flashBtn(btn, '已複製連結 ✓');
-      logEvent('xmas_pack', 'share');
+      logEvent('ny_pack', 'share');
     });
 
     // =========================================================================
@@ -1410,7 +1581,7 @@ const stickersJsonLd = {
       return prompt;
     }
 
-    const GEMINI_XMAS_OUTFIT_BASE = `保持上載貼圖入面嘅角色樣貌、身體比例同畫風完全唔變，幫佢戴上可愛紅色聖誕帽同加少少暖色聖誕小裝飾（deco），底部繁體中文字改做「[文字內容]」，字體粗身圓潤易睇，成幅圖其他地方唔好有多餘文字。白色模切貼圖白邊同純色粉彩奶油底色保持不變，1:1 正方形比例。`;
+    const GEMINI_XMAS_OUTFIT_BASE = `保持上載貼圖入面嘅角色樣貌、身體比例同畫風完全唔變，幫佢換上喜慶暖紅金色新年小領結／小裝飾（deco）同金色星光，底部繁體中文字改做「[文字內容]」，字體粗身圓潤易睇，成幅圖其他地方唔好有多餘文字。白色模切貼圖白邊同純色粉彩奶油底色保持不變，1:1 正方形比例。`;
     const xmasOutfitCodeEl = document.getElementById('gemini-xmas-outfit-code');
     const copyXmasOutfitBtn = document.getElementById('copy-xmas-outfit-btn') as HTMLButtonElement | null;
 
