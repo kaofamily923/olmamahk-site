@@ -1,7 +1,7 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2026-12-28T03:05:25.669Z",
+  "lastSyncedAt": "2026-12-29T04:48:13.513Z",
   "isSampleData": false,
   "totalMatched": 2135,
   "items": [
@@ -357,13 +357,13 @@
           "price": 88
         },
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 120
-        },
-        {
           "code": "MANNINGS",
           "store": "萬寧",
+          "price": 89
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
           "price": 120
         },
         {
@@ -3494,39 +3494,6 @@
       "offers": []
     },
     {
-      "code": "P000002265",
-      "brand": "金妹牌",
-      "name": "煙肉片160克",
-      "category": "快手晚餐食材",
-      "minPrice": 20,
-      "maxPrice": 33.9,
-      "spread": 13.9,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 20
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 28.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 28.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 33.9
-        }
-      ],
-      "offers": []
-    },
-    {
       "code": "P000000141",
       "brand": "藍鑽石",
       "name": "罐裝蜜糖杏仁 150克",
@@ -4204,6 +4171,42 @@
       "offers": []
     },
     {
+      "code": "P000000092",
+      "brand": "灣仔碼頭",
+      "name": "北京津白豬肉水餃 180克",
+      "category": "快手晚餐食材",
+      "minPrice": 19.9,
+      "maxPrice": 30,
+      "spread": 10.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 19.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 20.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 20.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 30
+        }
+      ],
+      "offers": [
+        "百佳：買2件慳$10.00",
+        "AEON：買4件$51.00"
+      ]
+    },
+    {
       "code": "P000000095",
       "brand": "獅球嘜",
       "name": "初搾濃香花生油 900毫升 x 3",
@@ -4489,6 +4492,34 @@
       "offers": []
     },
     {
+      "code": "P000003034",
+      "brand": "勁量",
+      "name": "鹼性電池 AAA (12+2) 14粒裝",
+      "category": "家居清潔",
+      "minPrice": 36,
+      "maxPrice": 46,
+      "spread": 10,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 36
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 38
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 46
+        }
+      ],
+      "offers": []
+    },
+    {
       "code": "P000005224",
       "brand": "保得",
       "name": "芥花籽油 1公升",
@@ -4742,34 +4773,6 @@
         "惠康：買2件$60.50",
         "百佳：買2件慳$14.50"
       ]
-    },
-    {
-      "code": "P000002902",
-      "brand": "殺牠死",
-      "name": "速效殺蟲噴霧 450毫升",
-      "category": "家居清潔",
-      "minPrice": 50.4,
-      "maxPrice": 59,
-      "spread": 8.6,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 50.4
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 57
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 59
-        }
-      ],
-      "offers": []
     },
     {
       "code": "P000000910",
