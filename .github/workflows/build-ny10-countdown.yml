@@ -1,0 +1,41 @@
+name: Build NY10 5s Countdown Fireworks Sticker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ny10:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg, fonts, Pillow and edge-tts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-cjk
+          pip install --no-cache-dir pillow edge-tts
+
+      - name: Render NY10 5-layer 5s Countdown Fireworks MP4, M4A, PNG, and 10-pack ZIP
+        run: python3 scripts/build-ny10-countdown.py
+
+      - name: Commit NY10 flagship sticker media to main
+        run: |
+          git config user.name "Tofu Media Bot"
+          git config user.email "bot@olmamahk.com"
+          git add public/stickers/newyear/PNG/Tofu-NY10.png public/stickers/newyear/Audio/Tofu-NY10.m4a public/stickers/newyear/Clips/Tofu-NY10.mp4 public/stickers/Tofu-NewYear-2027-Stickers.zip
+          if git diff --cached --quiet; then
+            echo "No NY10 media changes."
+          else
+            git commit -m "feat(stickers): build flagship NY10 5s 3-2-1 countdown fireworks talking sticker"
+            git pull --rebase origin main
+            git push
+          fi
