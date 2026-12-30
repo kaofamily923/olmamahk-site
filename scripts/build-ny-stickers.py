@@ -32,8 +32,8 @@ NY_STICKERS = [
     ("NY2", "六點鐘到啦！祝你 2027 日日準時收工，唔使 OT！", 1.25, "jingle_bell_shake", "boing_pop"),
     ("NY3", "吸氣、呼氣……今年無論老細定小朋友，都唔使激氣！", 1.22, "zen_chime", "sparkle_end"),
     ("NY4", "今年一定減到肥！飲埋呢杯珍珠奶茶先算！", 1.25, "foodie_bloop", "boing_pop"),
-    ("NY5", "2027 繼續有事搵 AI，冇事就早啲放工休息啦！", 1.24, "magic_pop", "double_pop"),
-    ("NY6", "老細聽唔聽到呀？祝大家今年加人工，唔加嘢做！", 1.25, "coin_chime", "boing_pop"),
+    ("NY5", "2027 繼續有事搵 A埃！冇事就早啲放工休息啦！", 1.24, "magic_pop", "double_pop"),
+    ("NY6", "老細廳唔廳到呀？祝大家今年加人工，唔加嘢做！", 1.25, "coin_chime", "boing_pop"),
     ("NY7", "媽媽新年最大願望：小朋友啲功課，自己識做完！", 1.25, "magic_pop", "sparkle_end"),
     ("NY8", "祝你今年中六合彩頭獎！中咗記得請豆腐食罐罐呀！", 1.26, "coin_chime", "double_pop"),
     ("NY9", "十一點好瞓覺啦！今年唔再捱夜，唔好再碌手機喇！", 1.23, "cozy_pop", "sparkle_end"),
@@ -299,7 +299,7 @@ def create_watermark_overlay(width: int, height: int, label: str, out_png: Path)
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    font_size = max(13, int(round(width * 0.031)))
+    font_size = max(15, int(round(width * 0.038)))
     font = load_font(font_size)
 
     bbox = draw.textbbox((0, 0), label, font=font)
@@ -414,7 +414,7 @@ def create_watermarked_talking_mp4(png_path: Path, m4a_path: Path, out_mp4: Path
         text=True,
         check=True,
     )
-    dur = max(2.6, min(5.4, float(probe.stdout.strip()) + 0.30))
+    dur = max(2.6, min(4.95, float(probe.stdout.strip()) + 0.30))
 
     with tempfile.TemporaryDirectory() as tmpdir:
         wm_png = Path(tmpdir) / "watermark.png"
