@@ -601,7 +601,7 @@ const PHRASE_GROUPS = [
 ];
 
 const SHARE_TEXT =
-  '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 10 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（主打 5 秒「3、2、1 維港倒數煙花」特別版＋「加人工唔加嘢做！」、「功課自己識做完！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
+  '🎆 2027 新年快樂！記得撳貼圖上面個 🔊 聽聲 😂 免費拎全套 10 款（含 5 秒倒數煙花版）＋抽 2027 運程 🎰🐾\nhttps://tofu.olmamahk.com/s';
 const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
 const FB_REQUEST_URL = SITE.facebookMessengerUrl;
 const WA_REQUEST_URL = SITE.whatsappUrl
@@ -669,6 +669,7 @@ const stickersJsonLd = {
   title={`🎆 豆腐 2027 新年廣東話有聲 WhatsApp Sticker（10 款含 5 秒倒數煙花版！）＋ 2027 運程大抽獎 | ${SITE.brandZh}`}
   description="2027 新年登場！主打 5 秒「3、2、1 維港倒數煙花香檳」劇情版＋ 9 款全新香港新年廣東話有聲貼圖，連同「2027 打工／媽媽運程大抽獎」盲盒，免註冊即時用得！"
   currentPath="/stickers/"
+  ogImage="/stickers/newyear/PNG/Tofu-NY10.png?v=1"
   jsonLd={stickersJsonLd}
 >
   <section class="section-block xmas-page-wrap" style="padding-top: 24px;">
@@ -1384,7 +1385,7 @@ const stickersJsonLd = {
     });
 
     fortuneCopyBtn?.addEventListener('click', async () => {
-      const shareStr = `🎰 我喺《2027 打工／媽媽運程大抽獎》抽中咗【${activeFortune.tag}】！🎆\n${activeFortune.text}\n👉 你嘅 2027 運程係咩？快啲免費抽籤＋拎 9 款 2027 新年廣東話有聲貼圖：\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=blindbox_share`;
+      const shareStr = `🎰 我抽中咗 2027 運程【${activeFortune.tag}】！🎆\n${activeFortune.text}\n👉 免費抽 2027 運程＋拎 10 款有聲貼圖：\nhttps://tofu.olmamahk.com/s`;
       const ok = await copyReliable(shareStr, '已複製 2027 運程結果！快啲貼去 WhatsApp / Threads 分享 🎆');
       if (ok && fortuneCopyBtn) flashBtn(fortuneCopyBtn, '已複製 ✓');
       logEvent('ny_pack', 'share');
@@ -1552,7 +1553,7 @@ const stickersJsonLd = {
     document.getElementById('copy-share-btn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLElement;
       const text =
-        '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 10 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（主打 5 秒「3、2、1 維港倒數煙花」特別版＋「加人工唔加嘢做！」、「功課自己識做完！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
+        '🎆 2027 新年快樂！記得撳貼圖上面個 🔊 聽聲 😂 免費拎全套 10 款（含 5 秒倒數煙花版）＋抽 2027 運程 🎰🐾\nhttps://tofu.olmamahk.com/s';
       const ok = await copyReliable(text, '已複製 2027 新年分享訊息！快啲貼去 WhatsApp 群組分享 🎆');
       if (ok) flashBtn(btn, '已複製連結 ✓');
       logEvent('ny_pack', 'share');

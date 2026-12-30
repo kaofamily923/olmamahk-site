@@ -259,7 +259,7 @@ const DIY_STYLES = [
 ];
 const PDF_FILENAME = '2027-豆腐Tofu手繪香港假期月曆-A4.pdf';
 const SHARE_TEXT =
-  '📅 2027 仲有幾日就到！免費下載《2027 豆腐 Tofu 手繪香港假期月曆》A4 PDF（免註冊）🐾\n齊備香港公眾假期、15 日工人姐姐勞工假、農曆宜忌同「請 4 放 11」攻略，仲可以上載 1 張相 3 秒變全年 12 頁專屬 PDF！\nhttps://tofu.olmamahk.com/calendar/?utm_source=whatsapp&utm_medium=social&utm_campaign=calendar_2027_ny_push&utm_content=site_share_btn';
+  '📅 免費《2027 香港假期月曆》A4 PDF！標齊 15 日工人姐姐勞工假＋「請 4 放 11」攻略，仲可以上載 1 張相 3 秒變全年 12 頁專屬月曆✨\nhttps://tofu.olmamahk.com/c';
 const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
 
 const calendarJsonLd = {
@@ -336,6 +336,7 @@ const calendarJsonLd = {
   title={`📅 2027 豆腐手繪香港假期月曆（免費 A4 PDF ＋ 請假攻略）| ${SITE.brandZh}`}
   description="免費免註冊下載《2027 豆腐 Tofu 手繪香港假期月曆》13 頁 A4 高清 PDF！齊備 2027 香港公眾假期、農曆廿四節氣、每日宜忌、12 句廣東話打工金句同「請 4 放 11」全年自製長假攻略。"
   currentPath="/calendar/"
+  ogImage="/calendar/previews/page-01.jpg?v=3"
   jsonLd={calendarJsonLd}
 >
   <section class="section-block cal-page-bg" style="padding-top: 26px;">
@@ -975,7 +976,7 @@ const calendarJsonLd = {
     document.getElementById('cal-copy-share-btn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLButtonElement;
       const text =
-        '📅 2027 仲有幾日就到！免費下載《2027 豆腐 Tofu 手繪香港假期月曆》A4 PDF（免註冊）🐾\n齊備香港公眾假期、15 日工人姐姐勞工假、農曆宜忌同「請 4 放 11」攻略，仲可以上載 1 張相 3 秒變全年 12 頁專屬 PDF！\nhttps://tofu.olmamahk.com/calendar/?utm_source=whatsapp&utm_medium=social&utm_campaign=calendar_2027_ny_push&utm_content=site_share_btn';
+        '📅 免費《2027 香港假期月曆》A4 PDF！標齊 15 日工人姐姐勞工假＋「請 4 放 11」攻略，仲可以上載 1 張相 3 秒變全年 12 頁專屬月曆✨\nhttps://tofu.olmamahk.com/c';
       const ok = await (window as any).copyToClipboard?.(text, '已複製 2027 月曆分享訊息！快啲傳去 WhatsApp 群組 📅');
       if (ok) {
         const orig = btn.textContent;

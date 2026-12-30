@@ -6,6 +6,7 @@ interface Props {
   title?: string;
   description?: string;
   currentPath?: string;
+  ogImage?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -13,9 +14,11 @@ const {
   title = `${SITE.brandZh} · ${SITE.brandEn}`,
   description = SITE.description,
   currentPath = '/',
+  ogImage = '/images/hero-family.jpg',
   jsonLd,
 } = Astro.props;
 const canonicalUrl = `https://${SITE.domain}${currentPath}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `https://${SITE.domain}${ogImage}`;
 ---
 
 <!doctype html>
@@ -44,7 +47,7 @@ const canonicalUrl = `https://${SITE.domain}${currentPath}`;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`https://${SITE.domain}/images/hero-family.jpg`} />
+    <meta property="og:image" content={ogImageUrl} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
