@@ -1,9 +1,9 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2026-12-29T04:48:13.513Z",
+  "lastSyncedAt": "2026-12-30T03:38:19.314Z",
   "isSampleData": false,
-  "totalMatched": 2135,
+  "totalMatched": 2134,
   "items": [
     {
       "code": "P000004898",
@@ -357,13 +357,13 @@
           "price": 88
         },
         {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 89
-        },
-        {
           "code": "PARKNSHOP",
           "store": "百佳",
+          "price": 120
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
           "price": 120
         },
         {
@@ -1620,7 +1620,7 @@
     {
       "code": "P000005543",
       "brand": "蜜思",
-      "name": "雜錦朱古力袋裝 125GM",
+      "name": "雜錦朱古力袋裝 125克",
       "category": "奶類及小朋友",
       "minPrice": 34,
       "maxPrice": 60,
@@ -4798,6 +4798,32 @@
       "offers": []
     },
     {
+      "code": "P000002367",
+      "brand": "藍莓",
+      "name": "盒裝 125克 (926840)",
+      "category": "米麵油鹽",
+      "minPrice": 10,
+      "maxPrice": 18,
+      "spread": 8,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 10
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 18
+        }
+      ],
+      "offers": [
+        "惠康：買3件$29.90",
+        "Market Place：買3件$29.90"
+      ]
+    },
+    {
       "code": "P000001165",
       "brand": "三花牌",
       "name": "午餐豬肉 340克",
@@ -4829,42 +4855,6 @@
         }
       ],
       "offers": []
-    },
-    {
-      "code": "P000000656",
-      "brand": "地捫",
-      "name": "粟米粒 - 盒裝 380克",
-      "category": "米麵油鹽",
-      "minPrice": 11,
-      "maxPrice": 18.5,
-      "spread": 7.5,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 11
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 15
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 17.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 18.5
-        }
-      ],
-      "offers": [
-        "惠康：買2件$18.00",
-        "百佳：買3件慳$11.00"
-      ]
     }
   ]
 }
