@@ -1,0 +1,41 @@
+name: Build 2027 Threads Sticker Sheet PNG
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-sheet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Noto CJK font and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          pip install --no-cache-dir pillow
+
+      - name: Generate 2000x2500 tofu_2027_sticker_sheet.png
+        run: python3 scripts/make-ny-sticker-sheet.py
+
+      - name: Commit tofu_2027_sticker_sheet.png to main
+        run: |
+          git config user.name "Tofu Media Bot"
+          git config user.email "bot@olmamahk.com"
+          git add public/stickers/tofu_2027_sticker_sheet.png
+          if git diff --cached --quiet; then
+            echo "No sticker sheet changes."
+          else
+            git commit -m "feat(stickers): generate 2000x2500 Threads 2027 sticker sheet PNG"
+            git pull --rebase origin main
+            git push
+          fi
