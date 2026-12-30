@@ -13,7 +13,7 @@ interface StickerItem {
   ready: boolean;
   isNew?: boolean;
   assetId:
-    | 'ny1' | 'ny2' | 'ny3' | 'ny4' | 'ny5' | 'ny6' | 'ny7' | 'ny8' | 'ny9'
+    | 'ny10' | 'ny1' | 'ny2' | 'ny3' | 'ny4' | 'ny5' | 'ny6' | 'ny7' | 'ny8' | 'ny9'
     | 'x1' | 'x2' | 'x3' | 'x4' | 'x5' | 'x6' | 'x7' | 'x8'
     | '01' | '02' | '03' | '04' | '05' | '06' | '08' | '09' | '10' | '12';
   spokenLine: string;
@@ -26,15 +26,34 @@ interface StickerItem {
 }
 
 const STICKER_CATEGORIES = [
-  { id: 'ny', label: '🎆 2027 新年精選 (9)' },
+  { id: 'ny', label: '🎆 2027 新年精選 (10)' },
   { id: 'work', label: '💼 職場打工貓 (10)' },
   { id: 'xmas', label: '🎄 聖誕回顧 (12)' },
   { id: 'winter', label: '🥣 冬至回顧 (10)' },
-  { id: 'all', label: '✨ 全部貼圖 (27)' },
+  { id: 'all', label: '✨ 全部貼圖 (28)' },
 ];
 
 const ALL_STICKERS: StickerItem[] = [
-  // ===== 🎆 2027 新年精選（9 款全新廣東話有聲貼圖）=====
+  // ===== 🎆 2027 新年精選（主打 5 秒倒數煙花特別版 ＋ 9 款廣東話有聲貼圖 ＝ 10 款）=====
+  {
+    num: 0,
+    badgeCode: 'NY10',
+    tags: ['ny', 'food', 'meme'],
+    categoryLabel: '5秒倒數煙花特別版',
+    title: '3、2、1！2027 新年快樂！',
+    tag: 'NEW · 5秒倒數動畫',
+    emojis: '🎆 🥂 🐱',
+    ready: true,
+    isNew: true,
+    assetId: 'ny10',
+    spokenLine: '倒數 3、2、1 砰！新年快樂呀！2027 有食、有瞓、有錢淨！（附煙花香檳聲＋貓叫）',
+    teaserLine: '5 秒維港倒數煙花＋香檳爆開劇情版！撳「試聽」感受 🎆🥂',
+    filePrefix: 'Tofu-NY10-321倒數煙花2027新年快樂',
+    image: '/stickers/newyear/PNG/Tofu-NY10.png?v=1',
+    audio: '/stickers/newyear/Audio/Tofu-NY10.m4a?v=1',
+    mp4: '/stickers/newyear/Clips/Tofu-NY10.mp4?v=1',
+    png: '/stickers/newyear/PNG/Tofu-NY10.png?v=1',
+  },
   {
     num: 1,
     badgeCode: 'NY1',
@@ -582,7 +601,7 @@ const PHRASE_GROUPS = [
 ];
 
 const SHARE_TEXT =
-  '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 9 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（「2027 有食有瞓有錢淨！」、「加人工唔加嘢做！」、「功課自己識做完！」、「今年中六合彩！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
+  '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 10 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（主打 5 秒「3、2、1 維港倒數煙花」特別版＋「加人工唔加嘢做！」、「功課自己識做完！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
 const WA_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`;
 const FB_REQUEST_URL = SITE.facebookMessengerUrl;
 const WA_REQUEST_URL = SITE.whatsappUrl
@@ -647,8 +666,8 @@ const stickersJsonLd = {
 ---
 
 <BaseLayout
-  title={`🎆 豆腐 2027 新年廣東話有聲 WhatsApp Sticker（9 款全新！）＋ 2027 運程大抽獎 | ${SITE.brandZh}`}
-  description="2027 新年登場！免費玩「2027 打工／媽媽運程大抽獎」盲盒、下載 9 款全新香港新年廣東話有聲貼圖（「2027 有食有瞓有錢淨！」、「加人工唔加嘢做！」、「功課自己識做完！」、「今年中六合彩！」），免註冊即時用得！"
+  title={`🎆 豆腐 2027 新年廣東話有聲 WhatsApp Sticker（10 款含 5 秒倒數煙花版！）＋ 2027 運程大抽獎 | ${SITE.brandZh}`}
+  description="2027 新年登場！主打 5 秒「3、2、1 維港倒數煙花香檳」劇情版＋ 9 款全新香港新年廣東話有聲貼圖，連同「2027 打工／媽媽運程大抽獎」盲盒，免註冊即時用得！"
   currentPath="/stickers/"
   jsonLd={stickersJsonLd}
 >
@@ -656,7 +675,7 @@ const stickersJsonLd = {
     <div class="wrap">
       <!-- Festive 2027 New Year Garland Ribbon -->
       <div class="xmas-garland-bar" aria-label="2027 新年限定主題">
-        <span>✨ 🎆 <strong>2027 新年特別版</strong> · 9 款全新登場 · 免費免註冊 · 全部附廣東話搞笑配音 🎆 ✨</span>
+        <span>✨ 🎆 <strong>2027 新年特別版</strong> · 10 款全新登場（含 5 秒倒數煙花版！）· 免費免註冊 🎆 ✨</span>
       </div>
 
       <!-- 1. Interactive Top Widget: 「2027 打工／媽媽運程大抽獎」 -->
@@ -676,7 +695,7 @@ const stickersJsonLd = {
               🎰 即刻抽 2027 運程！
             </button>
             <a class="btn btn-outline btn-sm" href="#sticker-showcase">
-              直接睇 9 款 2027 新年貼圖 ↓
+              直接睇 10 款 2027 新年貼圖 ↓
             </a>
             <a class="btn btn-outline btn-sm" href="/calendar/?utm_source=site&utm_medium=stickers_hero&utm_campaign=calendar_2027_ny_push">
               📅 免費拎 2027 月曆 PDF
@@ -687,8 +706,8 @@ const stickersJsonLd = {
         <div class="fortune-stage" id="fortune-stage">
           <div class="fortune-idle" id="fortune-idle">
             <img
-              src="/stickers/newyear/PNG/Tofu-NY1.png?v=1"
-              alt="豆腐 2027 運程盲盒待抽"
+              src="/stickers/newyear/PNG/Tofu-NY10.png?v=1"
+              alt="豆腐 2027 倒數煙花運程盲盒待抽"
               width="150"
               height="150"
               loading="eager"
@@ -723,10 +742,10 @@ const stickersJsonLd = {
       <div id="sticker-showcase" class="section-spacer">
         <div class="showcase-head">
           <div>
-            <p class="eyebrow xmas-eyebrow">🎆 2027 新年特別版 · 全新 9 款香港打工仔／媽媽有聲貼圖</p>
-            <h2 class="section-title">🎆 豆腐陪你迎 2027：9 款新年搞笑有聲貼圖</h2>
+            <p class="eyebrow xmas-eyebrow">🎆 2027 新年特別版 · 全新 10 款香港打工仔／媽媽有聲貼圖</p>
+            <h2 class="section-title">🎆 豆腐陪你迎 2027：10 款新年搞笑有聲貼圖</h2>
             <p class="section-lede">
-              跨年同元旦必備！全部附<strong>廣東話搞笑配音</strong>同 <code>tofu.olmamahk.com</code> 浮水印，免註冊一鍵存入手機相簿即喺 WhatsApp 用得！
+              新增<strong>5 秒「3、2、1 維港倒數煙花香檳」劇情特別版</strong>＋ 9 款打工仔媽媽心聲貼圖！全部附廣東話配音同 <code>tofu.olmamahk.com</code> 浮水印，免註冊一鍵存入相簿即用！
             </p>
           </div>
           <a class="btn btn-outline btn-sm" href={WA_SHARE_URL} target="_blank" rel="noopener" id="top-share-wa">
@@ -833,20 +852,20 @@ const stickersJsonLd = {
         <!-- Full Pack Action Bar -->
         <div class="card card-blush pack-bar xmas-pack-bar">
           <div>
-            <span class="pill pill-white">🎆 想一次過攞晒全部 9 款 2027 新年貼圖？</span>
-            <h3>一鍵領取《豆腐陪你迎 2027 9 款新年有聲素材包》</h3>
+            <span class="pill pill-white">🎆 想一次過攞晒全部 10 款 2027 新年貼圖？</span>
+            <h3>一鍵領取《豆腐陪你迎 2027 10 款新年有聲素材包》</h3>
             <p>
-              包含全部 9 款 2027 新年有聲 MP4（附水印）、透明 PNG 同獨立廣東話 M4A 聲軌，免登入即時下載。
+              包含 5 秒倒數煙花特別版＋全部 9 款新年有聲 MP4（附水印）、透明 PNG 同獨立廣東話 M4A 聲軌，免登入即時下載。
             </p>
           </div>
           <div class="pack-bar-actions">
             <a
               class="btn btn-xmas-crimson"
-              href="/stickers/Tofu-NewYear-2027-Stickers.zip?v=2"
-              download="Tofu-NewYear-2027-Stickers.zip"
+              href="/stickers/Tofu-NewYear-2027-Stickers.zip?v=3"
+              download="Tofu-NewYear-2027-10-Stickers.zip"
               data-dl-id="ny_pack"
             >
-              🎆 下載 2027 新年 ZIP (9款)
+              🎆 下載 2027 新年 ZIP (10款)
             </a>
             <a
               class="btn btn-outline"
@@ -1223,7 +1242,7 @@ const stickersJsonLd = {
     // =========================================================================
     function logEvent(stickerId: string, action: 'play' | 'download' | 'share') {
       const validIds = [
-        'ny1', 'ny2', 'ny3', 'ny4', 'ny5', 'ny6', 'ny7', 'ny8', 'ny9', 'ny_pack',
+        'ny10', 'ny1', 'ny2', 'ny3', 'ny4', 'ny5', 'ny6', 'ny7', 'ny8', 'ny9', 'ny_pack',
         'x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'xmas_pack',
         '01', '02', '03', '04', '05', '06', '08', '09', '10', '12', 'pack',
       ];
@@ -1236,6 +1255,13 @@ const stickersJsonLd = {
     //    (Keeps GA4 event `blindbox_draw` continuous across all waves!)
     // =========================================================================
     const FORTUNES = [
+      {
+        tag: '🎆 跨年頭獎：3、2、1 維港煙花大爆發',
+        text: '2027 一開年就好運爆發！祝你新年快樂，有食、有瞓、有錢淨，事事順心！',
+        img: '/stickers/newyear/PNG/Tofu-NY10.png?v=1',
+        audio: '/stickers/newyear/Audio/Tofu-NY10.m4a?v=1',
+        assetId: 'ny10',
+      },
       {
         tag: '👑 上上大吉：有食有瞓有錢淨',
         text: '2027 終極頭獎！今年戶口長滿、日日瞓到自然醒、好嘢食極唔肥！',
@@ -1526,7 +1552,7 @@ const stickersJsonLd = {
     document.getElementById('copy-share-btn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget as HTMLElement;
       const text =
-        '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 9 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（「2027 有食有瞓有錢淨！」、「加人工唔加嘢做！」、「功課自己識做完！」、「今年中六合彩！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
+        '2027 新年快樂呀！記得撳貼圖上面個 🔊 聽搞笑廣東話配音 😂 免費拎 10 款全新《豆腐陪你迎 2027》有聲 WhatsApp Sticker（主打 5 秒「3、2、1 維港倒數煙花」特別版＋「加人工唔加嘢做！」、「功課自己識做完！」），仲可以免費玩「2027 打工／媽媽運程大抽獎」🎰🐾\nhttps://tofu.olmamahk.com/stickers/?utm_source=whatsapp&utm_medium=social&utm_campaign=newyear_2027_stickers&utm_content=site_share_btn';
       const ok = await copyReliable(text, '已複製 2027 新年分享訊息！快啲貼去 WhatsApp 群組分享 🎆');
       if (ok) flashBtn(btn, '已複製連結 ✓');
       logEvent('ny_pack', 'share');
