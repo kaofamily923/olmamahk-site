@@ -1,7 +1,7 @@
 {
   "sourceName": "香港消費者委員會《網上價格一覽通》(DATA.GOV.HK)",
   "sourceUrl": "https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch",
-  "lastSyncedAt": "2027-01-01T03:55:05.701Z",
+  "lastSyncedAt": "2027-01-02T03:37:11.611Z",
   "isSampleData": false,
   "totalMatched": 2136,
   "items": [
@@ -23,7 +23,7 @@
         {
           "code": "SASA",
           "store": "莎莎",
-          "price": 59
+          "price": 62
         },
         {
           "code": "MANNINGS",
@@ -31,9 +31,7 @@
           "price": 228
         }
       ],
-      "offers": [
-        "萬寧：精選護膚彩妝產品8折"
-      ]
+      "offers": []
     },
     {
       "code": "P000005034",
@@ -51,11 +49,6 @@
           "price": 78
         },
         {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 197.1
-        },
-        {
           "code": "PARKNSHOP",
           "store": "百佳",
           "price": 219
@@ -68,6 +61,11 @@
         {
           "code": "MANNINGS",
           "store": "萬寧",
+          "price": 219
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
           "price": 219
         },
         {
@@ -140,29 +138,174 @@
       "offers": []
     },
     {
-      "code": "P000002874",
-      "brand": "Physiogel Hypoallergenic",
-      "name": "抗敏紓緩乳霜 100毫升",
-      "category": "個人及護理",
-      "minPrice": 215,
-      "maxPrice": 299,
-      "spread": 84,
-      "cheapestStore": "龍豐",
+      "code": "P000002252",
+      "brand": "樂家",
+      "name": "特純橄欖油 1公升",
+      "category": "米麵油鹽",
+      "minPrice": 159,
+      "maxPrice": 259,
+      "spread": 100,
+      "cheapestStore": "百佳",
       "prices": [
         {
-          "code": "LUNGFUNG",
-          "store": "龍豐",
-          "price": 215
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 159
         },
         {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 224
+          "code": "AEON",
+          "store": "AEON",
+          "price": 259
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000004894",
+      "brand": "金佰利 好奇",
+      "name": "天然學習褲 (加大碼) 40片",
+      "category": "個人及護理",
+      "minPrice": 97,
+      "maxPrice": 189,
+      "spread": 92,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 97
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 99
+        },
+        {
+          "code": "DCHFOOD",
+          "store": "大昌食品",
+          "price": 188
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 224.2
+          "price": 189
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 189
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 189
+        }
+      ],
+      "offers": [
+        "百佳：買1件送1件",
+        "屈臣氏：買1送1"
+      ]
+    },
+    {
+      "code": "P000005338",
+      "brand": "紡優美",
+      "name": "5合1洗衣珠 (百合) 50個",
+      "category": "家居清潔",
+      "minPrice": 59,
+      "maxPrice": 149.9,
+      "spread": 90.9,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 59
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 59
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 139.9
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 139.9
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 149.9
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000005339",
+      "brand": "紡優美",
+      "name": "5合1洗衣珠 (玫瑰) 50個",
+      "category": "家居清潔",
+      "minPrice": 59,
+      "maxPrice": 149.9,
+      "spread": 90.9,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 59
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 59
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 139.9
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 139.9
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 149.9
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000002874",
+      "brand": "Physiogel Hypoallergenic",
+      "name": "抗敏紓緩乳霜 100毫升",
+      "category": "個人及護理",
+      "minPrice": 209,
+      "maxPrice": 299,
+      "spread": 90,
+      "cheapestStore": "屈臣氏",
+      "prices": [
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 209
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 209.3
+        },
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
+          "price": 215
         },
         {
           "code": "MANNINGS",
@@ -170,93 +313,49 @@
           "price": 299
         }
       ],
-      "offers": []
+      "offers": [
+        "萬寧：精選潔美淨產品7折"
+      ]
     },
     {
-      "code": "P000005325",
-      "brand": "快潔",
-      "name": "多合1洗衣珠 (玫瑰) 72個",
-      "category": "家居清潔",
-      "minPrice": 79.9,
-      "maxPrice": 159.9,
-      "spread": 80,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 79.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 159.9
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 159.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000005326",
-      "brand": "快潔",
-      "name": "多合1洗衣珠 (櫻花) 72個",
-      "category": "家居清潔",
-      "minPrice": 79.9,
-      "maxPrice": 159.9,
-      "spread": 80,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 79.9
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 140
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 159.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 159.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000003633",
-      "brand": "Bioderma",
-      "name": "保濕滋潤霜 200毫升",
+      "code": "P000002773",
+      "brand": "露得清",
+      "name": "沐浴露 32安士 946毫升",
       "category": "個人及護理",
-      "minPrice": 173.6,
-      "maxPrice": 248,
-      "spread": 74.4,
-      "cheapestStore": "百佳",
+      "minPrice": 110,
+      "maxPrice": 185.5,
+      "spread": 75.5,
+      "cheapestStore": "莎莎",
       "prices": [
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 173.6
+          "code": "SASA",
+          "store": "莎莎",
+          "price": 110
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 134.9
         },
         {
           "code": "WATSONS",
           "store": "屈臣氏",
-          "price": 173.6
+          "price": 178.9
         },
         {
           "code": "MANNINGS",
           "store": "萬寧",
-          "price": 248
+          "price": 178.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 180
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 185.5
         }
       ],
       "offers": []
@@ -303,8 +402,48 @@
         }
       ],
       "offers": [
-        "惠康：買2件送1件",
-        "百佳：買3件慳$159.90"
+        "莎莎：買1送1 (請輸入2件) (送價低者) Neutrogena 深層保濕面膜 15片裝"
+      ]
+    },
+    {
+      "code": "P000004893",
+      "brand": "金佰利 好奇",
+      "name": "天然學習褲 (大碼) 46片",
+      "category": "個人及護理",
+      "minPrice": 97,
+      "maxPrice": 165,
+      "spread": 68,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 97
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 99
+        },
+        {
+          "code": "DCHFOOD",
+          "store": "大昌食品",
+          "price": 164.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 165
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 165
+        }
+      ],
+      "offers": [
+        "百佳：買1件送1件",
+        "屈臣氏：買1送1"
       ]
     },
     {
@@ -336,48 +475,20 @@
       "offers": []
     },
     {
-      "code": "P000002852",
-      "brand": "露得清",
-      "name": "Hydro Boost 水活保濕凝露 50克",
-      "category": "個人及護理",
-      "minPrice": 88,
-      "maxPrice": 154,
-      "spread": 66,
-      "cheapestStore": "莎莎",
-      "prices": [
-        {
-          "code": "SASA",
-          "store": "莎莎",
-          "price": 88
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 120
-        },
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 120
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 154
-        }
-      ],
-      "offers": []
-    },
-    {
       "code": "P000002909",
       "brand": "艾惟諾",
       "name": "天然燕麥高效舒緩保濕乳 354毫升",
       "category": "個人及護理",
-      "minPrice": 111.3,
+      "minPrice": 111,
       "maxPrice": 174,
-      "spread": 62.7,
-      "cheapestStore": "惠康",
+      "spread": 63,
+      "cheapestStore": "百佳",
       "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 111
+        },
         {
           "code": "WELLCOME",
           "store": "惠康",
@@ -409,14 +520,44 @@
           "price": 136
         },
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 174
-        },
-        {
           "code": "MANNINGS",
           "store": "萬寧",
           "price": 174
+        }
+      ],
+      "offers": [
+        "萬寧：精選護膚彩妝產品7折"
+      ]
+    },
+    {
+      "code": "P000003204",
+      "brand": "花王",
+      "name": "豐盈泡沫潔面乳 150毫升",
+      "category": "個人及護理",
+      "minPrice": 89,
+      "maxPrice": 150,
+      "spread": 61,
+      "cheapestStore": "萬寧",
+      "prices": [
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 89
+        },
+        {
+          "code": "SASA",
+          "store": "莎莎",
+          "price": 89
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 150
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 150
         }
       ],
       "offers": []
@@ -442,9 +583,7 @@
           "price": 178
         }
       ],
-      "offers": [
-        "萬寧：精選嬰兒產品85折"
-      ]
+      "offers": []
     },
     {
       "code": "P000000790",
@@ -475,6 +614,41 @@
       "offers": []
     },
     {
+      "code": "P000003632",
+      "brand": "Physiogel Hypoallergenic",
+      "name": "低敏保濕乳液 200毫升",
+      "category": "個人及護理",
+      "minPrice": 128,
+      "maxPrice": 183,
+      "spread": 55,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 128
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 128
+        },
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
+          "price": 182
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 183
+        }
+      ],
+      "offers": [
+        "萬寧：精選護膚彩妝產品7折"
+      ]
+    },
+    {
       "code": "P000005334",
       "brand": "Awawa",
       "name": "泡泡抗菌除蟎洗衣珠 82個",
@@ -501,8 +675,8 @@
         }
       ],
       "offers": [
-        "惠康：買1件送1件",
-        "Market Place：買1件送1件"
+        "惠康：買2件$116.00",
+        "Market Place：買2件$116.00"
       ]
     },
     {
@@ -528,7 +702,7 @@
         {
           "code": "WATSONS",
           "store": "屈臣氏",
-          "price": 67.5
+          "price": 67.9
         },
         {
           "code": "WELLCOME",
@@ -538,7 +712,7 @@
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 72.9
+          "price": 77
         },
         {
           "code": "PARKNSHOP",
@@ -566,7 +740,7 @@
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 119.5
+          "price": 107.5
         },
         {
           "code": "PARKNSHOP",
@@ -620,111 +794,139 @@
       "offers": []
     },
     {
-      "code": "P000005449",
-      "brand": "越南業務用原隻熟白蝦",
-      "name": "包裝 1公斤 (929448)",
-      "category": "快手晚餐食材",
-      "minPrice": 99,
-      "maxPrice": 145,
-      "spread": 46,
-      "cheapestStore": "Market Place",
-      "prices": [
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 99
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 145
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000003632",
-      "brand": "Physiogel Hypoallergenic",
-      "name": "低敏保濕乳液 200毫升",
-      "category": "個人及護理",
-      "minPrice": 137,
-      "maxPrice": 183,
-      "spread": 46,
-      "cheapestStore": "屈臣氏",
-      "prices": [
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 137
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 137.2
-        },
-        {
-          "code": "LUNGFUNG",
-          "store": "龍豐",
-          "price": 182
-        },
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 183
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000003742",
-      "brand": "曼秀雷敦",
-      "name": "防敏潔鼻噴霧 100毫升",
-      "category": "個人及護理",
-      "minPrice": 63,
-      "maxPrice": 109,
-      "spread": 46,
-      "cheapestStore": "龍豐",
-      "prices": [
-        {
-          "code": "LUNGFUNG",
-          "store": "龍豐",
-          "price": 63
-        },
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 92.9
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 109
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000000946",
-      "brand": "保利",
-      "name": "高鈣低脂牛奶飲品 1公升 x 3",
-      "category": "奶類及小朋友",
-      "minPrice": 45,
-      "maxPrice": 90,
-      "spread": 45,
+      "code": "P000005332",
+      "brand": "威潔33",
+      "name": "超濃縮3合1殺菌除蟎洗衣珠 42個",
+      "category": "家居清潔",
+      "minPrice": 62,
+      "maxPrice": 110,
+      "spread": 48,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 45
+          "price": 62
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 105.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 106
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 110
+        }
+      ],
+      "offers": [
+        "惠康：買1件送1件",
+        "百佳：買2件慳$18.10"
+      ]
+    },
+    {
+      "code": "P000005333",
+      "brand": "威潔33",
+      "name": "超濃縮3合1亮色護彩洗衣珠 42個",
+      "category": "家居清潔",
+      "minPrice": 62,
+      "maxPrice": 110,
+      "spread": 48,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 62
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 105.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 106
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 110
+        }
+      ],
+      "offers": [
+        "惠康：買1件送1件",
+        "百佳：買2件慳$18.10"
+      ]
+    },
+    {
+      "code": "P000002863",
+      "brand": "錦字米",
+      "name": "最高級特撰米 10磅 (4.54公斤)",
+      "category": "米麵油鹽",
+      "minPrice": 150,
+      "maxPrice": 198,
+      "spread": 48,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 150
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 198
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000004895",
+      "brand": "金佰利 好奇",
+      "name": "天然學習褲 (加加大碼) 20片",
+      "category": "個人及護理",
+      "minPrice": 59,
+      "maxPrice": 105.6,
+      "spread": 46.6,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 59
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 59
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 99
         },
         {
           "code": "DCHFOOD",
           "store": "大昌食品",
-          "price": 90
+          "price": 104
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 105.6
         }
       ],
-      "offers": []
+      "offers": [
+        "百佳：買1件送1件"
+      ]
     },
     {
       "code": "P000004892",
@@ -771,25 +973,25 @@
       "brand": "Anessa",
       "name": "極防水輕爽低敏 UV 乳液 SPF50+ PA++++ 60毫升",
       "category": "個人及護理",
-      "minPrice": 175,
+      "minPrice": 175.2,
       "maxPrice": 219,
-      "spread": 44,
-      "cheapestStore": "百佳",
+      "spread": 43.8,
+      "cheapestStore": "AEON",
       "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 175.2
+        },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 175
+          "price": 219
         },
         {
           "code": "WATSONS",
           "store": "屈臣氏",
-          "price": 175
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 197.1
+          "price": 219
         },
         {
           "code": "SASA",
@@ -800,32 +1002,30 @@
       "offers": []
     },
     {
-      "code": "P000003576",
-      "brand": "Bio-Essence",
-      "name": "水感舒緩無油卸妝水 400毫升",
+      "code": "P000003475",
+      "brand": "屈臣氏",
+      "name": "3層醫用口罩 (獨立包裝) 30個",
       "category": "個人及護理",
-      "minPrice": 97,
-      "maxPrice": 138,
-      "spread": 41,
+      "minPrice": 40,
+      "maxPrice": 80,
+      "spread": 40,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 97
+          "price": 40
         },
         {
           "code": "WATSONS",
           "store": "屈臣氏",
-          "price": 97
-        },
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 138
+          "price": 80
         }
       ],
-      "offers": []
+      "offers": [
+        "百佳：買2件慳$20.10",
+        "屈臣氏：買2件$59.90"
+      ]
     },
     {
       "code": "P000005192",
@@ -854,34 +1054,7 @@
         }
       ],
       "offers": [
-        "百佳：買2件慳$44.00",
-        "屈臣氏：第二件50%折扣"
-      ]
-    },
-    {
-      "code": "P000003475",
-      "brand": "屈臣氏",
-      "name": "3層醫用口罩 (獨立包裝) 30個",
-      "category": "個人及護理",
-      "minPrice": 40,
-      "maxPrice": 80,
-      "spread": 40,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 40
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 80
-        }
-      ],
-      "offers": [
-        "百佳：買2件慳$20.10",
-        "屈臣氏：買2件$59.90"
+        "百佳：買2件慳$44.00"
       ]
     },
     {
@@ -926,59 +1099,55 @@
         }
       ],
       "offers": [
-        "惠康：買2件$178.00",
-        "百佳：買2件慳$60.00"
+        "惠康：買2件85折",
+        "百佳：買2件慳$38.00"
       ]
     },
     {
-      "code": "P000003309",
-      "brand": "Binggrae",
-      "name": "Melona 芒果味雪條 80毫升 x 4",
-      "category": "奶類及小朋友",
-      "minPrice": 21,
-      "maxPrice": 60,
+      "code": "P000005449",
+      "brand": "越南業務用原隻熟白蝦",
+      "name": "包裝 1公斤 (929448)",
+      "category": "快手晚餐食材",
+      "minPrice": 99,
+      "maxPrice": 138,
       "spread": 39,
-      "cheapestStore": "百佳",
+      "cheapestStore": "Market Place",
       "prices": [
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 21
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 99
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 60
+          "price": 138
         }
       ],
-      "offers": [
-        "惠康：買2件$43.90"
-      ]
+      "offers": []
     },
     {
-      "code": "P000003229",
-      "brand": "Binggrae",
-      "name": "Melona 蜜瓜味雪條 80毫升 x 4",
-      "category": "奶類及小朋友",
-      "minPrice": 21,
-      "maxPrice": 60,
-      "spread": 39,
-      "cheapestStore": "百佳",
+      "code": "P000001630",
+      "brand": "奧尼",
+      "name": "葡萄籽油 1公升",
+      "category": "米麵油鹽",
+      "minPrice": 83.9,
+      "maxPrice": 122,
+      "spread": 38.1,
+      "cheapestStore": "AEON",
       "prices": [
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 21
+          "code": "AEON",
+          "store": "AEON",
+          "price": 83.9
         },
         {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 60
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 122
         }
       ],
-      "offers": [
-        "惠康：買2件$43.90"
-      ]
+      "offers": []
     },
     {
       "code": "P000005458",
@@ -1019,14 +1188,14 @@
           "price": 65
         },
         {
-          "code": "SASA",
-          "store": "莎莎",
+          "code": "WATSONS",
+          "store": "屈臣氏",
           "price": 74
         },
         {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 99
+          "code": "SASA",
+          "store": "莎莎",
+          "price": 74
         },
         {
           "code": "MANNINGS",
@@ -1037,27 +1206,73 @@
       "offers": []
     },
     {
-      "code": "P000002863",
-      "brand": "錦字米",
-      "name": "最高級特撰米 10磅 (4.54公斤)",
-      "category": "米麵油鹽",
-      "minPrice": 150,
-      "maxPrice": 183,
-      "spread": 33,
-      "cheapestStore": "AEON",
+      "code": "P000002852",
+      "brand": "露得清",
+      "name": "Hydro Boost 水活保濕凝露 50克",
+      "category": "個人及護理",
+      "minPrice": 88,
+      "maxPrice": 120.1,
+      "spread": 32.1,
+      "cheapestStore": "莎莎",
       "prices": [
         {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 150
+          "code": "SASA",
+          "store": "莎莎",
+          "price": 88
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 120
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 120
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 183
+          "price": 120.1
         }
       ],
       "offers": []
+    },
+    {
+      "code": "P000003288",
+      "brand": "倍樂醇",
+      "name": "乳酪飲品 - 藍莓 65毫升 x 6",
+      "category": "奶類及小朋友",
+      "minPrice": 88,
+      "maxPrice": 120,
+      "spread": 32,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 88
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 88
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 88
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 120
+        }
+      ],
+      "offers": [
+        "百佳：買2件$139.00",
+        "AEON：買2件$185.00"
+      ]
     },
     {
       "code": "P000005190",
@@ -1098,29 +1313,49 @@
       "offers": []
     },
     {
-      "code": "P000002825",
-      "brand": "舒特膚",
-      "name": "溫和潔膚露 473毫升",
+      "code": "P000005019",
+      "brand": "娥羅納英",
+      "name": "H軟膏 100克",
       "category": "個人及護理",
-      "minPrice": 94,
-      "maxPrice": 126,
-      "spread": 32,
-      "cheapestStore": "惠康",
+      "minPrice": 53,
+      "maxPrice": 84.9,
+      "spread": 31.9,
+      "cheapestStore": "龍豐",
       "prices": [
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
+          "price": 53
+        },
+        {
+          "code": "SASA",
+          "store": "莎莎",
+          "price": 78
+        },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 94
+          "price": 79.8
         },
         {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 94
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 79.8
         },
         {
           "code": "MANNINGS",
           "store": "萬寧",
-          "price": 126
+          "price": 79.8
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 83
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 84.9
         }
       ],
       "offers": []
@@ -1201,10 +1436,7 @@
           "price": 149
         }
       ],
-      "offers": [
-        "惠康：買2件$217.00",
-        "百佳：買2件慳$73.00"
-      ]
+      "offers": []
     },
     {
       "code": "P000002769",
@@ -1225,6 +1457,104 @@
           "code": "PARKNSHOP",
           "store": "百佳",
           "price": 310
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000003309",
+      "brand": "Binggrae",
+      "name": "Melona 芒果味雪條 80毫升 x 4",
+      "category": "奶類及小朋友",
+      "minPrice": 30,
+      "maxPrice": 60,
+      "spread": 30,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 30
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 60
+        }
+      ],
+      "offers": [
+        "惠康：買2件$40.00",
+        "百佳：買2件慳$16.00"
+      ]
+    },
+    {
+      "code": "P000003229",
+      "brand": "Binggrae",
+      "name": "Melona 蜜瓜味雪條 80毫升 x 4",
+      "category": "奶類及小朋友",
+      "minPrice": 30,
+      "maxPrice": 60,
+      "spread": 30,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 30
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 60
+        }
+      ],
+      "offers": [
+        "惠康：買2件$40.00",
+        "百佳：買2件慳$16.00"
+      ]
+    },
+    {
+      "code": "P000005526",
+      "brand": "Walkers",
+      "name": "雜錦牛油鬆餅 600克",
+      "category": "奶類及小朋友",
+      "minPrice": 158,
+      "maxPrice": 188,
+      "spread": 30,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 158
+        },
+        {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 188
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000005525",
+      "brand": "Walkers",
+      "name": "什錦牛油曲奇 600克",
+      "category": "奶類及小朋友",
+      "minPrice": 158,
+      "maxPrice": 188,
+      "spread": 30,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 158
+        },
+        {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 188
         }
       ],
       "offers": []
@@ -1270,205 +1600,55 @@
           "price": 145
         }
       ],
-      "offers": [
-        "惠康：買2件$217.00",
-        "百佳：買2件慳$73.00"
-      ]
+      "offers": []
     },
     {
-      "code": "P000003741",
-      "brand": "佐滕製藥",
-      "name": "鼻寧定量噴劑 30毫升",
-      "category": "個人及護理",
-      "minPrice": 60,
-      "maxPrice": 90,
-      "spread": 30,
-      "cheapestStore": "龍豐",
-      "prices": [
-        {
-          "code": "LUNGFUNG",
-          "store": "龍豐",
-          "price": 60
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 70.4
-        },
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 88
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 90
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 90
-        }
-      ],
-      "offers": [
-        "屈臣氏：第二件50%折扣"
-      ]
-    },
-    {
-      "code": "P000005310",
-      "brand": "花王潔霸",
-      "name": "洗衣液 (抗菌除噏臭) 720克",
+      "code": "P000003343",
+      "brand": "元創生活",
+      "name": "冷氣機潔淨劑 (清新花香) 420毫升",
       "category": "家居清潔",
-      "minPrice": 32.9,
-      "maxPrice": 62.9,
-      "spread": 30,
+      "minPrice": 35,
+      "maxPrice": 64.9,
+      "spread": 29.9,
       "cheapestStore": "惠康",
       "prices": [
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 32.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 32.9
+          "price": 35
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 35
+          "price": 37
         },
         {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 62.9
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 64.9
         }
       ],
       "offers": []
     },
     {
-      "code": "P000003288",
-      "brand": "倍樂醇",
-      "name": "乳酪飲品 - 藍莓 65毫升 x 6",
+      "code": "P000000946",
+      "brand": "保利",
+      "name": "高鈣低脂牛奶飲品 1公升 x 3",
       "category": "奶類及小朋友",
-      "minPrice": 92.5,
-      "maxPrice": 122,
-      "spread": 29.5,
+      "minPrice": 62,
+      "maxPrice": 90,
+      "spread": 28,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 92.5
+          "price": 62
         },
         {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 118
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 120
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 122
-        }
-      ],
-      "offers": [
-        "惠康：買2件$185.00",
-        "百佳：買2件$139.00"
-      ]
-    },
-    {
-      "code": "P000005531",
-      "brand": "瑞士蓮",
-      "name": "精選軟心朱古力禮盒 18粒 225克",
-      "category": "奶類及小朋友",
-      "minPrice": 89,
-      "maxPrice": 118,
-      "spread": 29,
-      "cheapestStore": "萬寧",
-      "prices": [
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 89
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 118
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000005532",
-      "brand": "瑞士蓮",
-      "name": "牛奶軟心朱古力禮盒 18粒 225克",
-      "category": "奶類及小朋友",
-      "minPrice": 89,
-      "maxPrice": 118,
-      "spread": 29,
-      "cheapestStore": "萬寧",
-      "prices": [
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 89
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 118
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000003509",
-      "brand": "海倫仙度絲",
-      "name": "去屑洗髮露 (止癢呵護) 680克",
-      "category": "個人及護理",
-      "minPrice": 48,
-      "maxPrice": 77,
-      "spread": 29,
-      "cheapestStore": "龍豐",
-      "prices": [
-        {
-          "code": "LUNGFUNG",
-          "store": "龍豐",
-          "price": 48
-        },
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 64
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 74.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 74.9
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 74.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 77
+          "code": "DCHFOOD",
+          "store": "大昌食品",
+          "price": 90
         }
       ],
       "offers": []
@@ -1497,239 +1677,85 @@
       "offers": []
     },
     {
-      "code": "P000004832",
-      "brand": "伯爵",
-      "name": "特純初榨橄欖油 1公升",
+      "code": "P000002238",
+      "brand": "奧尼",
+      "name": "米糠油 1公升",
       "category": "米麵油鹽",
-      "minPrice": 115,
-      "maxPrice": 142,
-      "spread": 27,
-      "cheapestStore": "百佳",
+      "minPrice": 70.9,
+      "maxPrice": 98,
+      "spread": 27.1,
+      "cheapestStore": "AEON",
       "prices": [
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 115
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 135
+          "code": "AEON",
+          "store": "AEON",
+          "price": 70.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 142
+          "price": 98
         }
       ],
       "offers": []
     },
     {
-      "code": "P000005543",
-      "brand": "蜜思",
-      "name": "雜錦朱古力袋裝 125克",
-      "category": "奶類及小朋友",
-      "minPrice": 34,
-      "maxPrice": 60,
-      "spread": 26,
-      "cheapestStore": "百佳",
+      "code": "P000002343",
+      "brand": "白翼牌",
+      "name": "自發粉 Self Raising 1公斤",
+      "category": "快手晚餐食材",
+      "minPrice": 28.5,
+      "maxPrice": 55,
+      "spread": 26.5,
+      "cheapestStore": "AEON",
       "prices": [
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 34
+          "code": "AEON",
+          "store": "AEON",
+          "price": 28.5
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 60
+          "price": 53
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 60
-        }
-      ],
-      "offers": [
-        "惠康：買2件$68.00",
-        "Market Place：買2件$68.00"
-      ]
-    },
-    {
-      "code": "P000005332",
-      "brand": "威潔33",
-      "name": "超濃縮3合1殺菌除蟎洗衣珠 42個",
-      "category": "家居清潔",
-      "minPrice": 84,
-      "maxPrice": 110,
-      "spread": 26,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 84
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 84
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 106
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 110
-        }
-      ],
-      "offers": [
-        "惠康：買1件送1件",
-        "百佳：買2件慳$84.00"
-      ]
-    },
-    {
-      "code": "P000005333",
-      "brand": "威潔33",
-      "name": "超濃縮3合1亮色護彩洗衣珠 42個",
-      "category": "家居清潔",
-      "minPrice": 84,
-      "maxPrice": 110,
-      "spread": 26,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 84
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 84
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 106
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 110
-        }
-      ],
-      "offers": [
-        "惠康：買1件送1件",
-        "百佳：買2件慳$84.00"
-      ]
-    },
-    {
-      "code": "P000001679",
-      "brand": "Haagen-Dazs",
-      "name": "抹茶雪糕 (473毫升) 392克",
-      "category": "奶類及小朋友",
-      "minPrice": 56,
-      "maxPrice": 79.9,
-      "spread": 23.9,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 56
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 79.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 79.9
+          "price": 55
         }
       ],
       "offers": []
     },
     {
-      "code": "P000003366",
-      "brand": "Haagen-Dazs",
-      "name": "士多啤梨雪糕 (473毫升) 392克",
-      "category": "奶類及小朋友",
-      "minPrice": 56,
-      "maxPrice": 79.9,
-      "spread": 23.9,
-      "cheapestStore": "百佳",
+      "code": "P000002342",
+      "brand": "白翼牌",
+      "name": "麵粉 Plain 1公斤",
+      "category": "快手晚餐食材",
+      "minPrice": 28.5,
+      "maxPrice": 55,
+      "spread": 26.5,
+      "cheapestStore": "AEON",
       "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 28.5
+        },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 56
+          "price": 37.5
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 79.9
+          "price": 53
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 79.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000001160",
-      "brand": "Haagen-Dazs",
-      "name": "雲呢拿雪糕 (473毫升) 392克",
-      "category": "奶類及小朋友",
-      "minPrice": 56,
-      "maxPrice": 79.9,
-      "spread": 23.9,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 56
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 79.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 79.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000000956",
-      "brand": "保利",
-      "name": "脫脂牛奶 1公升 x 3",
-      "category": "奶類及小朋友",
-      "minPrice": 45,
-      "maxPrice": 68.7,
-      "spread": 23.7,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 45
-        },
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 68.7
+          "price": 55
         }
       ],
       "offers": []
@@ -1750,11 +1776,6 @@
           "price": 115.5
         },
         {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 115.5
-        },
-        {
           "code": "WELLCOME",
           "store": "惠康",
           "price": 122.5
@@ -1767,6 +1788,11 @@
         {
           "code": "JASONS",
           "store": "Market Place",
+          "price": 122.5
+        },
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
           "price": 122.5
         },
         {
@@ -1781,47 +1807,6 @@
         }
       ],
       "offers": []
-    },
-    {
-      "code": "P000004960",
-      "brand": "不倒翁",
-      "name": "芝士拉麵 111克 x 4",
-      "category": "快手晚餐食材",
-      "minPrice": 19.9,
-      "maxPrice": 42,
-      "spread": 22.1,
-      "cheapestStore": "屈臣氏",
-      "prices": [
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 19.9
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 28.5
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 32
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 42
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 42
-        }
-      ],
-      "offers": [
-        "惠康：買2件$48.00",
-        "百佳：買2件慳$16.00"
-      ]
     },
     {
       "code": "P000005280",
@@ -1851,7 +1836,7 @@
       ],
       "offers": [
         "惠康：買1件送1件",
-        "百佳：買2件慳$10.00"
+        "Market Place：買1件送1件"
       ]
     },
     {
@@ -1883,20 +1868,73 @@
       "offers": []
     },
     {
-      "code": "P000004963",
-      "brand": "KIKI",
-      "name": "蔥油拌麵 90克 x 5",
+      "code": "P000004990",
+      "brand": "Bob's Red Mill",
+      "name": "全麥麵粉 2.27公斤 (5磅 80安士)",
       "category": "快手晚餐食材",
-      "minPrice": 48,
-      "maxPrice": 69,
+      "minPrice": 59,
+      "maxPrice": 80,
       "spread": 21,
-      "cheapestStore": "百佳",
+      "cheapestStore": "惠康",
       "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 59
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 59
+        },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 48
+          "price": 80
+        }
+      ],
+      "offers": [
+        "百佳：買2件慳$22.00"
+      ]
+    },
+    {
+      "code": "P000001272",
+      "brand": "Haagen-Dazs",
+      "name": "經典迷你組合雪糕 Mini Classics 75毫升 x 6杯",
+      "category": "奶類及小朋友",
+      "minPrice": 79.9,
+      "maxPrice": 100,
+      "spread": 20.1,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 79.9
         },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 79.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 100
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000001679",
+      "brand": "Haagen-Dazs",
+      "name": "抹茶雪糕 (473毫升) 392克",
+      "category": "奶類及小朋友",
+      "minPrice": 68,
+      "maxPrice": 88,
+      "spread": 20,
+      "cheapestStore": "惠康",
+      "prices": [
         {
           "code": "WELLCOME",
           "store": "惠康",
@@ -1905,40 +1943,79 @@
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 69
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000005240",
-      "brand": "明洞",
-      "name": "午餐肉 340克",
-      "category": "快手晚餐食材",
-      "minPrice": 25,
-      "maxPrice": 45,
-      "spread": 20,
-      "cheapestStore": "百佳",
-      "prices": [
+          "price": 68
+        },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 25
-        },
+          "price": 88
+        }
+      ],
+      "offers": [
+        "惠康：買2件$112.00",
+        "百佳：買2件慳$16.00"
+      ]
+    },
+    {
+      "code": "P000003366",
+      "brand": "Haagen-Dazs",
+      "name": "士多啤梨雪糕 (473毫升) 392克",
+      "category": "奶類及小朋友",
+      "minPrice": 68,
+      "maxPrice": 88,
+      "spread": 20,
+      "cheapestStore": "惠康",
+      "prices": [
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 45
+          "price": 68
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 45
+          "price": 68
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 88
         }
       ],
       "offers": [
-        "惠康：買1件送1件",
-        "百佳：買2件慳$2.00"
+        "惠康：買2件$112.00",
+        "百佳：買2件慳$16.00"
+      ]
+    },
+    {
+      "code": "P000001160",
+      "brand": "Haagen-Dazs",
+      "name": "雲呢拿雪糕 (473毫升) 392克",
+      "category": "奶類及小朋友",
+      "minPrice": 68,
+      "maxPrice": 88,
+      "spread": 20,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 68
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 68
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 88
+        }
+      ],
+      "offers": [
+        "惠康：買2件$112.00",
+        "百佳：買2件慳$16.00"
       ]
     },
     {
@@ -1964,7 +2041,7 @@
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 115
+          "price": 109
         },
         {
           "code": "AEON",
@@ -1997,12 +2074,81 @@
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 115
+          "price": 109
         },
         {
           "code": "AEON",
           "store": "AEON",
           "price": 119
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000005326",
+      "brand": "快潔",
+      "name": "多合1洗衣珠 (櫻花) 72個",
+      "category": "家居清潔",
+      "minPrice": 140,
+      "maxPrice": 159.9,
+      "spread": 19.9,
+      "cheapestStore": "屈臣氏",
+      "prices": [
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 140
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 159.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 159.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 159.9
+        }
+      ],
+      "offers": [
+        "惠康：買1件送1件",
+        "百佳：買2件慳$159.90"
+      ]
+    },
+    {
+      "code": "P000005321",
+      "brand": "王子菁華",
+      "name": "室內晾衣洗衣液 900毫升",
+      "category": "家居清潔",
+      "minPrice": 30,
+      "maxPrice": 49.9,
+      "spread": 19.9,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 30
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 30
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 32
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 49.9
         }
       ],
       "offers": []
@@ -2039,45 +2185,73 @@
         }
       ],
       "offers": [
-        "惠康：買2件$45.00",
-        "Market Place：買2件$45.00"
+        "惠康：買3件$60.00",
+        "Market Place：買3件$60.00"
       ]
     },
     {
-      "code": "P000002339",
-      "brand": "固力果",
-      "name": "Pretz 百力滋沙律餅乾條 8包 118克",
+      "code": "P000003064",
+      "brand": "哈瑞寶",
+      "name": "迷你熊仔橡皮糖 200克",
       "category": "奶類及小朋友",
-      "minPrice": 16.9,
-      "maxPrice": 36,
+      "minPrice": 16.5,
+      "maxPrice": 35.8,
+      "spread": 19.3,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 16.5
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 20.4
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 35.8
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 35.8
+        }
+      ],
+      "offers": [
+        "惠康：買1件送1件",
+        "Market Place：買1件送1件"
+      ]
+    },
+    {
+      "code": "P000002403",
+      "brand": "日清製粉",
+      "name": "薄力小麥粉 1公斤",
+      "category": "快手晚餐食材",
+      "minPrice": 34.9,
+      "maxPrice": 54,
       "spread": 19.1,
       "cheapestStore": "AEON",
       "prices": [
         {
           "code": "AEON",
           "store": "AEON",
-          "price": 16.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 28
+          "price": 34.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 35
+          "price": 52
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 36
+          "price": 54
         }
       ],
-      "offers": [
-        "惠康：買2件$44.00",
-        "百佳：買2件慳$28.00"
-      ]
+      "offers": []
     },
     {
       "code": "P000000248",
@@ -2113,6 +2287,111 @@
       "offers": []
     },
     {
+      "code": "P000005310",
+      "brand": "花王潔霸",
+      "name": "洗衣液 (抗菌除噏臭) 720克",
+      "category": "家居清潔",
+      "minPrice": 43.9,
+      "maxPrice": 62.9,
+      "spread": 19,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 43.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 43.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 43.9
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 62.9
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000005242",
+      "brand": "東遠",
+      "name": "金裝午餐肉 340克",
+      "category": "快手晚餐食材",
+      "minPrice": 23.9,
+      "maxPrice": 42,
+      "spread": 18.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 23.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 40
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 42
+        }
+      ],
+      "offers": [
+        "惠康：買3件$60.00",
+        "Market Place：買3件$63.00"
+      ]
+    },
+    {
+      "code": "P000002339",
+      "brand": "固力果",
+      "name": "Pretz 百力滋沙律餅乾條 8包 118克",
+      "category": "奶類及小朋友",
+      "minPrice": 16.9,
+      "maxPrice": 35,
+      "spread": 18.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 16.9
+        },
+        {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 25
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 30
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 30
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 35
+        }
+      ],
+      "offers": [
+        "惠康：買1件送1件",
+        "百佳：買2件慳$35.00"
+      ]
+    },
+    {
       "code": "P000002301",
       "brand": "心相印",
       "name": "茶語系列 (150抽 x 2層, HKDT3150) 軟抽面紙 5包裝",
@@ -2144,8 +2423,54 @@
         }
       ],
       "offers": [
+        "惠康：買2件$46.00",
+        "百佳：買2件慳$19.80"
+      ]
+    },
+    {
+      "code": "P000003650",
+      "brand": "百邦",
+      "name": "豆乳威化 16枚 112克",
+      "category": "奶類及小朋友",
+      "minPrice": 16,
+      "maxPrice": 34,
+      "spread": 18,
+      "cheapestStore": "龍豐",
+      "prices": [
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
+          "price": 16
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 19.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 30
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 30
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 31.9
+        },
+        {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 34
+        }
+      ],
+      "offers": [
         "惠康：買1件送1件",
-        "百佳：買2件慳$23.80"
+        "Market Place：買1件送1件"
       ]
     },
     {
@@ -2225,176 +2550,66 @@
       "offers": []
     },
     {
-      "code": "P000003650",
-      "brand": "百邦",
-      "name": "豆乳威化 16枚 112克",
-      "category": "奶類及小朋友",
-      "minPrice": 16,
-      "maxPrice": 33.5,
-      "spread": 17.5,
-      "cheapestStore": "龍豐",
-      "prices": [
-        {
-          "code": "LUNGFUNG",
-          "store": "龍豐",
-          "price": 16
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 19.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 27
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 31.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 33.5
-        }
-      ],
-      "offers": [
-        "百佳：買3件慳$27.00"
-      ]
-    },
-    {
-      "code": "P000000411",
-      "brand": "萬字",
-      "name": "醬油 600毫升",
-      "category": "快手晚餐食材",
-      "minPrice": 35,
-      "maxPrice": 52,
-      "spread": 17,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 35
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 35
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 36
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 52
-        }
-      ],
-      "offers": [
-        "惠康：買2件$52.00",
-        "百佳：買2件慳$52.00"
-      ]
-    },
-    {
-      "code": "P000005241",
-      "brand": "東遠",
-      "name": "午餐肉 200克",
-      "category": "快手晚餐食材",
-      "minPrice": 18,
-      "maxPrice": 35,
+      "code": "P000000749",
+      "brand": "地捫",
+      "name": "糖水波蘿片 836克",
+      "category": "米麵油鹽",
+      "minPrice": 23,
+      "maxPrice": 40,
       "spread": 17,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 18
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 19.9
+          "price": 23
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 35
+          "price": 38
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 40
         }
       ],
       "offers": [
-        "惠康：買1件送1件"
+        "惠康：買2件$43.00",
+        "百佳：買2件慳$3.00"
       ]
     },
     {
-      "code": "P000000457",
-      "brand": "保利",
-      "name": "純牛奶 1公升 x 3",
-      "category": "奶類及小朋友",
-      "minPrice": 45,
-      "maxPrice": 62,
+      "code": "P000002212",
+      "brand": "地捫",
+      "name": "熱帶雜果 850克",
+      "category": "米麵油鹽",
+      "minPrice": 23,
+      "maxPrice": 40,
       "spread": 17,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 45
-        },
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 60
+          "price": 23
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 62
+          "price": 38
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 62
+          "price": 40
         }
       ],
-      "offers": []
-    },
-    {
-      "code": "P000005321",
-      "brand": "王子菁華",
-      "name": "室內晾衣洗衣液 900毫升",
-      "category": "家居清潔",
-      "minPrice": 35,
-      "maxPrice": 52,
-      "spread": 17,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 35
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 49.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 50
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 52
-        }
-      ],
-      "offers": []
+      "offers": [
+        "惠康：買2件$43.00",
+        "百佳：買2件慳$3.00"
+      ]
     },
     {
       "code": "P000000764",
@@ -2435,42 +2650,6 @@
       "offers": []
     },
     {
-      "code": "P000003064",
-      "brand": "哈瑞寶",
-      "name": "迷你熊仔橡皮糖 200克",
-      "category": "奶類及小朋友",
-      "minPrice": 18.9,
-      "maxPrice": 35.8,
-      "spread": 16.9,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 18.9
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 20.4
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 35.8
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 35.8
-        }
-      ],
-      "offers": [
-        "惠康：買1件送1件",
-        "Market Place：買1件送1件"
-      ]
-    },
-    {
       "code": "P000003649",
       "brand": "雅樂思",
       "name": "原味朱古力三文治餅乾 200克",
@@ -2493,7 +2672,12 @@
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 32
+          "price": 29.9
+        },
+        {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 30
         },
         {
           "code": "AEON",
@@ -2501,166 +2685,16 @@
           "price": 36.9
         }
       ],
-      "offers": [
-        "百佳：買2件慳$14.10"
-      ]
-    },
-    {
-      "code": "P000003723",
-      "brand": "荷美爾",
-      "name": "煙火腿 8安士 227克",
-      "category": "快手晚餐食材",
-      "minPrice": 59,
-      "maxPrice": 75.9,
-      "spread": 16.9,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 59
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 59
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 59.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 75.9
-        }
-      ],
       "offers": []
     },
     {
-      "code": "P000001776",
-      "brand": "思高",
-      "name": "纖維地拖連棍",
-      "category": "家居清潔",
-      "minPrice": 31.9,
-      "maxPrice": 48.5,
-      "spread": 16.6,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 31.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 34
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 48.5
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000003463",
-      "brand": "味好美",
-      "name": "蒜粉 88克",
+      "code": "P000005229",
+      "brand": "高雲",
+      "name": "黑毛豬午餐肉 200克",
       "category": "快手晚餐食材",
-      "minPrice": 48.5,
-      "maxPrice": 65,
-      "spread": 16.5,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 48.5
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 55
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 56.8
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 65
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000005242",
-      "brand": "東遠",
-      "name": "金裝午餐肉 340克",
-      "category": "快手晚餐食材",
-      "minPrice": 23.9,
-      "maxPrice": 40,
-      "spread": 16.1,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 23.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 40
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 40
-        }
-      ],
-      "offers": [
-        "惠康：買1件送1件",
-        "Market Place：買1件送1件"
-      ]
-    },
-    {
-      "code": "P000003465",
-      "brand": "萊莉氏",
-      "name": "香蒜粉 82.2克",
-      "category": "快手晚餐食材",
-      "minPrice": 47.9,
-      "maxPrice": 64,
-      "spread": 16.1,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 47.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 64
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000000751",
-      "brand": "地捫",
-      "name": "半邊桃 825克",
-      "category": "米麵油鹽",
       "minPrice": 30,
-      "maxPrice": 46,
-      "spread": 16,
+      "maxPrice": 46.5,
+      "spread": 16.5,
       "cheapestStore": "百佳",
       "prices": [
         {
@@ -2669,18 +2703,246 @@
           "price": 30
         },
         {
+          "code": "DCHFOOD",
+          "store": "大昌食品",
+          "price": 38
+        },
+        {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 46
+          "price": 45
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 46
+          "price": 46.5
         }
       ],
       "offers": [
-        "百佳：買2件慳$14.00"
+        "百佳：買3件慳$30.00"
+      ]
+    },
+    {
+      "code": "P000004938",
+      "brand": "九鬼",
+      "name": "純正胡麻油 (濃口) 170克 (185毫升)",
+      "category": "快手晚餐食材",
+      "minPrice": 25.9,
+      "maxPrice": 42,
+      "spread": 16.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 25.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 39
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 40.5
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 42
+        }
+      ],
+      "offers": [
+        "百佳：買1件送1件"
+      ]
+    },
+    {
+      "code": "P000002242",
+      "brand": "刀嘜",
+      "name": "金裝濃香花生油 900毫升 x 3",
+      "category": "米麵油鹽",
+      "minPrice": 99.9,
+      "maxPrice": 115.9,
+      "spread": 16,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 99.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 111.5
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 111.5
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 115.9
+        }
+      ],
+      "offers": [
+        "惠康：88折",
+        "Market Place：88折"
+      ]
+    },
+    {
+      "code": "P000005297",
+      "brand": "碧浪",
+      "name": "超濃縮抗菌洗衣液 (頑固污漬洗淨) 800克",
+      "category": "家居清潔",
+      "minPrice": 33.9,
+      "maxPrice": 49.9,
+      "spread": 16,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 33.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 49.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 49.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 49.9
+        }
+      ],
+      "offers": [
+        "惠康：第2件半價",
+        "Market Place：第2件半價"
+      ]
+    },
+    {
+      "code": "P000005296",
+      "brand": "碧浪",
+      "name": "超濃縮抗菌洗衣液 (室內晾衣抗臭) 800克",
+      "category": "家居清潔",
+      "minPrice": 33.9,
+      "maxPrice": 49.9,
+      "spread": 16,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 33.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 49.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 49.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 49.9
+        }
+      ],
+      "offers": [
+        "惠康：第2件半價",
+        "Market Place：第2件半價"
+      ]
+    },
+    {
+      "code": "P000002431",
+      "brand": "金豬嘜",
+      "name": "加拿大咸豬手 800克",
+      "category": "快手晚餐食材",
+      "minPrice": 43,
+      "maxPrice": 59,
+      "spread": 16,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 43
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 43
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 59
+        }
+      ],
+      "offers": [
+        "AEON：9.00折"
+      ]
+    },
+    {
+      "code": "P000005531",
+      "brand": "瑞士蓮",
+      "name": "精選軟心朱古力禮盒 18粒 225克",
+      "category": "奶類及小朋友",
+      "minPrice": 89,
+      "maxPrice": 105,
+      "spread": 16,
+      "cheapestStore": "萬寧",
+      "prices": [
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 89
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 105
+        }
+      ],
+      "offers": [
+        "萬寧：買2件$158.00"
+      ]
+    },
+    {
+      "code": "P000005532",
+      "brand": "瑞士蓮",
+      "name": "牛奶軟心朱古力禮盒 18粒 225克",
+      "category": "奶類及小朋友",
+      "minPrice": 89,
+      "maxPrice": 105,
+      "spread": 16,
+      "cheapestStore": "萬寧",
+      "prices": [
+        {
+          "code": "MANNINGS",
+          "store": "萬寧",
+          "price": 89
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 105
+        }
+      ],
+      "offers": [
+        "萬寧：買2件$158.00"
       ]
     },
     {
@@ -2702,6 +2964,52 @@
           "code": "PARKNSHOP",
           "store": "百佳",
           "price": 91.9
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000000384",
+      "brand": "保得",
+      "name": "橄欖果渣油 1公升 x 2",
+      "category": "米麵油鹽",
+      "minPrice": 113,
+      "maxPrice": 129,
+      "spread": 16,
+      "cheapestStore": "大昌食品",
+      "prices": [
+        {
+          "code": "DCHFOOD",
+          "store": "大昌食品",
+          "price": 113
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 129
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000005298",
+      "brand": "碧浪",
+      "name": "超濃縮抗菌洗衣液 (高效除蟎) 800克",
+      "category": "家居清潔",
+      "minPrice": 33.9,
+      "maxPrice": 49.9,
+      "spread": 16,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 33.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 49.9
         }
       ],
       "offers": []
@@ -2740,63 +3048,145 @@
       "offers": []
     },
     {
-      "code": "P000001272",
-      "brand": "Haagen-Dazs",
-      "name": "經典迷你組合雪糕 Mini Classics 75毫升 x 6杯",
-      "category": "奶類及小朋友",
-      "minPrice": 80,
-      "maxPrice": 95.9,
-      "spread": 15.9,
-      "cheapestStore": "百佳",
+      "code": "P000004961",
+      "brand": "八道",
+      "name": "牛骨湯麵 102克 x 5",
+      "category": "快手晚餐食材",
+      "minPrice": 25.9,
+      "maxPrice": 41,
+      "spread": 15.1,
+      "cheapestStore": "AEON",
       "prices": [
         {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 80
+          "code": "AEON",
+          "store": "AEON",
+          "price": 25.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 95.9
+          "price": 38
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 95.9
+          "price": 40
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 41
         }
       ],
-      "offers": []
+      "offers": [
+        "惠康：買3件$60.00",
+        "百佳：買2件慳$40.00"
+      ]
     },
     {
-      "code": "P000005239",
-      "brand": "三祖",
-      "name": "午餐肉 340克",
-      "category": "快手晚餐食材",
-      "minPrice": 30,
-      "maxPrice": 45,
-      "spread": 15,
-      "cheapestStore": "百佳",
+      "code": "P000000448",
+      "brand": "維他",
+      "name": "朱古力牛奶飲品 250毫升 x 6",
+      "category": "奶類及小朋友",
+      "minPrice": 31.9,
+      "maxPrice": 47,
+      "spread": 15.1,
+      "cheapestStore": "AEON",
       "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 31.9
+        },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 30
+          "price": 32
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 45
+          "price": 47
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 45
+          "price": 47
         }
       ],
       "offers": [
         "惠康：買1件送1件",
-        "百佳：買2件慳$12.00"
+        "Market Place：買1件送1件"
       ]
+    },
+    {
+      "code": "P000000459",
+      "brand": "維他",
+      "name": "高鈣低脂牛奶飲品 250毫升 x 6",
+      "category": "奶類及小朋友",
+      "minPrice": 31.9,
+      "maxPrice": 47,
+      "spread": 15.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 31.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 32
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 47
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 47
+        }
+      ],
+      "offers": [
+        "惠康：買1件送1件",
+        "Market Place：買1件送1件"
+      ]
+    },
+    {
+      "code": "P000004939",
+      "brand": "日清",
+      "name": "純正麻油 130克",
+      "category": "快手晚餐食材",
+      "minPrice": 15.9,
+      "maxPrice": 31,
+      "spread": 15.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 15.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 20
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 30
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 31
+        }
+      ],
+      "offers": []
     },
     {
       "code": "P000003426",
@@ -2816,7 +3206,7 @@
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 22
+          "price": 25.9
         },
         {
           "code": "WELLCOME",
@@ -2831,7 +3221,48 @@
       ],
       "offers": [
         "惠康：買2件$29.00",
-        "百佳：買2件慳$22.00"
+        "百佳：買2件慳$16.80"
+      ]
+    },
+    {
+      "code": "P000000031",
+      "brand": "品客",
+      "name": "薯片 - 原味 102克",
+      "category": "奶類及小朋友",
+      "minPrice": 15,
+      "maxPrice": 30,
+      "spread": 15,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 15
+        },
+        {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 17.5
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 25.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 29
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 30
+        }
+      ],
+      "offers": [
+        "惠康：買2件$29.00",
+        "百佳：買2件慳$16.80"
       ]
     },
     {
@@ -2850,9 +3281,14 @@
           "price": 15
         },
         {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 17.5
+        },
+        {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 22
+          "price": 25.9
         },
         {
           "code": "WELLCOME",
@@ -2867,36 +3303,8 @@
       ],
       "offers": [
         "惠康：買2件$29.00",
-        "百佳：買2件慳$22.00"
+        "百佳：買2件慳$16.80"
       ]
-    },
-    {
-      "code": "P000001491",
-      "brand": "百益",
-      "name": "葡萄籽油 750毫升",
-      "category": "米麵油鹽",
-      "minPrice": 62.9,
-      "maxPrice": 77.9,
-      "spread": 15,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 62.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 65.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 77.9
-        }
-      ],
-      "offers": []
     },
     {
       "code": "P000001020",
@@ -2906,8 +3314,23 @@
       "minPrice": 115,
       "maxPrice": 129.9,
       "spread": 14.9,
-      "cheapestStore": "AEON",
+      "cheapestStore": "惠康",
       "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 115
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 115
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 115
+        },
         {
           "code": "AEON",
           "store": "AEON",
@@ -2919,21 +3342,6 @@
           "price": 128
         },
         {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 129.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 129.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 129.9
-        },
-        {
           "code": "WATSONS",
           "store": "屈臣氏",
           "price": 129.9
@@ -2942,178 +3350,147 @@
       "offers": []
     },
     {
-      "code": "P000000102",
-      "brand": "珠江橋牌",
-      "name": "豆豉鯪魚 227克",
-      "category": "米麵油鹽",
-      "minPrice": 25.5,
-      "maxPrice": 39.9,
-      "spread": 14.4,
+      "code": "P000005388",
+      "brand": "紫堡牌",
+      "name": "忌廉 (煮食用) 200毫升",
+      "category": "奶類及小朋友",
+      "minPrice": 37,
+      "maxPrice": 51.5,
+      "spread": 14.5,
+      "cheapestStore": "CITYSUPER",
+      "prices": [
+        {
+          "code": "CITYSUPER",
+          "store": "CITYSUPER",
+          "price": 37
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 39.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 49.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 50
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 51.5
+        }
+      ],
+      "offers": [
+        "惠康：買2件$56.00",
+        "百佳：買2件慳$44.00"
+      ]
+    },
+    {
+      "code": "P000003493",
+      "brand": "卡夫",
+      "name": "蛋黃醬 (白汁) 15安士 443毫升",
+      "category": "快手晚餐食材",
+      "minPrice": 35.9,
+      "maxPrice": 50,
+      "spread": 14.1,
       "cheapestStore": "AEON",
       "prices": [
         {
           "code": "AEON",
           "store": "AEON",
-          "price": 25.5
-        },
-        {
-          "code": "LUNGFUNG",
-          "store": "龍豐",
-          "price": 27
+          "price": 35.9
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 28
+          "price": 49
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 39.9
+          "price": 50
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 39.9
+          "price": 50
         }
       ],
       "offers": [
-        "惠康：買2件$50.00",
-        "Market Place：買2件$50.00"
+        "惠康：買1件送1件",
+        "百佳：買2件慳$48.00"
       ]
     },
     {
-      "code": "P000001107",
-      "brand": "尊遜牌",
-      "name": "煙燻芝士腸 (12.7安士) 360克",
-      "category": "快手晚餐食材",
-      "minPrice": 59.9,
-      "maxPrice": 73.9,
-      "spread": 14,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 59.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 59.9
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 59.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 73.9
-        }
-      ],
-      "offers": [
-        "百佳：買2件慳$49.80",
-        "AEON：買2件$99.00"
-      ]
-    },
-    {
-      "code": "P000001110",
-      "brand": "尊遜牌",
-      "name": "煙燻辣肉腸 Hot & Spicy (12.7安士) 360克",
-      "category": "快手晚餐食材",
-      "minPrice": 59.9,
-      "maxPrice": 73.9,
-      "spread": 14,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 59.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 59.9
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 59.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 73.9
-        }
-      ],
-      "offers": [
-        "百佳：買2件慳$49.80",
-        "AEON：買2件$99.00"
-      ]
-    },
-    {
-      "code": "P000000749",
-      "brand": "地捫",
-      "name": "糖水波蘿片 836克",
+      "code": "P000000097",
+      "brand": "獅球嘜",
+      "name": "芥花籽油 900毫升 x 3",
       "category": "米麵油鹽",
-      "minPrice": 23,
-      "maxPrice": 37,
+      "minPrice": 68.9,
+      "maxPrice": 82.9,
       "spread": 14,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 23
+          "price": 68.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 37
+          "price": 77.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 37
+          "price": 77.9
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 82.9
         }
       ],
       "offers": [
-        "惠康：買1件送1件",
-        "百佳：買2件慳$9.00"
+        "惠康：88折",
+        "Market Place：88折"
       ]
     },
     {
-      "code": "P000002212",
-      "brand": "地捫",
-      "name": "熱帶雜果 850克",
+      "code": "P000003528",
+      "brand": "獅球嘜",
+      "name": "初搾牛油果芥花籽油 900毫升 x 3",
       "category": "米麵油鹽",
-      "minPrice": 23,
-      "maxPrice": 37,
+      "minPrice": 105.9,
+      "maxPrice": 119.9,
       "spread": 14,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 23
+          "price": 105.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 37
+          "price": 119.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 37
+          "price": 119.9
         }
       ],
       "offers": [
-        "惠康：買1件送1件",
-        "百佳：買2件慳$9.00"
+        "惠康：88折",
+        "Market Place：88折"
       ]
     },
     {
@@ -3143,8 +3520,8 @@
         }
       ],
       "offers": [
-        "惠康：買2件$55.80",
-        "Market Place：買2件$55.80"
+        "惠康：買2件$53.80",
+        "Market Place：買2件$53.80"
       ]
     },
     {
@@ -3174,154 +3551,34 @@
         }
       ],
       "offers": [
-        "惠康：買2件$55.80",
-        "Market Place：買2件$55.80"
+        "惠康：買2件$53.80",
+        "Market Place：買2件$53.80"
       ]
     },
     {
-      "code": "P000002431",
-      "brand": "金豬嘜",
-      "name": "加拿大咸豬手 800克",
-      "category": "快手晚餐食材",
-      "minPrice": 45,
-      "maxPrice": 59,
+      "code": "P000004832",
+      "brand": "伯爵",
+      "name": "特純初榨橄欖油 1公升",
+      "category": "米麵油鹽",
+      "minPrice": 128,
+      "maxPrice": 142,
       "spread": 14,
-      "cheapestStore": "惠康",
+      "cheapestStore": "百佳",
       "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 128
+        },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 45
+          "price": 135
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 45
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 59
-        }
-      ],
-      "offers": [
-        "AEON：9.00折"
-      ]
-    },
-    {
-      "code": "P000000458",
-      "brand": "保利",
-      "name": "高鈣低脂牛奶飲品 250毫升 x 6",
-      "category": "奶類及小朋友",
-      "minPrice": 36.9,
-      "maxPrice": 50.9,
-      "spread": 14,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 36.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 36.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 50.9
-        }
-      ],
-      "offers": [
-        "百佳：買2件慳$38.80"
-      ]
-    },
-    {
-      "code": "P000001765",
-      "brand": "保利",
-      "name": "純牛奶 250毫升 x 6",
-      "category": "奶類及小朋友",
-      "minPrice": 36.9,
-      "maxPrice": 50.9,
-      "spread": 14,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 36.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 36.9
-        },
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 45
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 50.9
-        }
-      ],
-      "offers": [
-        "百佳：買2件慳$38.80"
-      ]
-    },
-    {
-      "code": "P000000621",
-      "brand": "保利",
-      "name": "脫脂牛奶 250毫升 x 6",
-      "category": "奶類及小朋友",
-      "minPrice": 36.9,
-      "maxPrice": 50.9,
-      "spread": 14,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 36.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 36.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 50.9
-        }
-      ],
-      "offers": [
-        "百佳：買2件慳$38.80"
-      ]
-    },
-    {
-      "code": "P000005092",
-      "brand": "美國貝蒂",
-      "name": "Super Moist 蛋糕粉 - 朱古力軟蛋糕 13.25安士 375克",
-      "category": "快手晚餐食材",
-      "minPrice": 35,
-      "maxPrice": 49,
-      "spread": 14,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 35
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 49
+          "price": 142
         }
       ],
       "offers": []
@@ -3385,6 +3642,165 @@
       ]
     },
     {
+      "code": "P000002229",
+      "brand": "Nature Valley",
+      "name": "天然營養果條 6條裝 210克",
+      "category": "快手晚餐食材",
+      "minPrice": 30,
+      "maxPrice": 43.5,
+      "spread": 13.5,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 30
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 42
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 42
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 43.5
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000002230",
+      "brand": "Nature Valley",
+      "name": "天然營養脆條 (蜜糖燕麥) 12條裝 253克",
+      "category": "快手晚餐食材",
+      "minPrice": 30,
+      "maxPrice": 43.5,
+      "spread": 13.5,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 30
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 42
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 43.5
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000001724",
+      "brand": "正大",
+      "name": "原隻極上鮮蝦雲吞 8件裝 101克",
+      "category": "快手晚餐食材",
+      "minPrice": 19.9,
+      "maxPrice": 33,
+      "spread": 13.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 19.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 22
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 32
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 33
+        }
+      ],
+      "offers": [
+        "惠康：買2件$30.00",
+        "百佳：買2件慳$11.00"
+      ]
+    },
+    {
+      "code": "P000000742",
+      "brand": "柔麗",
+      "name": "超濃縮衣物柔順劑 (消毒防噏味陽光清香配方) 1公升",
+      "category": "家居清潔",
+      "minPrice": 19.9,
+      "maxPrice": 33,
+      "spread": 13.1,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 19.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 31.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 33
+        }
+      ],
+      "offers": [
+        "惠康：買2件$47.90",
+        "Market Place：買2件$51.00"
+      ]
+    },
+    {
+      "code": "P000005358",
+      "brand": "柔麗",
+      "name": "超濃縮衣物消毒柔順劑 (潔白亮麗柔順清香) 1公升",
+      "category": "家居清潔",
+      "minPrice": 19.9,
+      "maxPrice": 33,
+      "spread": 13.1,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 19.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 31.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 33
+        }
+      ],
+      "offers": [
+        "惠康：買2件$47.90",
+        "Market Place：買2件$51.00"
+      ]
+    },
+    {
       "code": "P000003498",
       "brand": "Forever",
       "name": "藍苺比高 11.5安士 326克",
@@ -3415,32 +3831,35 @@
       ]
     },
     {
-      "code": "P000002403",
-      "brand": "日清製粉",
-      "name": "薄力小麥粉 1公斤",
-      "category": "快手晚餐食材",
-      "minPrice": 34.9,
-      "maxPrice": 48,
-      "spread": 13.1,
-      "cheapestStore": "AEON",
+      "code": "P000002241",
+      "brand": "刀嘜",
+      "name": "金裝濃香花生油 5公升",
+      "category": "米麵油鹽",
+      "minPrice": 179.9,
+      "maxPrice": 192.9,
+      "spread": 13,
+      "cheapestStore": "百佳",
       "prices": [
         {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 34.9
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 179.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 48
+          "price": 192.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 48
+          "price": 192.9
         }
       ],
-      "offers": []
+      "offers": [
+        "惠康：88折",
+        "Market Place：88折"
+      ]
     },
     {
       "code": "P000001532",
@@ -3460,7 +3879,7 @@
         {
           "code": "AEON",
           "store": "AEON",
-          "price": 32
+          "price": 33
         },
         {
           "code": "PARKNSHOP",
@@ -3484,64 +3903,110 @@
       ]
     },
     {
-      "code": "P000000369",
-      "brand": "維鮮牌",
-      "name": "Mini Snack 榛子巴夫 (榛子果仁醬卷酥皮點心) 125克",
-      "category": "快手晚餐食材",
-      "minPrice": 27,
-      "maxPrice": 40,
+      "code": "P000000095",
+      "brand": "獅球嘜",
+      "name": "初搾濃香花生油 900毫升 x 3",
+      "category": "米麵油鹽",
+      "minPrice": 92.9,
+      "maxPrice": 105.9,
       "spread": 13,
-      "cheapestStore": "百佳",
+      "cheapestStore": "惠康",
       "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 27
-        },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 40
-        }
-      ],
-      "offers": [
-        "惠康：買2件$50.00"
-      ]
-    },
-    {
-      "code": "P000000387",
-      "brand": "亨氏",
-      "name": "清雞湯 1公升",
-      "category": "快手晚餐食材",
-      "minPrice": 14.9,
-      "maxPrice": 27.8,
-      "spread": 12.9,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 14.9
+          "price": 92.9
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 23
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 26.9
+          "price": 92.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 27.8
+          "price": 92.9
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 105.9
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000001200",
+      "brand": "碧麗珠",
+      "name": "家具護理噴蠟 - 清新檸檬 330毫升",
+      "category": "家居清潔",
+      "minPrice": 37,
+      "maxPrice": 50,
+      "spread": 13,
+      "cheapestStore": "龍豐",
+      "prices": [
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
+          "price": 37
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 48
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 49.5
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 50
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000000102",
+      "brand": "珠江橋牌",
+      "name": "豆豉鯪魚 227克",
+      "category": "米麵油鹽",
+      "minPrice": 27,
+      "maxPrice": 39.9,
+      "spread": 12.9,
+      "cheapestStore": "龍豐",
+      "prices": [
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
+          "price": 27
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 28
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 29
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 39.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 39.9
         }
       ],
       "offers": [
-        "惠康：買2件$29.50",
-        "百佳：買2件慳$11.00"
+        "惠康：買2件$60.00",
+        "Market Place：買2件$60.00"
       ]
     },
     {
@@ -3638,8 +4103,81 @@
       ],
       "offers": [
         "惠康：買2件$34.00",
-        "百佳：買2件慳$4.00"
+        "Market Place：買2件$36.00"
       ]
+    },
+    {
+      "code": "P000004960",
+      "brand": "不倒翁",
+      "name": "芝士拉麵 111克 x 4",
+      "category": "快手晚餐食材",
+      "minPrice": 19.9,
+      "maxPrice": 32,
+      "spread": 12.1,
+      "cheapestStore": "屈臣氏",
+      "prices": [
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 19.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 24
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 24
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 28.5
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 32
+        }
+      ],
+      "offers": [
+        "百佳：買2件慳$24.00"
+      ]
+    },
+    {
+      "code": "P000003494",
+      "brand": "Classico",
+      "name": "四式芝士意粉醬 24安士 680克",
+      "category": "快手晚餐食材",
+      "minPrice": 35.9,
+      "maxPrice": 48,
+      "spread": 12.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 35.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 45.5
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 46
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 48
+        }
+      ],
+      "offers": []
     },
     {
       "code": "P000000546",
@@ -3675,108 +4213,65 @@
       "offers": []
     },
     {
-      "code": "P000002573",
-      "brand": "淘大",
-      "name": "鮑魚XO醬 (原味) 80克",
-      "category": "快手晚餐食材",
-      "minPrice": 28,
-      "maxPrice": 40,
+      "code": "P000000094",
+      "brand": "獅球嘜",
+      "name": "初搾橄欖芥花籽油 900毫升 x 3",
+      "category": "米麵油鹽",
+      "minPrice": 91.9,
+      "maxPrice": 103.9,
       "spread": 12,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 28
+          "price": 91.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 36.9
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 40
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000003275",
-      "brand": "味好美",
-      "name": "薑黃粉 26克",
-      "category": "快手晚餐食材",
-      "minPrice": 26.5,
-      "maxPrice": 38.5,
-      "spread": 12,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 26.5
+          "price": 103.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 35
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 38.5
+          "price": 103.9
         }
       ],
-      "offers": []
+      "offers": [
+        "惠康：88折",
+        "Market Place：88折"
+      ]
     },
     {
-      "code": "P000001010",
-      "brand": "三象牌",
-      "name": "水磨糯米粉 600克",
-      "category": "快手晚餐食材",
-      "minPrice": 12,
-      "maxPrice": 24,
-      "spread": 12,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 12
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 24
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000005457",
-      "brand": "紐西蘭全殼綠殼青口",
-      "name": "包裝 500克 (821058)",
-      "category": "快手晚餐食材",
-      "minPrice": 38,
-      "maxPrice": 49.9,
+      "code": "P000005055",
+      "brand": "維達",
+      "name": "4D 濕廁紙 40片 x 3",
+      "category": "家居清潔",
+      "minPrice": 25,
+      "maxPrice": 36.9,
       "spread": 11.9,
       "cheapestStore": "惠康",
       "prices": [
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 38
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 39
+          "price": 25
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 49.9
+          "price": 25
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 27
+        },
+        {
+          "code": "WATSONS",
+          "store": "屈臣氏",
+          "price": 36.9
         }
       ],
       "offers": []
@@ -3818,69 +4313,86 @@
         }
       ],
       "offers": [
-        "AEON：9.00折"
+        "惠康：買2件$85.00",
+        "Market Place：買2件$85.00"
       ]
     },
     {
-      "code": "P000002343",
-      "brand": "白翼牌",
-      "name": "自發粉 Self Raising 1公斤",
-      "category": "快手晚餐食材",
-      "minPrice": 28.5,
-      "maxPrice": 40,
-      "spread": 11.5,
-      "cheapestStore": "AEON",
+      "code": "P000001233",
+      "brand": "刀嘜",
+      "name": "純正花生油 5公升",
+      "category": "米麵油鹽",
+      "minPrice": 168.9,
+      "maxPrice": 180.5,
+      "spread": 11.6,
+      "cheapestStore": "百佳",
       "prices": [
         {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 28.5
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 168.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 38
+          "price": 180.5
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 40
+          "price": 180.5
         }
       ],
-      "offers": []
+      "offers": [
+        "惠康：88折",
+        "Market Place：88折"
+      ]
     },
     {
-      "code": "P000002342",
-      "brand": "白翼牌",
-      "name": "麵粉 Plain 1公斤",
+      "code": "P000000029",
+      "brand": "史雲生",
+      "name": "清雞湯 1公升",
       "category": "快手晚餐食材",
-      "minPrice": 28.5,
-      "maxPrice": 40,
-      "spread": 11.5,
+      "minPrice": 11.9,
+      "maxPrice": 23,
+      "spread": 11.1,
       "cheapestStore": "AEON",
       "prices": [
         {
           "code": "AEON",
           "store": "AEON",
-          "price": 28.5
+          "price": 11.9
+        },
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
+          "price": 14
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 37.5
+          "price": 16
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 38
+          "price": 18
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 40
+          "price": 18
+        },
+        {
+          "code": "DCHFOOD",
+          "store": "大昌食品",
+          "price": 23
         }
       ],
-      "offers": []
+      "offers": [
+        "惠康：買3件$42.90",
+        "百佳：買3件慳$18.00"
+      ]
     },
     {
       "code": "P000001178",
@@ -3919,6 +4431,67 @@
       ]
     },
     {
+      "code": "P000000542",
+      "brand": "獅球嘜",
+      "name": "純正花生油 900毫升 x 3",
+      "category": "米麵油鹽",
+      "minPrice": 93.9,
+      "maxPrice": 105,
+      "spread": 11.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 93.9
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 99.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 99.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 105
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000001491",
+      "brand": "百益",
+      "name": "葡萄籽油 750毫升",
+      "category": "米麵油鹽",
+      "minPrice": 62.9,
+      "maxPrice": 74,
+      "spread": 11.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 62.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 65.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 74
+        }
+      ],
+      "offers": []
+    },
+    {
       "code": "P000000897",
       "brand": "紅威寶",
       "name": "食具器皿濃縮洗劑 1公升",
@@ -3950,286 +4523,299 @@
         }
       ],
       "offers": [
-        "惠康：買2件$60.50",
-        "百佳：買2件慳$17.50"
-      ]
-    },
-    {
-      "code": "P000001116",
-      "brand": "唯潔雅",
-      "name": "珍寶 Jumbo 200 (Y215V2JWG) 3層衛生紙 10卷裝",
-      "category": "家居清潔",
-      "minPrice": 29.9,
-      "maxPrice": 40.8,
-      "spread": 10.9,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 29.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 38.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 38.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 38.9
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 40.8
-        }
-      ],
-      "offers": [
         "惠康：買2件$58.00",
-        "百佳：買2件慳$19.80"
+        "百佳：買2件慳$19.50"
       ]
     },
     {
-      "code": "P000005305",
-      "brand": "花王潔霸",
-      "name": "洗衣液 (殺菌消毒) 2.2公斤",
+      "code": "P000003033",
+      "brand": "超霸",
+      "name": "特強鹼性電池 AA 18粒裝",
       "category": "家居清潔",
-      "minPrice": 49,
-      "maxPrice": 59.9,
-      "spread": 10.9,
-      "cheapestStore": "AEON",
+      "minPrice": 43,
+      "maxPrice": 54,
+      "spread": 11,
+      "cheapestStore": "惠康",
       "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 49
-        },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 54.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 54.9
+          "price": 43
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 54.9
+          "price": 43
         },
         {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 59.9
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 54
         }
       ],
       "offers": []
     },
     {
-      "code": "P000003128",
-      "brand": "史雲生",
-      "name": "調味雞汁 270克",
-      "category": "快手晚餐食材",
-      "minPrice": 25.5,
-      "maxPrice": 36,
-      "spread": 10.5,
-      "cheapestStore": "AEON",
+      "code": "P000003036",
+      "brand": "超霸",
+      "name": "特強鹼性電池 AAA 18粒裝",
+      "category": "家居清潔",
+      "minPrice": 43,
+      "maxPrice": 54,
+      "spread": 11,
+      "cheapestStore": "惠康",
       "prices": [
         {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 25.5
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 43
         },
         {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 54
+        }
+      ],
+      "offers": []
+    },
+    {
+      "code": "P000002736",
+      "brand": "怡口",
+      "name": "健康糖 8.5克 100粒裝",
+      "category": "快手晚餐食材",
+      "minPrice": 30,
+      "maxPrice": 40.5,
+      "spread": 10.5,
+      "cheapestStore": "龍豐",
+      "prices": [
+        {
+          "code": "LUNGFUNG",
+          "store": "龍豐",
           "price": 30
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 36
+          "price": 34.9
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 40.5
         }
       ],
-      "offers": [
-        "百佳：買2件慳$35.00"
-      ]
+      "offers": []
     },
     {
-      "code": "P000000095",
-      "brand": "獅球嘜",
-      "name": "初搾濃香花生油 900毫升 x 3",
-      "category": "米麵油鹽",
-      "minPrice": 105.9,
-      "maxPrice": 116,
+      "code": "P000000092",
+      "brand": "灣仔碼頭",
+      "name": "北京津白豬肉水餃 180克",
+      "category": "快手晚餐食材",
+      "minPrice": 19.9,
+      "maxPrice": 30,
       "spread": 10.1,
       "cheapestStore": "AEON",
       "prices": [
         {
           "code": "AEON",
           "store": "AEON",
-          "price": 105.9
+          "price": 19.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 109.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 109.9
+          "price": 29.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 116
+          "price": 29.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 30
         }
       ],
-      "offers": []
+      "offers": [
+        "惠康：買2件$30.00",
+        "百佳：買3件慳$37.00"
+      ]
     },
     {
-      "code": "P000005040",
-      "brand": "唯潔雅",
-      "name": "極致綿柔4層衛生紙 10卷",
-      "category": "家居清潔",
-      "minPrice": 31,
-      "maxPrice": 41,
-      "spread": 10,
+      "code": "P000000759",
+      "brand": "灣仔碼頭",
+      "name": "白菜豬肉水餃 180克",
+      "category": "快手晚餐食材",
+      "minPrice": 19.9,
+      "maxPrice": 30,
+      "spread": 10.1,
       "cheapestStore": "AEON",
       "prices": [
         {
           "code": "AEON",
           "store": "AEON",
-          "price": 31
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 40.9
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 40.9
+          "price": 19.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 41
+          "price": 29.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 41
-        }
-      ],
-      "offers": [
-        "惠康：買2件$58.00",
-        "百佳：Buy 2 to save $23.80"
-      ]
-    },
-    {
-      "code": "P000002889",
-      "brand": "潔珊",
-      "name": "強力凝聚貓沙 9公升",
-      "category": "家居清潔",
-      "minPrice": 62,
-      "maxPrice": 72,
-      "spread": 10,
-      "cheapestStore": "大昌食品",
-      "prices": [
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 62
+          "price": 29.9
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 69.9
+          "price": 30
+        }
+      ],
+      "offers": [
+        "惠康：買2件$30.00",
+        "百佳：買3件慳$37.00"
+      ]
+    },
+    {
+      "code": "P000000760",
+      "brand": "灣仔碼頭",
+      "name": "西洋菜豬肉水餃 180克",
+      "category": "快手晚餐食材",
+      "minPrice": 19.9,
+      "maxPrice": 30,
+      "spread": 10.1,
+      "cheapestStore": "AEON",
+      "prices": [
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 19.9
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 70
+          "price": 29.9
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 72
-        }
-      ],
-      "offers": [
-        "惠康：買2件$115.00",
-        "百佳：買2件慳$14.80"
-      ]
-    },
-    {
-      "code": "P000004933",
-      "brand": "順順兒",
-      "name": "頂級嬰兒濕紙巾 70片 x 3",
-      "category": "家居清潔",
-      "minPrice": 120,
-      "maxPrice": 130,
-      "spread": 10,
-      "cheapestStore": "萬寧",
-      "prices": [
-        {
-          "code": "MANNINGS",
-          "store": "萬寧",
-          "price": 120
+          "price": 29.9
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 130
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 130
+          "price": 30
         }
       ],
       "offers": [
-        "百佳：買2件慳$65.00"
+        "惠康：買2件$30.00",
+        "百佳：買3件慳$37.00"
       ]
     },
     {
-      "code": "P000005202",
-      "brand": "超力",
-      "name": "五常大米 3公斤",
-      "category": "米麵油鹽",
-      "minPrice": 105,
-      "maxPrice": 115,
+      "code": "P000004927",
+      "brand": "珍味",
+      "name": "泡菜 (白菜) 400克",
+      "category": "快手晚餐食材",
+      "minPrice": 27,
+      "maxPrice": 37,
       "spread": 10,
       "cheapestStore": "百佳",
       "prices": [
         {
           "code": "PARKNSHOP",
           "store": "百佳",
-          "price": 105
+          "price": 27
         },
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 109.5
+          "price": 37
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 115
+          "price": 37
         }
       ],
-      "offers": []
+      "offers": [
+        "惠康：買2件$50.00",
+        "百佳：買2件$49.90"
+      ]
+    },
+    {
+      "code": "P000000512",
+      "brand": "公仔點心",
+      "name": "雞絲粉卷 4件裝 187克",
+      "category": "快手晚餐食材",
+      "minPrice": 10,
+      "maxPrice": 20,
+      "spread": 10,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 10
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 10
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 18.9
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 20
+        }
+      ],
+      "offers": [
+        "百佳：買3件慳$20.50",
+        "AEON：買3件$39.50 / 9.00折"
+      ]
+    },
+    {
+      "code": "P000002614",
+      "brand": "四海",
+      "name": "墨魚味魚丸 170克",
+      "category": "快手晚餐食材",
+      "minPrice": 16,
+      "maxPrice": 26,
+      "spread": 10,
+      "cheapestStore": "惠康",
+      "prices": [
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 16
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
+          "price": 19.9
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 22
+        },
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 26
+        }
+      ],
+      "offers": [
+        "惠康：買2件$38.00",
+        "百佳：買2件慳$12.10"
+      ]
     },
     {
       "code": "P000002539",
@@ -4260,161 +4846,34 @@
       "offers": []
     },
     {
-      "code": "P000000864",
-      "brand": "獅球嘜",
-      "name": "粟米油 900毫升 x 3",
+      "code": "P000000789",
+      "brand": "百益",
+      "name": "初榨純橄欖油 1公升",
       "category": "米麵油鹽",
-      "minPrice": 75.9,
-      "maxPrice": 85.9,
+      "minPrice": 139,
+      "maxPrice": 149,
       "spread": 10,
       "cheapestStore": "惠康",
       "prices": [
         {
           "code": "WELLCOME",
           "store": "惠康",
-          "price": 75.9
+          "price": 139
         },
         {
           "code": "JASONS",
           "store": "Market Place",
-          "price": 75.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 79.9
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 85.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000002252",
-      "brand": "樂家",
-      "name": "特純橄欖油 1公升",
-      "category": "米麵油鹽",
-      "minPrice": 139,
-      "maxPrice": 149,
-      "spread": 10,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
           "price": 139
         },
         {
           "code": "PARKNSHOP",
           "store": "百佳",
+          "price": 145
+        },
+        {
+          "code": "AEON",
+          "store": "AEON",
           "price": 149
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000005338",
-      "brand": "紡優美",
-      "name": "5合1洗衣珠 (百合) 50個",
-      "category": "家居清潔",
-      "minPrice": 139.9,
-      "maxPrice": 149.9,
-      "spread": 10,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 139.9
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 139.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 140
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 140
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 149.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000005339",
-      "brand": "紡優美",
-      "name": "5合1洗衣珠 (玫瑰) 50個",
-      "category": "家居清潔",
-      "minPrice": 139.9,
-      "maxPrice": 149.9,
-      "spread": 10,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 139.9
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 139.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 140
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 140
-        },
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 149.9
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000003034",
-      "brand": "勁量",
-      "name": "鹼性電池 AAA (12+2) 14粒裝",
-      "category": "家居清潔",
-      "minPrice": 36,
-      "maxPrice": 46,
-      "spread": 10,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 36
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 38
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 46
         }
       ],
       "offers": []
@@ -4484,9 +4943,42 @@
         }
       ],
       "offers": [
-        "惠康：買2件$30.00",
-        "百佳：買2件慳$6.00"
+        "惠康：買2件$26.00",
+        "百佳：買2件慳$8.00"
       ]
+    },
+    {
+      "code": "P000001165",
+      "brand": "三花牌",
+      "name": "午餐豬肉 340克",
+      "category": "米麵油鹽",
+      "minPrice": 21.5,
+      "maxPrice": 31,
+      "spread": 9.5,
+      "cheapestStore": "百佳",
+      "prices": [
+        {
+          "code": "PARKNSHOP",
+          "store": "百佳",
+          "price": 21.5
+        },
+        {
+          "code": "DCHFOOD",
+          "store": "大昌食品",
+          "price": 28
+        },
+        {
+          "code": "WELLCOME",
+          "store": "惠康",
+          "price": 30.5
+        },
+        {
+          "code": "JASONS",
+          "store": "Market Place",
+          "price": 31
+        }
+      ],
+      "offers": []
     },
     {
       "code": "P000001234",
@@ -4512,330 +5004,6 @@
           "code": "JASONS",
           "store": "Market Place",
           "price": 178
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000001254",
-      "brand": "萬歲",
-      "name": "粟米油 900毫升 x 3",
-      "category": "米麵油鹽",
-      "minPrice": 79.9,
-      "maxPrice": 89,
-      "spread": 9.1,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 79.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 80
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 84
-        },
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 89
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000002254",
-      "brand": "刀嘜",
-      "name": "純正芥花籽油 750毫升",
-      "category": "米麵油鹽",
-      "minPrice": 25.9,
-      "maxPrice": 35,
-      "spread": 9.1,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 25.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 35
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000002235",
-      "brand": "獅球嘜",
-      "name": "花生香味健康食油 900毫升 x 3",
-      "category": "米麵油鹽",
-      "minPrice": 85.9,
-      "maxPrice": 95,
-      "spread": 9.1,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 85.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 89.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 89.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 95
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000001711",
-      "brand": "滴露",
-      "name": "殺菌消毒噴霧 (清新香味) 450毫升",
-      "category": "家居清潔",
-      "minPrice": 58.9,
-      "maxPrice": 68,
-      "spread": 9.1,
-      "cheapestStore": "屈臣氏",
-      "prices": [
-        {
-          "code": "WATSONS",
-          "store": "屈臣氏",
-          "price": 58.9
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 64.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 64.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 68
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000000139",
-      "brand": "藍威寶",
-      "name": "多用途濃縮清潔劑 - 檸檬味 1公升",
-      "category": "家居清潔",
-      "minPrice": 32,
-      "maxPrice": 41,
-      "spread": 9,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 32
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 37.5
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 39
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 41
-        }
-      ],
-      "offers": [
-        "惠康：買2件$60.50",
-        "百佳：買2件慳$14.50"
-      ]
-    },
-    {
-      "code": "P000000910",
-      "brand": "駱駝嘜",
-      "name": "花生油 5公升",
-      "category": "米麵油鹽",
-      "minPrice": 145.9,
-      "maxPrice": 154,
-      "spread": 8.1,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 145.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 154
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000001165",
-      "brand": "三花牌",
-      "name": "午餐豬肉 340克",
-      "category": "米麵油鹽",
-      "minPrice": 20,
-      "maxPrice": 28,
-      "spread": 8,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 20
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 21
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 21.5
-        },
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 28
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000000656",
-      "brand": "地捫",
-      "name": "粟米粒 - 盒裝 380克",
-      "category": "米麵油鹽",
-      "minPrice": 11,
-      "maxPrice": 18.5,
-      "spread": 7.5,
-      "cheapestStore": "百佳",
-      "prices": [
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 11
-        },
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 15
-        },
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 17.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 18.5
-        }
-      ],
-      "offers": [
-        "惠康：買2件$18.00",
-        "百佳：買3件慳$11.00"
-      ]
-    },
-    {
-      "code": "P000005216",
-      "brand": "駱駝嘜",
-      "name": "花生特級食油 5公升",
-      "category": "米麵油鹽",
-      "minPrice": 129.9,
-      "maxPrice": 137,
-      "spread": 7.1,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 129.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 137
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000000096",
-      "brand": "獅球嘜",
-      "name": "初搾橄欖葵花籽油 3公升",
-      "category": "米麵油鹽",
-      "minPrice": 132.9,
-      "maxPrice": 140,
-      "spread": 7.1,
-      "cheapestStore": "惠康",
-      "prices": [
-        {
-          "code": "WELLCOME",
-          "store": "惠康",
-          "price": 132.9
-        },
-        {
-          "code": "PARKNSHOP",
-          "store": "百佳",
-          "price": 132.9
-        },
-        {
-          "code": "JASONS",
-          "store": "Market Place",
-          "price": 140
-        }
-      ],
-      "offers": []
-    },
-    {
-      "code": "P000002731",
-      "brand": "滋味",
-      "name": "泰國有機香米 2公斤",
-      "category": "米麵油鹽",
-      "minPrice": 52.9,
-      "maxPrice": 59.9,
-      "spread": 7,
-      "cheapestStore": "AEON",
-      "prices": [
-        {
-          "code": "AEON",
-          "store": "AEON",
-          "price": 52.9
-        },
-        {
-          "code": "DCHFOOD",
-          "store": "大昌食品",
-          "price": 59.9
         }
       ],
       "offers": []
